@@ -1,8 +1,14 @@
 
-# OpenNetMeter
+<p align="center">
+  <img src="Installer/Msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png" width="128" alt="OpenNetMeter logo"/>
+</p>
+
+<h1 align="center">OpenNetMeter</h1>
 
 A simple program to monitor your network/data usage. Made for the average windows user.
 https://opennetmeter.com
+
+<a href="https://apps.microsoft.com/detail/9NT6DDJJ8D4W?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"/></a>
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20OpenNetMeter-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ashfaaq18)
 
@@ -20,17 +26,35 @@ This program provides the following features,
 
 ## Installation
 
-> This installer may trigger a Windows security warning because it is not code-signed. This is not a sign of malware. I do not currently have a code-signing certificate, and those cost money. If you downloaded this from the official OpenNetMeter GitHub release page, it is safe to continue.
+### Microsoft Store (recommended)
 
-1. Download the latest release .msi from this repository and run it (no more .zip format).
-2. This application requires admin privileges.
-3. Optional : To add this as a startup program, go to the settings tab and tick the checkbox.
+<a href="https://apps.microsoft.com/detail/9NT6DDJJ8D4W?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"/></a>
+
+The Store version is signed by Microsoft, so it installs without security warnings (even with Smart App Control on) and updates automatically.
+
+You can also install it with winget:
+
+```
+winget install --id 9NT6DDJJ8D4W --source msstore
+```
+
+### MSI installer
+
+> This installer may trigger a Windows security warning because it is not code-signed. This is not a sign of malware. I do not currently have a code-signing certificate, and those cost money. If you downloaded this from the official OpenNetMeter GitHub release page, it is safe to continue. If Smart App Control is on, Windows blocks the unsigned app from starting; use the Microsoft Store version instead.
+
+1. Download the latest .msi from the [releases page](https://github.com/Ashfaaq18/OpenNetMeter/releases) and run it.
 
 > no more .zip format and a separate .net runtime installation required :)
 
+### After installing
+
+1. This application requires admin privileges, so Windows asks for permission when it starts.
+2. Optional : To add this as a startup program, go to the settings tab and tick the checkbox.
+3. Install either the Store version or the MSI, not both. If you switch to the Store version, uninstall the MSI first.
+
 ## Uninstallation
 
-1. simply uninstall from the control panel.
+1. simply uninstall from the control panel, or from Settings > Apps > Installed apps.
 (for versions before, 0.12.1 and below, Simply delete the folder.)
     
 ## Usage/Examples
