@@ -278,6 +278,8 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
             return;
 
         NotifyPageValuesChanged();
+        // The list wasn't re-ranked while nobody was looking, so it is once now that it is back on screen.
+        SortProcessesByLiveSpeed();
         if (weeklyTrendTickCounter >= WeeklyTrendRefreshTicks)
             StartUsageReads(UsageReads.WeeklyTrend);
     }
@@ -787,6 +789,10 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
             if (!touched.Contains(kvp.Key))
                 kvp.Value.ResetCurrent();
         }
+
+        // The default order is the live speed, so the list is re-ranked once this tick's values are in.
+        if (uiActive)
+            SortProcessesByLiveSpeed();
     }
 
     private static readonly Dictionary<string, Func<SummaryProcessRowViewModel, IComparable>> SortSelectors = new(StringComparer.Ordinal)
@@ -813,6 +819,31 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         ActiveProcesses.Clear();
         foreach (var item in sorted)
             ActiveProcesses.Add(item);
+    }
+
+    /// <summary>
+    /// The list's default order: whatever is using the network this second on top, whatever went quiet at the bottom,
+    /// re-ranked on every tick because the ranking is the live speed itself. Download and upload both count as
+    /// activity. A column header takes over once it is clicked (<see cref="SortProcesses"/>); until then this is the
+    /// order the page shows. Rows that are already in place aren't touched, so the scroll position and the realized
+    /// rows survive each tick.
+    /// </summary>
+    private void SortProcessesByLiveSpeed()
+    {
+        if (currentSortColumn != null || ActiveProcesses.Count < 2)
+            return;
+
+        var ranked = ActiveProcesses
+            .OrderByDescending(row => row.CurrentDownloadBytes + row.CurrentUploadBytes)
+            .ThenBy(row => row.ProcessName, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        for (var position = 0; position < ranked.Count; position++)
+        {
+            var index = ActiveProcesses.IndexOf(ranked[position]);
+            if (index != position)
+                ActiveProcesses.Move(index, position);
+        }
     }
 
     private void NotifySortPropertiesChanged()

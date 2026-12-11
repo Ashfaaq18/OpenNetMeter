@@ -255,6 +255,38 @@ public class SummaryTrafficBatchTests
     }
 
     [Fact]
+    public void ActiveProcesses_AreRankedByLiveSpeed_UntilAColumnIsChosen()
+    {
+        var h = new Harness();
+
+        // However the processes first show up, the busiest one is first: the name has no say in the order.
+        h.Capture.RaiseBatch(new ProcessTraffic("alpha", 10, 0), new ProcessTraffic("zeta", 900, 0));
+        h.RunPosted();
+        Assert.Equal(new[] { "zeta", "alpha" }, Names(h));
+
+        // The ranking follows every tick, and an upload counts as activity exactly like a download.
+        h.Capture.RaiseBatch(new ProcessTraffic("alpha", 0, 100), new ProcessTraffic("zeta", 50, 0));
+        h.RunPosted();
+        Assert.Equal(new[] { "alpha", "zeta" }, Names(h));
+
+        // A process that went quiet on this tick sinks to the bottom.
+        h.Capture.RaiseBatch(new ProcessTraffic("zeta", 0, 1));
+        h.RunPosted();
+        Assert.Equal(new[] { "zeta", "alpha" }, Names(h));
+
+        // Choosing a column takes the order over, and the live ranking stops re-sorting it.
+        h.Summary.SortProcessesCommand.Execute("Name");
+        Assert.Equal(new[] { "alpha", "zeta" }, Names(h));
+
+        h.Capture.RaiseBatch(new ProcessTraffic("zeta", 5000, 0));
+        h.RunPosted();
+        Assert.Equal(new[] { "alpha", "zeta" }, Names(h));
+    }
+
+    private static string[] Names(Harness h) =>
+        h.Summary.ActiveProcesses.Select(p => p.ProcessName).ToArray();
+
+    [Fact]
     public void FlushesArePostedAtTheDefaultPriorityTheNetworkChangedPostsUse()
     {
         // NetworkChanged is posted with Post(action) and so with the default priority; the tail flush of an
