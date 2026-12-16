@@ -89,11 +89,23 @@ public sealed class WindowsStartupRegistrationService : IStartupRegistrationServ
                     return;
 
                 string actionPath = Environment.ExpandEnvironmentVariables(action.Path ?? string.Empty);
-                if (!IsActionPathStale(actionPath, File.Exists))
+                bool actionPathStale = IsActionPathStale(actionPath, File.Exists);
+                bool hasExecutionTimeLimit = task.Definition.Settings.ExecutionTimeLimit != TimeSpan.Zero;
+                if (!actionPathStale && !hasExecutionTimeLimit)
                     return;
 
-                EventLogger.Info($"Startup task pointed at a missing path '{actionPath}'; re-registering it for the current install.");
-                CreateONMStartupTask(startMinimized);
+                if (actionPathStale)
+                {
+                    EventLogger.Info($"Startup task pointed at a missing path '{actionPath}'; re-registering it for the current install.");
+                    CreateONMStartupTask(startMinimized);
+                    return;
+                }
+
+                // The old registration used Task Scheduler's default 72-hour limit, which silently stops the
+                // tray copy after three days. Update it in place; the running instance is not interrupted.
+                task.Definition.Settings.ExecutionTimeLimit = TimeSpan.Zero;
+                task.RegisterChanges();
+                EventLogger.Info("Removed the 72-hour execution time limit from the startup task");
             }
             catch (Exception ex)
             {
@@ -139,6 +151,9 @@ public sealed class WindowsStartupRegistrationService : IStartupRegistrationServ
             td.Principal.LogonType = TaskScheduler.TaskLogonType.InteractiveToken;
             td.Settings.DisallowStartIfOnBatteries = false;
             td.Settings.StopIfGoingOnBatteries = false;
+            // The wrapper defaults this to Task Scheduler's three days, which would kill the tray app
+            // while it is still running. Zero means no limit.
+            td.Settings.ExecutionTimeLimit = TimeSpan.Zero;
             td.Settings.Compatibility = TaskScheduler.TaskCompatibility.V2_3;
 
             TaskScheduler.LogonTrigger logonTrigger = new TaskScheduler.LogonTrigger

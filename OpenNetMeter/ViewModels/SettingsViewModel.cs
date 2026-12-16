@@ -112,8 +112,10 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     /// </summary>
     public void RunDeferredStartupWork()
     {
-        // Self-heal the logon task if its exe no longer exists (the install folder moved).
-        // First needed for 0.15.0 -> 0.16.0, where the x86 install in Program Files (x86) is removed.
+        // Self-heal the logon task if its exe no longer exists (the install folder moved), or if an
+        // older build left Task Scheduler's default three-day execution limit on it (which stops the
+        // tray copy after 72 hours). First needed for 0.15.0 -> 0.16.0, where the x86 install in
+        // Program Files (x86) is removed.
         if (startWithWindows)
         {
             bool repairMinimized = minimizeOnStart;
