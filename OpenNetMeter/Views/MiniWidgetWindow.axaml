@@ -5,8 +5,9 @@
         xmlns:vm="clr-namespace:OpenNetMeter.ViewModels"
         x:Class="OpenNetMeter.Views.MiniWidgetWindow"
         x:DataType="vm:MiniWidgetViewModel"
-        Width="260"
-        Height="44"
+        SizeToContent="WidthAndHeight"
+        MinWidth="260"
+        MinHeight="44"
         CanResize="False"
         SystemDecorations="None"
         ShowInTaskbar="False"
@@ -98,7 +99,9 @@
       </ContextMenu>
     </Border.ContextMenu>
 
-    <Grid ColumnDefinitions="*,*,Auto">
+    <!-- The window sizes to its content, so a resize from outside the app is undone.
+         The grid's fixed width keeps that size constant (248 + border and padding = 260). -->
+    <Grid ColumnDefinitions="*,*,Auto" Width="248">
       <StackPanel Grid.Column="0"
                   Orientation="Horizontal"
                   Spacing="6"

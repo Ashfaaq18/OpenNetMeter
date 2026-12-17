@@ -88,8 +88,8 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
 
             var mainWidth = Math.Max(1, (int)Math.Round(mainWindow.Bounds.Width));
             var mainHeight = Math.Max(1, (int)Math.Round(mainWindow.Bounds.Height));
-            var widgetWidth = Math.Max(1, (int)Math.Round(window.Bounds.Width > 0 ? window.Bounds.Width : window.Width));
-            var widgetHeight = Math.Max(1, (int)Math.Round(window.Bounds.Height > 0 ? window.Bounds.Height : window.Height));
+            var widgetWidth = Math.Max(1, (int)Math.Round(window.Bounds.Width > 0 ? window.Bounds.Width : window.MinWidth));
+            var widgetHeight = Math.Max(1, (int)Math.Round(window.Bounds.Height > 0 ? window.Bounds.Height : window.MinHeight));
 
             var x = mainWindow.Position.X + (mainWidth / 2) - (widgetWidth / 2);
             var y = mainWindow.Position.Y + (mainHeight / 2) - (widgetHeight / 2);
@@ -202,7 +202,8 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         SettingsManager.Current.MiniWidgetPosX = window.Position.X;
         SettingsManager.Current.MiniWidgetPosY = window.Position.Y;
         SettingsManager.Current.MiniWidgetPositionInitialized = true;
-        SettingsManager.Save();
+        // Runs for every step of a drag, so the write must not block the UI thread; the exit path saves synchronously.
+        SettingsManager.SaveInBackground();
     }
 
     private static bool IsWindowInBounds(Window target)
@@ -211,8 +212,8 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         if (screens is null || screens.Count == 0)
             return true;
 
-        var width = Math.Max(1, (int)Math.Round(target.Bounds.Width > 0 ? target.Bounds.Width : target.Width));
-        var height = Math.Max(1, (int)Math.Round(target.Bounds.Height > 0 ? target.Bounds.Height : target.Height));
+        var width = Math.Max(1, (int)Math.Round(target.Bounds.Width > 0 ? target.Bounds.Width : target.MinWidth));
+        var height = Math.Max(1, (int)Math.Round(target.Bounds.Height > 0 ? target.Bounds.Height : target.MinHeight));
         const int margin = 32;
 
         foreach (var screen in screens)
