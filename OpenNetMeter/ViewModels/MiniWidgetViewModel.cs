@@ -23,6 +23,9 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     private string totalLabel = "Total:";
     private string totalToolTip = "Current session";
     private bool isUsageFromTotal;
+    private bool isUsageLimitWarning;
+    private bool isUsageLimitReached;
+    private string? usageLimitToolTip;
     private string usageFromMenuHeader = "Usage from today";
     private Action<bool> selectUsageFromTotal = _ => { };
     private string backgroundColor = "#cc252525";
@@ -150,6 +153,31 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         isUsageFromTotal = value;
         OnPropertyChanged(nameof(IsUsageFromTotal));
         OnPropertyChanged(nameof(IsSessionTotal));
+    }
+
+    /// <summary>The usage limit's early warning is on (amber border).</summary>
+    public bool IsUsageLimitWarning => isUsageLimitWarning;
+
+    /// <summary>The usage limit has been reached (red border).</summary>
+    public bool IsUsageLimitReached => isUsageLimitReached;
+
+    /// <summary>Says why the border is coloured; null (no tooltip) while it isn't.</summary>
+    public string? UsageLimitToolTip => usageLimitToolTip;
+
+    /// <param name="text">What to tell the user; empty when there is nothing to warn about.</param>
+    /// <param name="reached">Whether the limit itself was reached, rather than its early warning.</param>
+    public void SetUsageLimitWarning(string text, bool reached)
+    {
+        var toolTip = text.Length == 0 ? null : text;
+        if (usageLimitToolTip == toolTip && isUsageLimitReached == reached)
+            return;
+
+        usageLimitToolTip = toolTip;
+        isUsageLimitWarning = toolTip != null && !reached;
+        isUsageLimitReached = toolTip != null && reached;
+        OnPropertyChanged(nameof(UsageLimitToolTip));
+        OnPropertyChanged(nameof(IsUsageLimitWarning));
+        OnPropertyChanged(nameof(IsUsageLimitReached));
     }
 
     public bool IsPinned

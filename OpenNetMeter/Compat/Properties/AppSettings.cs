@@ -31,4 +31,18 @@ public class AppSettings
     public string NetworkAdapterName { get; set; } = string.Empty;
 
     public int HistoryRetentionDays { get; set; } = Models.HistoryRetention.DefaultDays;
+
+    // Usage limit (see Models.UsageLimit). Profile is an adapter name as stored in the database; empty = none chosen yet.
+    public bool UsageLimitEnabled { get; set; }
+    public string UsageLimitProfile { get; set; } = string.Empty;
+    public double UsageLimitAmount { get; set; } = 50;
+    public int UsageLimitUnit { get; set; } = Models.UsageLimit.UnitGigabytes;
+    public bool UsageLimitDecimalUnits { get; set; }
+    public int UsageLimitPeriod { get; set; } = Models.UsageLimit.PeriodMonthly;
+    public int UsageLimitResetDay { get; set; } = 1;
+    public bool UsageLimitWarningEnabled { get; set; } = true;
+    public int UsageLimitWarningPercent { get; set; } = 80;
+    // The highest alert already shown (Models.UsageLimitLevel) and the period and network it was shown for.
+    public string UsageLimitAlertedKey { get; set; } = string.Empty;
+    public int UsageLimitAlertedLevel { get; set; }
 }

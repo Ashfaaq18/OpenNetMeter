@@ -328,7 +328,124 @@
         </Border>
       </Grid>
 
-      <!-- Row 3: version, links and updates -->
+      <!-- Row 3: Usage limit -->
+      <Border Classes="settingsCard">
+        <StackPanel>
+          <Border Classes="cardHeader">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border CornerRadius="6" Padding="4" Width="24" Height="24" Background="{DynamicResource BrushAccentPurple}">
+                <PathIcon Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,7V13H13V7H11M11,15V17H13V15H11Z"
+                          Foreground="{DynamicResource BrushWhite}" Width="14" Height="14"/>
+              </Border>
+              <TextBlock Text="Usage limit" Classes="cardTitle"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Margin="20,16">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+              <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="Notify me at a usage limit" Classes="settingTitle"/>
+                <TextBlock Text="Counts downloads and uploads on one network. Traffic is never blocked." Classes="settingHint"/>
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding UsageLimit.Enabled, Mode=TwoWay}"
+                            VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
+            </Grid>
+            <StackPanel IsVisible="{Binding UsageLimit.Enabled}">
+              <Border Classes="rowDivider"/>
+              <Grid ColumnDefinitions="*,44,*">
+                <StackPanel Grid.Column="0">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Text="Network" Classes="settingTitle"/>
+                      <TextBlock Text="Each Wi-Fi network is counted separately" Classes="settingHint"/>
+                    </StackPanel>
+                    <ComboBox Grid.Column="1" Width="190" VerticalAlignment="Center"
+                              PlaceholderText="Choose a network"
+                              ItemsSource="{Binding UsageLimit.Profiles}"
+                              SelectedItem="{Binding UsageLimit.SelectedProfile, Mode=TwoWay}"/>
+                  </Grid>
+                  <Border Classes="rowDivider"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Text="Limit" Classes="settingTitle"/>
+                      <TextBlock Text="Press Enter to apply" Classes="settingHint"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                      <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="0.01" Maximum="1000000" Increment="1"
+                                     FormatString="0.##" ClipValueToMinMax="True" VerticalAlignment="Center"
+                                     Value="{Binding UsageLimit.AmountInput, Mode=TwoWay}"/>
+                      <ComboBox Width="70" ItemsSource="{Binding UsageLimit.Units}"
+                                SelectedIndex="{Binding UsageLimit.SelectedUnitIndex, Mode=TwoWay}"/>
+                    </StackPanel>
+                  </Grid>
+                  <Border Classes="rowDivider"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Text="Count 1 GB as 1,000 MB" Classes="settingTitle"/>
+                      <TextBlock Text="Some providers count this way; check yours. Other pages keep 1,024 MB, so they show lower numbers." Classes="settingHint"/>
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding UsageLimit.DecimalUnits, Mode=TwoWay}"
+                                  VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
+                  </Grid>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Text="Period" Classes="settingTitle"/>
+                      <TextBlock Text="How often the count starts over" Classes="settingHint"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                      <RadioButton GroupName="UsageLimitPeriod" Classes="pill"
+                                   IsChecked="{Binding UsageLimit.IsDaily, Mode=TwoWay}">
+                        <TextBlock Text="Daily"/>
+                      </RadioButton>
+                      <RadioButton GroupName="UsageLimitPeriod" Classes="pill"
+                                   IsChecked="{Binding UsageLimit.IsMonthly, Mode=TwoWay}">
+                        <TextBlock Text="Monthly"/>
+                      </RadioButton>
+                    </StackPanel>
+                  </Grid>
+                  <StackPanel IsVisible="{Binding UsageLimit.IsMonthly}">
+                    <Border Classes="rowDivider"/>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="Reset day" Classes="settingTitle"/>
+                        <TextBlock Text="Day of the month your data plan renews" Classes="settingHint"/>
+                      </StackPanel>
+                      <Panel Grid.Column="1">
+                        <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="1" Maximum="31" Increment="1"
+                                       FormatString="0" ClipValueToMinMax="True" VerticalAlignment="Center"
+                                       Value="{Binding UsageLimit.ResetDayInput, Mode=TwoWay}"/>
+                      </Panel>
+                    </Grid>
+                  </StackPanel>
+                  <Border Classes="rowDivider"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Text="Early warning" Classes="settingTitle"/>
+                      <TextBlock Text="Also notify at this percentage of the limit" Classes="settingHint"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                      <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="1" Maximum="99" Increment="1"
+                                     FormatString="0" ClipValueToMinMax="True" VerticalAlignment="Center"
+                                     IsEnabled="{Binding UsageLimit.WarningEnabled}"
+                                     Value="{Binding UsageLimit.WarningPercentInput, Mode=TwoWay}"/>
+                      <TextBlock Text="%" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource BrushTextSecondaryAlt}"/>
+                      <ToggleSwitch IsChecked="{Binding UsageLimit.WarningEnabled, Mode=TwoWay}"
+                                  VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Grid>
+              <Border Classes="rowDivider"/>
+              <TextBlock Text="{Binding UsageLimit.StatusText}" Classes="settingTitle" TextWrapping="Wrap"/>
+              <TextBlock Text="Traffic on your local network counts too. To count only internet traffic, set Networks to monitor to Public."
+                         Classes="settingHint" IsVisible="{Binding !IsNetworkTargetPublic}"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Row 4: version, links and updates -->
       <Border Classes="settingsCard" Padding="20,12">
         <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="16">
           <PathIcon Grid.Column="0" Width="16" Height="16" VerticalAlignment="Center"

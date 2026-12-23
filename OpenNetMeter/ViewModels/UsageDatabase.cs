@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Microsoft.Data.Sqlite;
 
@@ -49,6 +50,27 @@ internal static class UsageDatabase
             Mode = SqliteOpenMode.ReadOnly
         };
         return new SqliteConnection(csb.ToString());
+    }
+
+    /// <summary>The names of every network with recorded usage, sorted; empty when there is no database yet.</summary>
+    public static List<string> ReadProfiles(string dbPath)
+    {
+        var profiles = new List<string>();
+        if (!File.Exists(dbPath))
+            return profiles;
+
+        using var connection = OpenReadOnlyConnection(dbPath);
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT Name FROM Adapter ORDER BY Name";
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            if (!reader.IsDBNull(0))
+                profiles.Add(reader.GetString(0));
+        }
+
+        return profiles;
     }
 
     public static int ToDateInt(DateTime date)

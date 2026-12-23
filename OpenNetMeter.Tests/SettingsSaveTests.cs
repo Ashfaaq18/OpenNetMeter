@@ -39,6 +39,8 @@ public class SettingsSaveTests : IDisposable
         var root = Assert.IsType<JsonObject>(JsonNode.Parse(File.ReadAllText(SettingsPath)));
         Assert.Equal(SettingsManager.Current.WinWidth, root[nameof(AppSettings.WinWidth)]!.GetValue<int>());
         Assert.Equal(SettingsManager.Current.HistoryRetentionDays, root[nameof(AppSettings.HistoryRetentionDays)]!.GetValue<int>());
+        Assert.Equal(SettingsManager.Current.UsageLimitAmount, root[nameof(AppSettings.UsageLimitAmount)]!.GetValue<double>());
+        Assert.Equal(SettingsManager.Current.UsageLimitAlertedKey, root[nameof(AppSettings.UsageLimitAlertedKey)]!.GetValue<string>());
     }
 
     [Fact]
