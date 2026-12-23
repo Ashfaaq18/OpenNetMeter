@@ -3,7 +3,7 @@
   <img src="Installer/Msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png" width="128" alt="OpenNetMeter logo"/>
 </p>
 
-<h1 align="center">OpenNetMeter</h1>
+<h1 align="center">OpenNetMeter™</h1>
 
 A simple program to monitor your network/data usage. Made for the average windows user.
 https://opennetmeter.com
@@ -65,6 +65,10 @@ see https://opennetmeter.com/features for a full product tour
 ## Support
 
 OpenNetMeter is free and built by one person. If it's useful to you, you can support it at https://buymeacoffee.com/ashfaaq18 ☕
+
+## License and trademark
+
+The source code is licensed under the [Apache License 2.0](LICENSE). The OpenNetMeter name and logo are trademarks of the project's maintainer and are not covered by that license. If you fork the project, see the [trademark policy](TRADEMARKS.md).
 
 
 
