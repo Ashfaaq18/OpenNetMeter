@@ -35,6 +35,14 @@
               Return="ignore"
               ExeCommand='cmd.exe /c "rmdir /S /Q "%LOCALAPPDATA%\$(ProductName)""' />
 
+		<!-- Written by the app when it first shows a toast; the name must match AppId in WindowsToastNotifier.cs. -->
+		<CustomAction Id="CleanupNotificationRegistration"
+              Directory="System64Folder"
+              Execute="deferred"
+              Impersonate="yes"
+              Return="ignore"
+              ExeCommand='cmd.exe /c "reg delete "HKCU\Software\Classes\AppUserModelId\Ashfaaq18.OpenNetMeter" /f"' />
+
 		<CustomAction Id="DeleteOpenNetMeterTask"
 					  Directory="System64Folder"
 					  Execute="deferred"
@@ -48,6 +56,9 @@
 					Condition="WIX_UPGRADE_DETECTED OR REMOVE=&quot;ALL&quot;" />
 			<Custom Action="DeleteOpenNetMeterTask"
 					Before="RemoveFiles"
+					Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+			<Custom Action="CleanupNotificationRegistration"
+					Before="InstallFinalize"
 					Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
 			<Custom Action="CleanupAppData"
 					Before="InstallFinalize"

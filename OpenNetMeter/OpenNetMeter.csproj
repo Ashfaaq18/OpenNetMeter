@@ -1,7 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net11.0</TargetFramework>
+    <!-- The Windows part is for toast notifications (WindowsToastNotifier). -->
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="$(RuntimeIdentifier.StartsWith('linux'))">net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <Version>$(ProductVersion)</Version>
     <AssemblyName>$(ProductName)</AssemblyName>
@@ -10,6 +12,15 @@
     <!-- Compiled bindings: checked at build time and no reflection at run time (which cost startup). -->
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
+
+  <PropertyGroup Condition="!$(RuntimeIdentifier.StartsWith('linux'))">
+    <!-- Same as MinVersion in Installer/Msix/AppxManifest.template.xml. -->
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
+    <Compile Remove="Services\WindowsToastNotifier.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.12" />
@@ -21,6 +32,11 @@
     <PackageReference Include="System.Drawing.Common" Version="11.0.0" />
     <PackageReference Include="TaskScheduler" Version="2.11.0" />
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Windows API projection, used for one toast now and then. Precompiling it would add 40 MB to the exe. -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll" />
   </ItemGroup>
 
   <ItemGroup>

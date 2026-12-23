@@ -68,6 +68,17 @@ internal static class SettingsManager
                 Current.NetworkAdapterName = GetString(root, nameof(AppSettings.NetworkAdapterName), Current.NetworkAdapterName);
                 Current.HistoryRetentionDays = Models.HistoryRetention.Normalize(
                     GetInt(root, nameof(AppSettings.HistoryRetentionDays), Current.HistoryRetentionDays));
+                Current.UsageLimitEnabled = GetBool(root, nameof(AppSettings.UsageLimitEnabled), Current.UsageLimitEnabled);
+                Current.UsageLimitProfile = GetString(root, nameof(AppSettings.UsageLimitProfile), Current.UsageLimitProfile);
+                Current.UsageLimitAmount = GetDouble(root, nameof(AppSettings.UsageLimitAmount), Current.UsageLimitAmount);
+                Current.UsageLimitUnit = GetInt(root, nameof(AppSettings.UsageLimitUnit), Current.UsageLimitUnit);
+                Current.UsageLimitDecimalUnits = GetBool(root, nameof(AppSettings.UsageLimitDecimalUnits), Current.UsageLimitDecimalUnits);
+                Current.UsageLimitPeriod = GetInt(root, nameof(AppSettings.UsageLimitPeriod), Current.UsageLimitPeriod);
+                Current.UsageLimitResetDay = GetInt(root, nameof(AppSettings.UsageLimitResetDay), Current.UsageLimitResetDay);
+                Current.UsageLimitWarningEnabled = GetBool(root, nameof(AppSettings.UsageLimitWarningEnabled), Current.UsageLimitWarningEnabled);
+                Current.UsageLimitWarningPercent = GetInt(root, nameof(AppSettings.UsageLimitWarningPercent), Current.UsageLimitWarningPercent);
+                Current.UsageLimitAlertedKey = GetString(root, nameof(AppSettings.UsageLimitAlertedKey), Current.UsageLimitAlertedKey);
+                Current.UsageLimitAlertedLevel = GetInt(root, nameof(AppSettings.UsageLimitAlertedLevel), Current.UsageLimitAlertedLevel);
             }
             catch (Exception ex)
             {
@@ -130,6 +141,17 @@ internal static class SettingsManager
             root[nameof(AppSettings.NetworkAdapterId)] = Current.NetworkAdapterId;
             root[nameof(AppSettings.NetworkAdapterName)] = Current.NetworkAdapterName;
             root[nameof(AppSettings.HistoryRetentionDays)] = Current.HistoryRetentionDays;
+            root[nameof(AppSettings.UsageLimitEnabled)] = Current.UsageLimitEnabled;
+            root[nameof(AppSettings.UsageLimitProfile)] = Current.UsageLimitProfile;
+            root[nameof(AppSettings.UsageLimitAmount)] = Current.UsageLimitAmount;
+            root[nameof(AppSettings.UsageLimitUnit)] = Current.UsageLimitUnit;
+            root[nameof(AppSettings.UsageLimitDecimalUnits)] = Current.UsageLimitDecimalUnits;
+            root[nameof(AppSettings.UsageLimitPeriod)] = Current.UsageLimitPeriod;
+            root[nameof(AppSettings.UsageLimitResetDay)] = Current.UsageLimitResetDay;
+            root[nameof(AppSettings.UsageLimitWarningEnabled)] = Current.UsageLimitWarningEnabled;
+            root[nameof(AppSettings.UsageLimitWarningPercent)] = Current.UsageLimitWarningPercent;
+            root[nameof(AppSettings.UsageLimitAlertedKey)] = Current.UsageLimitAlertedKey;
+            root[nameof(AppSettings.UsageLimitAlertedLevel)] = Current.UsageLimitAlertedLevel;
 
             var json = root.ToJsonString(new JsonSerializerOptions
             {
@@ -167,6 +189,22 @@ internal static class SettingsManager
         catch (Exception ex)
         {
             EventLogger.Error($"Error reading int setting '{key}'", ex);
+            return fallback;
+        }
+    }
+
+    private static double GetDouble(JsonObject root, string key, double fallback)
+    {
+        if (!root.TryGetPropertyValue(key, out var node) || node == null)
+            return fallback;
+
+        try
+        {
+            return node.GetValue<double>();
+        }
+        catch (Exception ex)
+        {
+            EventLogger.Error($"Error reading number setting '{key}'", ex);
             return fallback;
         }
     }

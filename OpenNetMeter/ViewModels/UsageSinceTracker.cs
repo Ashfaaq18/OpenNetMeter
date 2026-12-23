@@ -89,7 +89,11 @@ internal sealed class UsageSinceTracker
         "AND pd.DateID IN (SELECT ID FROM Date " +
         "WHERE (Year * 10000 + Month * 100 + Day) BETWEEN @StartDate AND @EndDate)";
 
-    internal static (long download, long upload) ReadDbTotals(string dbPath, string adapterName, DateTime startDate, DateTime endDate)
+    internal static (long download, long upload) ReadDbTotals(string dbPath, string adapterName, DateTime startDate, DateTime endDate) =>
+        TryReadDbTotals(dbPath, adapterName, startDate, endDate) ?? (0, 0);
+
+    /// <summary>As <see cref="ReadDbTotals"/>, but null when the read failed, so it can be told apart from no usage.</summary>
+    internal static (long download, long upload)? TryReadDbTotals(string dbPath, string adapterName, DateTime startDate, DateTime endDate)
     {
         try
         {
@@ -116,12 +120,13 @@ internal sealed class UsageSinceTracker
                 var upload = reader.IsDBNull(1) ? 0 : reader.GetInt64(1);
                 return (download, upload);
             }
+
+            return (0, 0);
         }
         catch (Exception ex)
         {
             EventLogger.Error($"Failed to read usage totals from database for adapter '{adapterName}'", ex);
+            return null;
         }
-
-        return (0, 0);
     }
 }

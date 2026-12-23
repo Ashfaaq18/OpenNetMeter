@@ -38,6 +38,15 @@
     </ResourceDictionary>
   </Window.Resources>
   <Window.Styles>
+    <Style Selector="Border.chrome">
+      <Setter Property="BorderBrush" Value="{DynamicResource BrushWidgetBorder}"/>
+    </Style>
+    <Style Selector="Border.chrome.limitWarning">
+      <Setter Property="BorderBrush" Value="{DynamicResource BrushWarning}"/>
+    </Style>
+    <Style Selector="Border.chrome.limitReached">
+      <Setter Property="BorderBrush" Value="{DynamicResource BrushDangerBright}"/>
+    </Style>
     <Style Selector="TextBlock.speedValue">
       <Setter Property="FontSize" Value="11"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
@@ -71,10 +80,13 @@
     </Style>
   </Window.Styles>
 
-  <Border Margin="1"
+  <Border Classes="chrome"
+          Classes.limitWarning="{Binding IsUsageLimitWarning}"
+          Classes.limitReached="{Binding IsUsageLimitReached}"
+          ToolTip.Tip="{Binding UsageLimitToolTip}"
+          Margin="1"
           CornerRadius="0"
           BorderThickness="1"
-          BorderBrush="{DynamicResource BrushWidgetBorder}"
           Background="{Binding BackgroundColor}"
           Padding="4,2"
           PointerPressed="WidgetChrome_PointerPressed">

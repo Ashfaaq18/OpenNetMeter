@@ -112,6 +112,16 @@
                          TextTrimming="CharacterEllipsis"
                          ToolTip.Tip="{Binding PinnedAdapterWarning}"
                          IsVisible="{Binding HasPinnedAdapterWarning}"/>
+              <!-- Same place as the pinned adapter warning: that one shows only while disconnected, this one only while connected. -->
+              <PathIcon Grid.Column="2" Width="12" Height="12" Margin="10,0,6,0" VerticalAlignment="Center"
+                        Classes="usageLimit" Classes.reached="{Binding IsUsageLimitReached}"
+                        Data="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"
+                        IsVisible="{Binding HasUsageLimitWarning}"/>
+              <TextBlock Grid.Column="3" Text="{Binding UsageLimitWarning}" FontSize="12"
+                         Classes="usageLimit" Classes.reached="{Binding IsUsageLimitReached}"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                         ToolTip.Tip="{Binding UsageLimitWarning}"
+                         IsVisible="{Binding HasUsageLimitWarning}"/>
             </Grid>
 
             <TextBlock Grid.Column="1" Text="Download Speed :" FontSize="12"
@@ -506,6 +516,13 @@
     <Style Selector="Button.linkBtn:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource BrushTransparent}"/>
       <Setter Property="Opacity" Value="0.85"/>
+    </Style>
+
+    <Style Selector=":is(TemplatedControl).usageLimit, TextBlock.usageLimit">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource BrushWarning}"/>
+    </Style>
+    <Style Selector=":is(TemplatedControl).usageLimit.reached, TextBlock.usageLimit.reached">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource BrushDangerBright}"/>
     </Style>
 
     <Style Selector="RadioButton.pill">

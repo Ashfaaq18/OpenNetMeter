@@ -22,6 +22,7 @@ This program provides the following features,
 - retrieve detailed data usage for any date range within your chosen history retention (60 days by default, up to forever), and export it as CSV, JSON or an HTML report.
 - record per-app data usage between Start and Stop (e.g. a game download or a video call), and export the result.
 - follows the network adapter Windows actually uses for internet traffic, so full-tunnel VPNs (WireGuard etc.) are counted per app. You can also pin a specific adapter.
+- set a daily or monthly usage limit for a network and get a notification when you reach it, with an optional early warning.
 - A mini widget to show the network speed (can be placed over the taskbar), plus your usage for the session or since a date you choose.
 
 ## Installation
