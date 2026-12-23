@@ -29,15 +29,15 @@
               <PathIcon Data="{DynamicResource IconClock}"
                         Foreground="{DynamicResource BrushWhite}" Width="12" Height="12"/>
             </Border>
-            <TextBlock Text="Current Session" FontSize="11" FontWeight="SemiBold"
+            <TextBlock Text="{DynamicResource Str.Summary_CurrentSession}" FontSize="11" FontWeight="SemiBold"
                        Foreground="{DynamicResource BrushTextHeader}"
                        VerticalAlignment="Center" Margin="6,0,0,0"/>
           </StackPanel>
 
-          <ctrl:StatRow Header="DL" Value="{Binding CurrentSessionDownloadText}"
+          <ctrl:StatRow Header="{DynamicResource Str.Common_DL}" Value="{Binding CurrentSessionDownloadText}"
                         BackgroundBrush="{DynamicResource BrushDownload}"
                         IconData="{DynamicResource IconDownload}"/>
-          <ctrl:StatRow Header="UL" Value="{Binding CurrentSessionUploadText}"
+          <ctrl:StatRow Header="{DynamicResource Str.Common_UL}" Value="{Binding CurrentSessionUploadText}"
                         BackgroundBrush="{DynamicResource BrushUpload}"
                         IconData="{DynamicResource IconUpload}"/>
         </StackPanel>
@@ -52,7 +52,7 @@
               <PathIcon Data="{DynamicResource IconDatabase}"
                         Foreground="{DynamicResource BrushWhite}" Width="12" Height="12"/>
             </Border>
-            <TextBlock Text="Usage From" FontSize="11" FontWeight="SemiBold"
+            <TextBlock Text="{DynamicResource Str.Summary_UsageFrom}" FontSize="11" FontWeight="SemiBold"
                        Foreground="{DynamicResource BrushTextHeader}"
                        VerticalAlignment="Center" Margin="6,0,0,0"/>
           </StackPanel>
@@ -61,10 +61,10 @@
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectedDate="{Binding SinceDate, Mode=TwoWay}"/>
 
-          <ctrl:StatRow Header="DL" Value="{Binding TotalFromDateDownloadText}"
+          <ctrl:StatRow Header="{DynamicResource Str.Common_DL}" Value="{Binding TotalFromDateDownloadText}"
                         BackgroundBrush="{DynamicResource BrushDownload}"
                         IconData="{DynamicResource IconDownload}"/>
-          <ctrl:StatRow Header="UL" Value="{Binding TotalFromDateUploadText}"
+          <ctrl:StatRow Header="{DynamicResource Str.Common_UL}" Value="{Binding TotalFromDateUploadText}"
                         BackgroundBrush="{DynamicResource BrushUpload}"
                         IconData="{DynamicResource IconUpload}"/>
         </StackPanel>
@@ -79,7 +79,7 @@
               <PathIcon Data="{DynamicResource IconChartLine}"
                         Foreground="{DynamicResource BrushWhite}" Width="12" Height="12"/>
             </Border>
-            <TextBlock Text="Weekly Trend" FontSize="11" FontWeight="SemiBold"
+            <TextBlock Text="{DynamicResource Str.Summary_WeeklyTrend}" FontSize="11" FontWeight="SemiBold"
                        Foreground="{DynamicResource BrushTextHeader}"
                        VerticalAlignment="Center" Margin="6,0,0,0"/>
           </StackPanel>
@@ -91,7 +91,7 @@
             <Border Grid.Column="1" CornerRadius="4" Padding="4,1"
                     Background="{DynamicResource BrushHeaderRow}"
                     IsVisible="{Binding WeeklyTrend.HasComparison}"
-                    ToolTip.Tip="Compared with the previous 7 days">
+                    ToolTip.Tip="{DynamicResource Str.Summary_WeeklyTrendComparison}">
               <StackPanel Orientation="Horizontal" Spacing="3">
                 <PathIcon Width="8" Height="8" VerticalAlignment="Center"
                           Foreground="{DynamicResource BrushTextSecondaryAlt}"
@@ -153,17 +153,15 @@
             <StackPanel Orientation="Horizontal">
               <PathIcon Data="{DynamicResource IconBug}"
                         Foreground="{DynamicResource BrushIconMuted}" Width="16" Height="16"/>
-              <TextBlock Text="Active Processes" Foreground="{DynamicResource BrushTextHeader}"
+              <TextBlock Text="{DynamicResource Str.Summary_ActiveProcesses}" Foreground="{DynamicResource BrushTextHeader}"
                          FontSize="12" FontWeight="SemiBold"
                          VerticalAlignment="Center" Margin="8,0,0,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="10"
                         HorizontalAlignment="Right" VerticalAlignment="Center">
               <TextBlock VerticalAlignment="Center"
-                         Foreground="{DynamicResource BrushTextSecondaryAlt}" FontSize="10">
-                <Run Text="{Binding ProcessCount}"/>
-                <Run Text=" processes"/>
-              </TextBlock>
+                         Foreground="{DynamicResource BrushTextSecondaryAlt}" FontSize="10"
+                         Text="{Binding ProcessCountText}"/>
 
               <!-- Idle: open the last recording's results, or start a new recording. -->
               <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"
@@ -171,21 +169,21 @@
                 <Button Classes="linkBtn" VerticalAlignment="Center"
                         Command="{Binding ShowLastRecordingCommand}"
                         IsVisible="{Binding HasLastRecording}"
-                        ToolTip.Tip="Show the results of the last recording">
-                  <TextBlock Text="Last result" FontSize="10"
+                        ToolTip.Tip="{DynamicResource Str.Summary_LastResultToolTip}">
+                  <TextBlock Text="{DynamicResource Str.Summary_LastResult}" FontSize="10"
                              Foreground="{DynamicResource BrushLink}" TextDecorations="Underline"/>
                 </Button>
                 <Button Height="22" Padding="8,0" VerticalAlignment="Center"
                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                         Command="{Binding StartRecordingCommand}"
-                        ToolTip.Tip="Record per-process traffic until you press Stop"
+                        ToolTip.Tip="{DynamicResource Str.Summary_RecordToolTip}"
                         FontSize="10" CornerRadius="6"
                         Background="{DynamicResource BrushHeaderRow}" Foreground="{DynamicResource BrushTextUi}"
                         BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="1">
                   <StackPanel Orientation="Horizontal" Spacing="5">
                     <Ellipse Width="8" Height="8" VerticalAlignment="Center"
                              Fill="{DynamicResource BrushDangerBright}"/>
-                    <TextBlock Text="Record" FontSize="10" VerticalAlignment="Center"
+                    <TextBlock Text="{DynamicResource Str.Summary_Record}" FontSize="10" VerticalAlignment="Center"
                                Foreground="{DynamicResource BrushTextUi}"/>
                   </StackPanel>
                 </Button>
@@ -197,8 +195,9 @@
                 <Ellipse Width="8" Height="8" VerticalAlignment="Center"
                          Fill="{DynamicResource BrushDangerBright}"/>
                 <TextBlock VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold"
-                           Foreground="{DynamicResource BrushTextHeader}"
-                           Text="{Binding RecordingElapsedText, StringFormat='REC {0}'}"/>
+                           Foreground="{DynamicResource BrushTextHeader}">
+                  <Run Text="{DynamicResource Str.Summary_Rec}"/><Run Text=" "/><Run Text="{Binding RecordingElapsedText}"/>
+                </TextBlock>
                 <TextBlock VerticalAlignment="Center" FontSize="10"
                            Foreground="{DynamicResource BrushTextSecondaryAlt}">
                   <Run Text="&#x2193; "/>
@@ -209,13 +208,13 @@
                 <Button Height="22" Padding="8,0" VerticalAlignment="Center"
                         HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                         Command="{Binding StopRecordingCommand}"
-                        ToolTip.Tip="Stop recording and show the results"
+                        ToolTip.Tip="{DynamicResource Str.Summary_StopToolTip}"
                         FontSize="10" CornerRadius="6"
                         Background="{DynamicResource BrushHeaderRow}" Foreground="{DynamicResource BrushTextUi}"
                         BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="1">
                   <TextBlock FontSize="10" Foreground="{DynamicResource BrushTextUi}">
                     <Run Text="&#x25A0;" Foreground="{DynamicResource BrushDangerBright}"/>
-                    <Run Text=" Stop"/>
+                    <Run Text="{DynamicResource Str.Summary_Stop}"/>
                   </TextBlock>
                 </Button>
               </StackPanel>
@@ -225,23 +224,23 @@
 
         <Grid Grid.Row="1" RowDefinitions="Auto,*">
           <Grid ColumnDefinitions="3*,1.2*,1.2*,1.2*,1.2*" Margin="10,8,10,4">
-            <ctrl:SortHeader Header="Name" SortKey="Name"
+            <ctrl:SortHeader Header="{DynamicResource Str.Summary_ColumnName}" SortKey="Name"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="1" Header="Current DL" SortKey="CurrentDownload"
+            <ctrl:SortHeader Grid.Column="1" Header="{DynamicResource Str.Summary_ColumnCurrentDownload}" SortKey="CurrentDownload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="2" Header="Current UL" SortKey="CurrentUpload"
+            <ctrl:SortHeader Grid.Column="2" Header="{DynamicResource Str.Summary_ColumnCurrentUpload}" SortKey="CurrentUpload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="3" Header="Total DL" SortKey="TotalDownload"
+            <ctrl:SortHeader Grid.Column="3" Header="{DynamicResource Str.Summary_ColumnTotalDownload}" SortKey="TotalDownload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="4" Header="Total UL" SortKey="TotalUpload"
+            <ctrl:SortHeader Grid.Column="4" Header="{DynamicResource Str.Summary_ColumnTotalUpload}" SortKey="TotalUpload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
@@ -262,7 +261,7 @@
                       <Button Command="{Binding SearchProcessCommand}"
                               Background="Transparent" BorderThickness="0"
                               Padding="2" Cursor="Hand"
-                              ToolTip.Tip="Search online">
+                              ToolTip.Tip="{DynamicResource Str.Common_SearchOnline}">
                         <PathIcon Data="{DynamicResource IconSearch}"
                                   Width="12" Height="12"
                                   Foreground="{DynamicResource BrushTextSecondary}"/>
@@ -295,7 +294,7 @@
             Background="{DynamicResource BrushSurfacePanel}"
             BoxShadow="{DynamicResource ShadowStrong}">
       <chart:SpeedChart History="{Binding SpeedHistory}"
-                        AxisName="Network Speed"
+                        AxisName="{DynamicResource Str.Summary_NetworkSpeed}"
                         Background="{DynamicResource BrushGraphBackground}"
                         CornerRadius="6"
                         DownloadBrush="{DynamicResource BrushDownload}"

@@ -1,4 +1,5 @@
 using System;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Utilities;
 
 namespace OpenNetMeter.ViewModels;
@@ -47,7 +48,7 @@ internal sealed class MiniWidgetSync : IDisposable
         var fromDate = summary.WidgetUsageFromDate;
         var fromToday = fromDate == DateTime.Today;
         var fromDateText = DisplayDateFormat.Date(fromDate);
-        var menuHeader = fromToday ? "Usage from today" : $"Usage from {fromDateText}";
+        var menuHeader = fromToday ? Strings.Widget_UsageFromToday : Localizer.Format(Strings.Widget_UsageFromDate, fromDateText);
 
         if (isUsageFromTotal())
         {
@@ -55,8 +56,8 @@ internal sealed class MiniWidgetSync : IDisposable
                 summary.DownloadSpeedText,
                 summary.UploadSpeedText,
                 menuHeader,
-                fromToday ? "Today:" : "Since:",
-                fromToday ? "Usage today, since midnight" : $"Usage since {fromDateText}",
+                fromToday ? Strings.Widget_TodayLabel : Strings.Widget_SinceLabel,
+                fromToday ? Strings.Widget_UsageTodayToolTip : Localizer.Format(Strings.Widget_UsageSinceToolTip, fromDateText),
                 summary.WidgetUsageDownloadText,
                 summary.WidgetUsageUploadText));
             return;
@@ -66,8 +67,8 @@ internal sealed class MiniWidgetSync : IDisposable
             summary.DownloadSpeedText,
             summary.UploadSpeedText,
             menuHeader,
-            "Total:",
-            "Current session",
+            Strings.Widget_TotalLabel,
+            Strings.Widget_CurrentSession,
             summary.CurrentSessionDownloadText,
             summary.CurrentSessionUploadText));
     }

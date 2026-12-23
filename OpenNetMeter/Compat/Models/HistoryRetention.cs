@@ -1,4 +1,5 @@
 using System;
+using OpenNetMeter.Localization;
 
 namespace OpenNetMeter.Models;
 
@@ -11,12 +12,13 @@ internal static class HistoryRetention
     public const int Forever = 0;
     public const int DefaultDays = 60;
 
-    public static readonly (string Label, int Days)[] Options =
+    // Labels are looked up when they are shown, because the app's language can change.
+    public static readonly (Func<string> GetLabel, int Days)[] Options =
     [
-        ("60 days", 60),
-        ("180 days", 180),
-        ("1 year", 365),
-        ("Forever", Forever)
+        (() => Strings.Retention_60Days, 60),
+        (() => Strings.Retention_180Days, 180),
+        (() => Strings.Retention_1Year, 365),
+        (() => Strings.Retention_Forever, Forever)
     ];
 
     /// <summary>

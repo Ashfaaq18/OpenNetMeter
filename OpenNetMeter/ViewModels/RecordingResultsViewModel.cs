@@ -1,9 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia.Media;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.PlatformAbstractions;
 using OpenNetMeter.Services;
@@ -14,9 +16,10 @@ namespace OpenNetMeter.ViewModels;
 /// <summary>
 /// Read-only summary of a stopped traffic recording, shown in the results dialog, with CSV/JSON/HTML export.
 /// </summary>
-public sealed class RecordingResultsViewModel
+public sealed class RecordingResultsViewModel : INotifyPropertyChanged
 {
     private readonly TrafficRecording recording;
+    private readonly DateTime stoppedAt;
     private readonly IFileSaveDialogService fileSaveDialogService;
     private readonly RelayCommand exportCommand;
     private bool isExporting;
@@ -29,19 +32,13 @@ public sealed class RecordingResultsViewModel
         IFileSaveDialogService fileSaveDialogService,
         IFileRevealService fileRevealService)
     {
-        if (recording.StoppedAt is not { } stoppedAt)
-            throw new ArgumentException("The recording must be stopped before its results are shown.", nameof(recording));
-
         this.recording = recording;
+        stoppedAt = recording.StoppedAt
+            ?? throw new ArgumentException("The recording must be stopped before its results are shown.", nameof(recording));
         this.fileSaveDialogService = fileSaveDialogService;
         ExportStatus = new ExportStatusViewModel(fileRevealService);
 
-        StartedText = FormatDateTime(recording.StartedAt);
-        EndedText = stoppedAt.Date == recording.StartedAt.Date
-            ? stoppedAt.ToString("t", CultureInfo.CurrentCulture)
-            : FormatDateTime(stoppedAt);
         DurationText = TrafficRecording.FormatElapsed(recording.GetDuration(stoppedAt));
-        AdaptersText = recording.Adapters.Count > 0 ? string.Join(", ", recording.Adapters) : "No network";
         TotalDownloadText = ByteSizeFormatter.FormatBytes(recording.TotalDownload);
         TotalUploadText = ByteSizeFormatter.FormatBytes(recording.TotalUpload);
 
@@ -56,10 +53,14 @@ public sealed class RecordingResultsViewModel
         exportCommand = new RelayCommand(async () => await ExportAsync(), () => !isExporting);
     }
 
-    public string StartedText { get; }
-    public string EndedText { get; }
+    public string StartedText => FormatDateTime(recording.StartedAt);
+    public string EndedText => stoppedAt.Date == recording.StartedAt.Date
+        ? stoppedAt.ToString("t", CultureInfo.CurrentCulture)
+        : FormatDateTime(stoppedAt);
     public string DurationText { get; }
-    public string AdaptersText { get; }
+    public string AdaptersText => recording.Adapters.Count > 0
+        ? string.Join(Strings.Format_ListSeparator, recording.Adapters)
+        : Strings.Recording_NoNetwork;
     public string TotalDownloadText { get; }
     public string TotalUploadText { get; }
 
@@ -68,6 +69,17 @@ public sealed class RecordingResultsViewModel
 
     public ExportStatusViewModel ExportStatus { get; }
     public ICommand ExportCommand => exportCommand;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    /// <summary>Refreshes the texts built here after the app's language changed.</summary>
+    public void RefreshLanguage()
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(StartedText)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndedText)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AdaptersText)));
+        ExportStatus.RefreshLanguage();
+    }
 
     private async Task ExportAsync()
     {
@@ -80,7 +92,7 @@ public sealed class RecordingResultsViewModel
         try
         {
             string? path = await fileSaveDialogService.PickSavePathAsync(
-                "Export recording",
+                Strings.Recording_ExportDialogTitle,
                 $"OpenNetMeter-recording-{recording.StartedAt.ToString("yyyyMMdd-HHmm", CultureInfo.InvariantCulture)}",
                 UsageExporter.FileTypes);
             if (string.IsNullOrWhiteSpace(path))

@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Format_Date" xml:space="preserve">
+    <value>d MMM yyyy</value>
+  </data>
+  <data name="Format_DateTime" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Format_WeekdayDate" xml:space="preserve">
+    <value>ddd, d MMM</value>
+  </data>
+  <data name="Format_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>हाँ</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>नहीं</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>एक्सपोर्ट</value>
+  </data>
+  <data name="Common_OpenFolder" xml:space="preserve">
+    <value>फ़ोल्डर खोलें</value>
+  </data>
+  <data name="Common_SearchOnline" xml:space="preserve">
+    <value>ऑनलाइन खोजें</value>
+  </data>
+  <data name="Common_Process" xml:space="preserve">
+    <value>प्रोसेस</value>
+  </data>
+  <data name="Common_Download" xml:space="preserve">
+    <value>डाउनलोड</value>
+  </data>
+  <data name="Common_Upload" xml:space="preserve">
+    <value>अपलोड</value>
+  </data>
+  <data name="Common_Total" xml:space="preserve">
+    <value>कुल</value>
+  </data>
+  <data name="Common_DL" xml:space="preserve">
+    <value>DL</value>
+  </data>
+  <data name="Common_UL" xml:space="preserve">
+    <value>UL</value>
+  </data>
+  <data name="Common_SupportApp" xml:space="preserve">
+    <value>OpenNetMeter को सपोर्ट करें ☕</value>
+  </data>
+  <data name="Main_TabSummary" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="Main_TabHistory" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="Main_TabSettings" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>परिचय</value>
+  </data>
+  <data name="Main_DownloadSpeed" xml:space="preserve">
+    <value>डाउनलोड स्पीड:</value>
+  </data>
+  <data name="Main_UploadSpeed" xml:space="preserve">
+    <value>अपलोड स्पीड:</value>
+  </data>
+  <data name="Main_Connected" xml:space="preserve">
+    <value>कनेक्टेड: {0}</value>
+  </data>
+  <data name="Main_Disconnected" xml:space="preserve">
+    <value>डिस्कनेक्टेड</value>
+  </data>
+  <data name="Main_Monitoring" xml:space="preserve">
+    <value>{0} की निगरानी हो रही है</value>
+  </data>
+  <data name="Main_NoActiveAdapter" xml:space="preserve">
+    <value>कोई सक्रिय अडैप्टर नहीं</value>
+  </data>
+  <data name="Main_PinnedAdapterWarning" xml:space="preserve">
+    <value>पिन किया गया अडैप्टर "{0}" कनेक्टेड नहीं है — कोई डेटा नहीं गिना जा रहा</value>
+  </data>
+  <data name="Main_PinnedAdapterFallbackName" xml:space="preserve">
+    <value>चुना गया अडैप्टर</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>संस्करण: {0}</value>
+  </data>
+  <data name="About_Maintainer" xml:space="preserve">
+    <value>यह ऐप Ashfaaq Riphque द्वारा बनाया और मेंटेन किया जाता है।</value>
+  </data>
+  <data name="About_ReportIssues" xml:space="preserve">
+    <value>अगर आपको ऐप में कोई समस्या मिले या सुधार का कोई सुझाव हो, तो यहाँ issue बनाएँ:</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>पुष्टि करें</value>
+  </data>
+  <data name="Confirm_DeleteAll" xml:space="preserve">
+    <value>चेतावनी! इससे सेव किए गए सभी प्रोफ़ाइल मिट जाएँगे।
+क्या आप फिर भी जारी रखना चाहते हैं?</value>
+  </data>
+  <data name="Confirm_ShortenRetention" xml:space="preserve">
+    <value>{0} से पुराना उपयोग इतिहास हमेशा के लिए मिटा दिया जाएगा।
+क्या आप फिर भी जारी रखना चाहते हैं?</value>
+  </data>
+  <data name="Summary_CurrentSession" xml:space="preserve">
+    <value>मौजूदा सेशन</value>
+  </data>
+  <data name="Summary_UsageFrom" xml:space="preserve">
+    <value>इस तारीख से उपयोग</value>
+  </data>
+  <data name="Summary_WeeklyTrend" xml:space="preserve">
+    <value>साप्ताहिक रुझान</value>
+  </data>
+  <data name="Summary_WeeklyTrendComparison" xml:space="preserve">
+    <value>पिछले 7 दिनों की तुलना में</value>
+  </data>
+  <data name="Summary_WeeklyTrendDayToolTip" xml:space="preserve">
+    <value>{0}  •  DL {1}  •  UL {2}</value>
+  </data>
+  <data name="Summary_ActiveProcesses" xml:space="preserve">
+    <value>सक्रिय प्रोसेस</value>
+  </data>
+  <data name="Summary_ProcessCountOne" xml:space="preserve">
+    <value>{0} प्रोसेस</value>
+  </data>
+  <data name="Summary_ProcessCount" xml:space="preserve">
+    <value>{0} प्रोसेस</value>
+  </data>
+  <data name="Summary_LastResult" xml:space="preserve">
+    <value>पिछला परिणाम</value>
+  </data>
+  <data name="Summary_LastResultToolTip" xml:space="preserve">
+    <value>पिछली रिकॉर्डिंग के परिणाम दिखाएँ</value>
+  </data>
+  <data name="Summary_Record" xml:space="preserve">
+    <value>रिकॉर्ड</value>
+  </data>
+  <data name="Summary_RecordToolTip" xml:space="preserve">
+    <value>जब तक आप रोकें नहीं, हर प्रोसेस का ट्रैफ़िक रिकॉर्ड करें</value>
+  </data>
+  <data name="Summary_Rec" xml:space="preserve">
+    <value>REC</value>
+  </data>
+  <data name="Summary_Stop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="Summary_StopToolTip" xml:space="preserve">
+    <value>रिकॉर्डिंग रोकें और परिणाम दिखाएँ</value>
+  </data>
+  <data name="Summary_ColumnName" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Summary_ColumnCurrentDownload" xml:space="preserve">
+    <value>अभी DL</value>
+  </data>
+  <data name="Summary_ColumnCurrentUpload" xml:space="preserve">
+    <value>अभी UL</value>
+  </data>
+  <data name="Summary_ColumnTotalDownload" xml:space="preserve">
+    <value>कुल DL</value>
+  </data>
+  <data name="Summary_ColumnTotalUpload" xml:space="preserve">
+    <value>कुल UL</value>
+  </data>
+  <data name="Summary_NetworkSpeed" xml:space="preserve">
+    <value>नेटवर्क स्पीड</value>
+  </data>
+  <data name="Recording_Title" xml:space="preserve">
+    <value>रिकॉर्डिंग के परिणाम</value>
+  </data>
+  <data name="Recording_NoTraffic" xml:space="preserve">
+    <value>कोई ट्रैफ़िक रिकॉर्ड नहीं हुआ।</value>
+  </data>
+  <data name="Recording_NoNetwork" xml:space="preserve">
+    <value>कोई नेटवर्क नहीं</value>
+  </data>
+  <data name="Recording_ExportToolTip" xml:space="preserve">
+    <value>इस रिकॉर्डिंग को CSV, JSON या HTML रिपोर्ट के रूप में सेव करें</value>
+  </data>
+  <data name="Recording_ExportDialogTitle" xml:space="preserve">
+    <value>रिकॉर्डिंग एक्सपोर्ट करें</value>
+  </data>
+  <data name="History_UsageOf" xml:space="preserve">
+    <value>नेटवर्क</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>कब से</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>कब तक</value>
+  </data>
+  <data name="History_Filter" xml:space="preserve">
+    <value>फ़िल्टर</value>
+  </data>
+  <data name="History_ExportToolTip" xml:space="preserve">
+    <value>इस प्रोफ़ाइल और तारीख सीमा का दैनिक उपयोग CSV, JSON या HTML रिपोर्ट के रूप में एक्सपोर्ट करें</value>
+  </data>
+  <data name="History_LastFiltered" xml:space="preserve">
+    <value>पिछला फ़िल्टर:</value>
+  </data>
+  <data name="History_DataReceived" xml:space="preserve">
+    <value>प्राप्त डेटा</value>
+  </data>
+  <data name="History_DataSent" xml:space="preserve">
+    <value>भेजा गया डेटा</value>
+  </data>
+  <data name="History_ExportDialogTitle" xml:space="preserve">
+    <value>उपयोग इतिहास एक्सपोर्ट करें</value>
+  </data>
+  <data name="Export_InProgress" xml:space="preserve">
+    <value>एक्सपोर्ट हो रहा है…</value>
+  </data>
+  <data name="Export_SuccessOne" xml:space="preserve">
+    <value>{0} पंक्ति यहाँ एक्सपोर्ट हुई:</value>
+  </data>
+  <data name="Export_Success" xml:space="preserve">
+    <value>{0} पंक्तियाँ यहाँ एक्सपोर्ट हुईं:</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>एक्सपोर्ट विफल रहा।</value>
+  </data>
+  <data name="Export_FileTypeCsv" xml:space="preserve">
+    <value>CSV फ़ाइल</value>
+  </data>
+  <data name="Export_FileTypeJson" xml:space="preserve">
+    <value>JSON फ़ाइल</value>
+  </data>
+  <data name="Export_FileTypeHtml" xml:space="preserve">
+    <value>HTML रिपोर्ट</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows शुरू होने पर चलाएँ</value>
+  </data>
+  <data name="Settings_StartWithWindowsHint" xml:space="preserve">
+    <value>साइन इन करने पर अपने आप शुरू हो</value>
+  </data>
+  <data name="Settings_MinimizeOnStart" xml:space="preserve">
+    <value>शुरू होने पर ट्रे में रखें</value>
+  </data>
+  <data name="Settings_MinimizeOnStartHint" xml:space="preserve">
+    <value>चुपचाप सिस्टम ट्रे में शुरू हो</value>
+  </data>
+  <data name="Settings_DarkMode" xml:space="preserve">
+    <value>डार्क मोड</value>
+  </data>
+  <data name="Settings_DarkModeHint" xml:space="preserve">
+    <value>इंटरफ़ेस के लिए डार्क थीम इस्तेमाल करें</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>ऐप और एक्सपोर्ट की गई रिपोर्ट की भाषा</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>सिस्टम डिफ़ॉल्ट</value>
+  </data>
+  <data name="Settings_MiniWidget" xml:space="preserve">
+    <value>मिनी विजेट</value>
+  </data>
+  <data name="Settings_ShowMiniWidget" xml:space="preserve">
+    <value>मिनी विजेट दिखाएँ</value>
+  </data>
+  <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
+    <value>लाइव स्पीड दिखाने वाला फ़्लोटिंग ओवरले</value>
+  </data>
+  <data name="Settings_Transparency" xml:space="preserve">
+    <value>पारदर्शिता</value>
+  </data>
+  <data name="Settings_TransparencyHint" xml:space="preserve">
+    <value>0% यानी पूरी तरह अपारदर्शी</value>
+  </data>
+  <data name="Settings_WidgetTotal" xml:space="preserve">
+    <value>विजेट का कुल</value>
+  </data>
+  <data name="Settings_WidgetTotalHint" xml:space="preserve">
+    <value>विजेट के कुल में क्या गिना जाए</value>
+  </data>
+  <data name="Settings_WidgetTotalSession" xml:space="preserve">
+    <value>यह सेशन</value>
+  </data>
+  <data name="Settings_WidgetTotalSinceDate" xml:space="preserve">
+    <value>तारीख से</value>
+  </data>
+  <data name="Settings_CountUsageFrom" xml:space="preserve">
+    <value>इस तारीख से उपयोग गिनें</value>
+  </data>
+  <data name="Settings_NetworkMonitoring" xml:space="preserve">
+    <value>नेटवर्क मॉनिटरिंग</value>
+  </data>
+  <data name="Settings_NetworkAdapter" xml:space="preserve">
+    <value>नेटवर्क अडैप्टर</value>
+  </data>
+  <data name="Settings_NetworkAdapterHint" xml:space="preserve">
+    <value>सिर्फ़ किसी एक अडैप्टर (जैसे VPN) का ट्रैफ़िक गिनने के लिए उसे पिन करें</value>
+  </data>
+  <data name="Settings_NetworkAdapterToolTip" xml:space="preserve">
+    <value>ऑटोमैटिक उस कनेक्शन के साथ चलता है जिसे Windows इंटरनेट ट्रैफ़िक के लिए इस्तेमाल करता है। पिन किया गया अडैप्टर अलग से मापा जाता है, और उसके डिस्कनेक्ट रहने पर कुछ नहीं गिना जाता।</value>
+  </data>
+  <data name="Settings_AdapterAutomatic" xml:space="preserve">
+    <value>ऑटोमैटिक (सुझाया गया)</value>
+  </data>
+  <data name="Settings_AdapterNotConnected" xml:space="preserve">
+    <value>{0} (कनेक्टेड नहीं)</value>
+  </data>
+  <data name="Settings_AdapterMissing" xml:space="preserve">
+    <value>कनेक्टेड नहीं है। इसके फिर से कनेक्ट होने या आपके ऑटोमैटिक चुनने तक कुछ नहीं गिना जाएगा।</value>
+  </data>
+  <data name="Settings_NetworksToMonitor" xml:space="preserve">
+    <value>किन नेटवर्क की निगरानी हो</value>
+  </data>
+  <data name="Settings_NetworksToMonitorHint" xml:space="preserve">
+    <value>सिर्फ़ इंटरनेट ट्रैफ़िक के लिए पब्लिक चुनें</value>
+  </data>
+  <data name="Settings_NetworkPrivate" xml:space="preserve">
+    <value>प्राइवेट</value>
+  </data>
+  <data name="Settings_NetworkPublic" xml:space="preserve">
+    <value>पब्लिक</value>
+  </data>
+  <data name="Settings_NetworkBoth" xml:space="preserve">
+    <value>दोनों</value>
+  </data>
+  <data name="Settings_SpeedFormat" xml:space="preserve">
+    <value>स्पीड फ़ॉर्मैट</value>
+  </data>
+  <data name="Settings_SpeedFormatHint" xml:space="preserve">
+    <value>लाइव स्पीड का परिमाण और इकाई</value>
+  </data>
+  <data name="Settings_Magnitude" xml:space="preserve">
+    <value>परिमाण</value>
+  </data>
+  <data name="Settings_Unit" xml:space="preserve">
+    <value>इकाई</value>
+  </data>
+  <data name="Settings_MagnitudeAuto" xml:space="preserve">
+    <value>ऑटो</value>
+  </data>
+  <data name="Settings_MagnitudeKilo" xml:space="preserve">
+    <value>किलो</value>
+  </data>
+  <data name="Settings_MagnitudeMega" xml:space="preserve">
+    <value>मेगा</value>
+  </data>
+  <data name="Settings_MagnitudeGiga" xml:space="preserve">
+    <value>गीगा</value>
+  </data>
+  <data name="Settings_UnitBits" xml:space="preserve">
+    <value>bps (बिट/सेकंड)</value>
+  </data>
+  <data name="Settings_UnitBytes" xml:space="preserve">
+    <value>Bps (बाइट/सेकंड)</value>
+  </data>
+  <data name="Settings_HistoryAndData" xml:space="preserve">
+    <value>इतिहास और डेटा</value>
+  </data>
+  <data name="Settings_Retention" xml:space="preserve">
+    <value>इतिहास कब तक रखें</value>
+  </data>
+  <data name="Settings_RetentionHint" xml:space="preserve">
+    <value>दैनिक उपयोग कितने समय तक रखा जाए</value>
+  </data>
+  <data name="Settings_RetentionForeverWarning" xml:space="preserve">
+    <value>इतिहास कभी नहीं मिटता, इसलिए डेटाबेस बढ़ता रहता है (अभी {0})। बहुत बड़ा हो जाए तो एक्सपोर्ट करें या छोटी अवधि चुनें।</value>
+  </data>
+  <data name="Retention_60Days" xml:space="preserve">
+    <value>60 दिन</value>
+  </data>
+  <data name="Retention_180Days" xml:space="preserve">
+    <value>180 दिन</value>
+  </data>
+  <data name="Retention_1Year" xml:space="preserve">
+    <value>1 साल</value>
+  </data>
+  <data name="Retention_Forever" xml:space="preserve">
+    <value>हमेशा</value>
+  </data>
+  <data name="Settings_ExportData" xml:space="preserve">
+    <value>उपयोग डेटा एक्सपोर्ट करें</value>
+  </data>
+  <data name="Settings_ExportDataHint" xml:space="preserve">
+    <value>पूरा सेव इतिहास CSV, JSON या HTML में सेव करें</value>
+  </data>
+  <data name="Settings_ExportButton" xml:space="preserve">
+    <value>एक्सपोर्ट…</value>
+  </data>
+  <data name="Settings_DeleteHistory" xml:space="preserve">
+    <value>उपयोग इतिहास मिटाएँ</value>
+  </data>
+  <data name="Settings_DeleteHistoryHint" xml:space="preserve">
+    <value>सभी सेव रिकॉर्ड मिट जाएँगे। इसे वापस नहीं लाया जा सकता।</value>
+  </data>
+  <data name="Settings_DeleteAllButton" xml:space="preserve">
+    <value>सब मिटाएँ…</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>गोपनीयता नीति</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>अपडेट जाँचें</value>
+  </data>
+  <data name="Settings_DownloadUpdate" xml:space="preserve">
+    <value>अपडेट डाउनलोड करें</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>अपडेट जाँचे जा रहे हैं…</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>नया संस्करण {0} उपलब्ध है!</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>आपके पास नवीनतम संस्करण है।</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>अपडेट जाँचने में त्रुटि हुई।</value>
+  </data>
+  <data name="Update_NoDownload" xml:space="preserve">
+    <value>डाउनलोड के लिए कोई अपडेट उपलब्ध नहीं है।</value>
+  </data>
+  <data name="Update_OpenFailed" xml:space="preserve">
+    <value>अपडेट का डाउनलोड लिंक खोलने में त्रुटि हुई।</value>
+  </data>
+  <data name="Widget_Open" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>छिपाएँ</value>
+  </data>
+  <data name="Widget_CurrentSession" xml:space="preserve">
+    <value>मौजूदा सेशन</value>
+  </data>
+  <data name="Widget_UsageFromToday" xml:space="preserve">
+    <value>आज का उपयोग</value>
+  </data>
+  <data name="Widget_UsageFromDate" xml:space="preserve">
+    <value>{0} से उपयोग</value>
+  </data>
+  <data name="Widget_ChooseDate" xml:space="preserve">
+    <value>तारीख चुनें…</value>
+  </data>
+  <data name="Widget_TotalLabel" xml:space="preserve">
+    <value>कुल:</value>
+  </data>
+  <data name="Widget_TodayLabel" xml:space="preserve">
+    <value>आज:</value>
+  </data>
+  <data name="Widget_SinceLabel" xml:space="preserve">
+    <value>कब से:</value>
+  </data>
+  <data name="Widget_UsageTodayToolTip" xml:space="preserve">
+    <value>आज का उपयोग, आधी रात से</value>
+  </data>
+  <data name="Widget_UsageSinceToolTip" xml:space="preserve">
+    <value>{0} से अब तक का उपयोग</value>
+  </data>
+  <data name="Widget_Pin" xml:space="preserve">
+    <value>पिन करें</value>
+  </data>
+  <data name="Widget_Unpin" xml:space="preserve">
+    <value>अनपिन करें</value>
+  </data>
+  <data name="Tray_ResetPositions" xml:space="preserve">
+    <value>सभी विंडो की जगह रीसेट करें</value>
+  </data>
+  <data name="Tray_ShowMiniWidget" xml:space="preserve">
+    <value>मिनी विजेट दिखाएँ</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="Tray_Minimized" xml:space="preserve">
+    <value>सिस्टम ट्रे में मिनिमाइज़ किया गया</value>
+  </data>
+  <data name="Report_UsageTitle" xml:space="preserve">
+    <value>OpenNetMeter उपयोग रिपोर्ट</value>
+  </data>
+  <data name="Report_RecordingTitle" xml:space="preserve">
+    <value>OpenNetMeter रिकॉर्डिंग</value>
+  </data>
+  <data name="Report_GeneratedOn" xml:space="preserve">
+    <value>OpenNetMeter द्वारा {0} को बनाई गई</value>
+  </data>
+  <data name="Report_TotalDownload" xml:space="preserve">
+    <value>कुल डाउनलोड</value>
+  </data>
+  <data name="Report_TotalUpload" xml:space="preserve">
+    <value>कुल अपलोड</value>
+  </data>
+  <data name="Report_Profile" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Report_Profiles" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Report_Period" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="Report_None" xml:space="preserve">
+    <value>कोई नहीं</value>
+  </data>
+  <data name="Report_NoData" xml:space="preserve">
+    <value>कोई डेटा नहीं</value>
+  </data>
+  <data name="Report_NoTraffic" xml:space="preserve">
+    <value>कोई ट्रैफ़िक दर्ज नहीं है।</value>
+  </data>
+  <data name="Report_ByProcess" xml:space="preserve">
+    <value>प्रोसेस के अनुसार</value>
+  </data>
+  <data name="Report_ByDay" xml:space="preserve">
+    <value>दिन के अनुसार</value>
+  </data>
+  <data name="Report_Share" xml:space="preserve">
+    <value>हिस्सा</value>
+  </data>
+  <data name="Report_Date" xml:space="preserve">
+    <value>तारीख</value>
+  </data>
+  <data name="Report_ExpandHint" xml:space="preserve">
+    <value>किसी प्रोसेस का दैनिक उपयोग देखने के लिए उस पर क्लिक करें।</value>
+  </data>
+  <data name="Report_ExactBytes" xml:space="preserve">
+    <value>{0} बाइट</value>
+  </data>
+  <data name="Report_Started" xml:space="preserve">
+    <value>शुरू</value>
+  </data>
+  <data name="Report_Ended" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="Report_StillRunning" xml:space="preserve">
+    <value>अभी चल रही है</value>
+  </data>
+  <data name="Report_Duration" xml:space="preserve">
+    <value>कुल समय</value>
+  </data>
+  <data name="Report_Adapters" xml:space="preserve">
+    <value>अडैप्टर</value>
+  </data>
+</root>

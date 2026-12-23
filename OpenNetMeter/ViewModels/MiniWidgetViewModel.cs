@@ -4,6 +4,7 @@ using System.Windows.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Properties;
 using OpenNetMeter.Utilities;
 
@@ -20,10 +21,10 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     private string uploadSpeedText = "4.8 Mbps";
     private string totalDownloadText = "1.24 GB";
     private string totalUploadText = "98.4 MB";
-    private string totalLabel = "Total:";
-    private string totalToolTip = "Current session";
+    private string totalLabel = Strings.Widget_TotalLabel;
+    private string totalToolTip = Strings.Widget_CurrentSession;
     private bool isUsageFromTotal;
-    private string usageFromMenuHeader = "Usage from today";
+    private string usageFromMenuHeader = Strings.Widget_UsageFromToday;
     private Action<bool> selectUsageFromTotal = _ => { };
     private string backgroundColor = "#cc252525";
     private bool isPinned;
@@ -103,6 +104,11 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(TotalToolTip));
         }
     }
+
+    public string OpenMenuHeader => Strings.Widget_Open;
+    public string HideMenuHeader => Strings.Widget_Hide;
+    public string SessionMenuHeader => Strings.Widget_CurrentSession;
+    public string ChooseDateMenuHeader => Strings.Widget_ChooseDate;
 
     public string UsageFromMenuHeader
     {
@@ -184,7 +190,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         ? (darkMode ? UnpinDarkImage : UnpinLightImage)
         : (darkMode ? PinDarkImage : PinLightImage);
 
-    public string PinToolTip => IsPinned ? "Unpin" : "Pin";
+    public string PinToolTip => IsPinned ? Strings.Widget_Unpin : Strings.Widget_Pin;
 
     public ICommand OpenMainWindowCommand { get; private set; } = new RelayCommand(() => { });
     public ICommand HideWidgetCommand { get; private set; } = new RelayCommand(() => { });
@@ -223,6 +229,19 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
             ? $"#{alpha:x2}252525"
             : $"#{alpha:x2}f1f1f1";
         OnPropertyChanged(nameof(PinIconSource));
+    }
+
+    /// <summary>
+    /// Refreshes the texts built here after the app's language changed. The totals' texts come from
+    /// <see cref="MiniWidgetSync"/>.
+    /// </summary>
+    public void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(PinToolTip));
+        OnPropertyChanged(nameof(OpenMenuHeader));
+        OnPropertyChanged(nameof(HideMenuHeader));
+        OnPropertyChanged(nameof(SessionMenuHeader));
+        OnPropertyChanged(nameof(ChooseDateMenuHeader));
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

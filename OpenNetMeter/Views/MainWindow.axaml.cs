@@ -1,9 +1,12 @@
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Controls.Primitives;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Services;
 using OpenNetMeter.ViewModels;
 using OpenNetMeter.Properties;
@@ -42,12 +45,27 @@ public partial class MainWindow : Window
         Closing += MainWindow_Closing;
         PositionChanged += MainWindow_PositionChanged;
         SizeChanged += MainWindow_SizeChanged;
+        Localizer.LanguageChanged += RefreshDatePickers;
 
         // The rest of the window is disabled while a dialog is open, so move focus into the dialog.
         // "No" is the safe default for confirmations.
         FocusWhenShown(ConfirmationOverlay, ConfirmNoButton);
         FocusWhenShown(AboutOverlay, AboutCloseButton);
         FocusWhenShown(RecordingResultsOverlay, RecordingResultsCloseButton);
+    }
+
+    /// <summary>
+    /// A DatePicker builds its month text only when its date or format changes, so after a language change the format
+    /// is changed and put back to get the month's name in the new language.
+    /// </summary>
+    private void RefreshDatePickers()
+    {
+        foreach (var picker in this.GetLogicalDescendants().OfType<DatePicker>())
+        {
+            var format = picker.MonthFormat;
+            picker.SetCurrentValue(DatePicker.MonthFormatProperty, "MM");
+            picker.SetCurrentValue(DatePicker.MonthFormatProperty, format);
+        }
     }
 
     private static void FocusWhenShown(Control overlay, Control target)
@@ -181,6 +199,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(System.EventArgs e)
     {
+        Localizer.LanguageChanged -= RefreshDatePickers;
         resizeTimer.Stop();
         relocationTimer.Stop();
 

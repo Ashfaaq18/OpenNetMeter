@@ -23,6 +23,7 @@ This program provides the following features,
 - record per-app data usage between Start and Stop (e.g. a game download or a video call), and export the result.
 - follows the network adapter Windows actually uses for internet traffic, so full-tunnel VPNs (WireGuard etc.) are counted per app. You can also pin a specific adapter.
 - A mini widget to show the network speed (can be placed over the taskbar), plus your usage for the session or since a date you choose.
+- available in English, Simplified Chinese, Hindi and German. Want another language, or found a mistake? See [how to translate](OpenNetMeter/Localization/README.md).
 
 ## Installation
 

@@ -3,6 +3,8 @@ namespace OpenNetMeter.Properties;
 public class AppSettings
 {
     public bool DarkMode { get; set; }
+    // Culture name of one of Localizer.Languages (e.g. "de"); empty = the Windows display language.
+    public string Language { get; set; } = string.Empty;
     public bool StartWithWin { get; set; }
     public bool MinimizeOnStart { get; set; } = true;
     public int WinPosX { get; set; }

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using OpenNetMeter.Localization;
 using OpenNetMeter.PlatformAbstractions;
 using OpenNetMeter.ViewModels;
 
@@ -18,11 +19,12 @@ internal sealed record UsageExportRow(DateOnly Date, string Adapter, string Proc
 /// </summary>
 internal static class UsageExporter
 {
-    public static readonly IReadOnlyList<FileTypeOption> FileTypes =
+    /// <summary>The save dialog's file types, named in the app's current language.</summary>
+    public static IReadOnlyList<FileTypeOption> FileTypes =>
     [
-        new FileTypeOption("CSV file", "csv"),
-        new FileTypeOption("JSON file", "json"),
-        new FileTypeOption("HTML report", "html")
+        new FileTypeOption(Strings.Export_FileTypeCsv, "csv"),
+        new FileTypeOption(Strings.Export_FileTypeJson, "json"),
+        new FileTypeOption(Strings.Export_FileTypeHtml, "html")
     ];
 
     /// <summary>
@@ -133,11 +135,11 @@ internal static class UsageExporter
         long totalDownload = rows.Sum(r => r.DownloadBytes);
         long totalUpload = rows.Sum(r => r.UploadBytes);
 
-        HtmlReport.WriteDocumentStart(writer, "OpenNetMeter usage report");
+        HtmlReport.WriteDocumentStart(writer, Strings.Report_UsageTitle);
         HtmlReport.WriteMeta(writer,
         [
-            (profiles.Count > 1 ? "Profiles" : "Profile", profiles.Count > 0 ? string.Join(", ", profiles) : "None"),
-            ("Period", FormatHtmlPeriod(rows, start, end)),
+            (profiles.Count > 1 ? Strings.Report_Profiles : Strings.Report_Profile, profiles.Count > 0 ? string.Join(Strings.Format_ListSeparator, profiles) : Strings.Report_None),
+            (Strings.Report_Period, FormatHtmlPeriod(rows, start, end)),
             (HtmlReport.TotalDownloadLabel, ByteSizeFormatter.FormatBytes(totalDownload)),
             (HtmlReport.TotalUploadLabel, ByteSizeFormatter.FormatBytes(totalUpload))
         ]);
@@ -150,10 +152,10 @@ internal static class UsageExporter
             writer.WriteLine("<section>");
             writer.WriteLine($"<h2>{HtmlReport.Encode(adapter.Key)}</h2>");
 
-            writer.WriteLine("<h3>By process</h3>");
+            writer.WriteLine($"<h3>{HtmlReport.Encode(Strings.Report_ByProcess)}</h3>");
             HtmlReport.WriteExpandableProcessTable(writer, SummarizeProcesses(adapter));
 
-            writer.WriteLine("<h3>By day</h3>");
+            writer.WriteLine($"<h3>{HtmlReport.Encode(Strings.Report_ByDay)}</h3>");
             HtmlReport.WriteDayTable(writer, adapter
                 .GroupBy(r => r.Date)
                 .Select(g => (Date: g.Key, Download: g.Sum(r => r.DownloadBytes), Upload: g.Sum(r => r.UploadBytes))));
@@ -193,7 +195,7 @@ internal static class UsageExporter
         }
 
         if (first == null || last == null)
-            return "No data";
+            return Strings.Report_NoData;
 
         return first == last
             ? HtmlReport.FormatDate(first.Value)

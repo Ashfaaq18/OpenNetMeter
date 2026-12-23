@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Utilities;
 
 namespace OpenNetMeter.Services;
@@ -48,7 +49,7 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
 
             var infoData = CreateNotifyIconData(handle, balloonIcon.Handle);
             infoData.uFlags = NIF_INFO;
-            infoData.szInfo = "Minimized to system tray";
+            infoData.szInfo = Strings.Tray_Minimized;
             infoData.szInfoTitle = string.Empty;
             infoData.dwInfoFlags = NIIF_NONE;
             infoData.uTimeoutOrVersion = 1000;
