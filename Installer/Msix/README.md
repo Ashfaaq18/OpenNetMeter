@@ -40,6 +40,9 @@ and only needs to be run when the app icon changes.
 
 ## App behaviour when packaged
 
+- Usage limit notifications can only be dismissed: there is no "Open OpenNetMeter" button, and clicking one just
+  closes it. Windows answers a click on a packaged app's notification by starting its exe, which requires
+  administrator rights, so the click would bring up a UAC prompt even with the app running.
 - The GitHub update check is hidden in Settings (`AppPackage.IsPackaged`): updates come from the Store.
 - Where the data lives depends on whether `%LOCALAPPDATA%\OpenNetMeter` already exists when the packaged
   app first runs (Windows only redirects folders the package creates itself under AppData):

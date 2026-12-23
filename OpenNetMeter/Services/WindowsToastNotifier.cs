@@ -26,6 +26,8 @@ internal sealed class WindowsToastNotifier : IDisposable
     private const string RegistrationKey = @"Software\Classes\AppUserModelId\" + AppId;
     private const string IconFileName = "notification-icon.png";
     private const string Tag = "usage-limit";
+    // Windows only removes a toast by app id if it has a group: an empty one is rejected as an invalid parameter.
+    private const string Group = "alerts";
     private const string DismissArgument = "dismiss";
 
     private readonly object sync = new();
@@ -37,7 +39,10 @@ internal sealed class WindowsToastNotifier : IDisposable
     /// <param name="title">First line.</param>
     /// <param name="message">Text below it.</param>
     /// <param name="untilDismissed">Stay on screen until the user reacts, instead of the usual few seconds.</param>
-    /// <param name="onClick">The toast or its Open button was clicked. Called on a worker thread.</param>
+    /// <param name="onClick">
+    /// The toast or its Open button was clicked. Called on a worker thread, and never in a Store package (see
+    /// <see cref="BuildXml"/>).
+    /// </param>
     /// <param name="onFailed">Windows accepted the toast but then couldn't show it. Called on a worker thread.</param>
     /// <returns>False if the toast couldn't be handed to Windows.</returns>
     public bool TryShow(string title, string message, bool untilDismissed, Action onClick, Action onFailed)
@@ -52,8 +57,8 @@ internal sealed class WindowsToastNotifier : IDisposable
                 RegisterAppOnce();
 
                 var xml = new XmlDocument();
-                xml.LoadXml(BuildXml(title, message, untilDismissed));
-                var toast = new ToastNotification(xml) { Tag = Tag };
+                xml.LoadXml(BuildXml(title, message, untilDismissed, canOpenApp: !AppPackage.IsPackaged));
+                var toast = new ToastNotification(xml) { Tag = Tag, Group = Group };
                 var notifier = CreateNotifier();
                 toast.Activated += (_, e) =>
                 {
@@ -93,9 +98,9 @@ internal sealed class WindowsToastNotifier : IDisposable
             {
                 // Its buttons lead nowhere once the app is gone.
                 if (AppPackage.IsPackaged)
-                    ToastNotificationManager.History.Remove(Tag);
+                    ToastNotificationManager.History.Remove(Tag, Group);
                 else
-                    ToastNotificationManager.History.Remove(Tag, string.Empty, AppId);
+                    ToastNotificationManager.History.Remove(Tag, Group, AppId);
             }
             catch (Exception ex)
             {
@@ -104,7 +109,13 @@ internal sealed class WindowsToastNotifier : IDisposable
         }
     }
 
-    internal static string BuildXml(string title, string message, bool untilDismissed)
+    /// <param name="canOpenApp">
+    /// False for a Store package. Windows answers a click on a package's toast by starting the package's exe, even if
+    /// the app is running, and as the exe requires administrator rights that brings up a UAC prompt. A toast activator
+    /// in the manifest doesn't help: Windows doesn't find the one an elevated app registers. So there is no Open button,
+    /// and a click on the toast only closes it.
+    /// </param>
+    internal static string BuildXml(string title, string message, bool untilDismissed, bool canOpenApp)
     {
         var toast = new XElement("toast",
             new XElement("visual",
@@ -113,15 +124,21 @@ internal sealed class WindowsToastNotifier : IDisposable
                     new XElement("text", title),
                     new XElement("text", message))));
 
+        // Without a background task to run, a background click does nothing.
+        if (!canOpenApp)
+            toast.Add(new XAttribute("activationType", "background"));
+
         if (untilDismissed)
         {
             // A reminder stays up until the user reacts, but Windows only honours that if the toast has a button.
             toast.Add(
                 new XAttribute("scenario", "reminder"),
                 new XElement("actions",
-                    new XElement("action",
-                        new XAttribute("content", "Open OpenNetMeter"),
-                        new XAttribute("arguments", "open")),
+                    canOpenApp
+                        ? new XElement("action",
+                            new XAttribute("content", "Open OpenNetMeter"),
+                            new XAttribute("arguments", "open"))
+                        : null,
                     new XElement("action",
                         new XAttribute("content", "Dismiss"),
                         new XAttribute("arguments", DismissArgument),

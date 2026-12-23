@@ -6,8 +6,8 @@ namespace OpenNetMeter.Tests;
 /// <summary>Only the toast's content: showing one would put it on the screen of whoever runs the tests.</summary>
 public class WindowsToastNotifierTests
 {
-    private static XElement Build(bool untilDismissed, string message = "message") =>
-        XElement.Parse(WindowsToastNotifier.BuildXml("title", message, untilDismissed));
+    private static XElement Build(bool untilDismissed, string message = "message", bool canOpenApp = true) =>
+        XElement.Parse(WindowsToastNotifier.BuildXml("title", message, untilDismissed, canOpenApp));
 
     [Fact]
     public void Text_IsEscaped()
@@ -43,6 +43,19 @@ public class WindowsToastNotifierTests
     {
         var toast = Build(untilDismissed: false);
         Assert.Null(toast.Attribute("scenario"));
+        Assert.Null(toast.Attribute("activationType"));
         Assert.Empty(toast.Descendants("action"));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void InAStorePackage_NothingOnTheToastStartsTheApp(bool untilDismissed)
+    {
+        var toast = Build(untilDismissed, canOpenApp: false);
+        Assert.Equal("background", toast.Attribute("activationType")?.Value);
+        Assert.All(toast.Descendants("action"), a => Assert.Equal("system", a.Attribute("activationType")?.Value));
+        // Still a button on the one that stays up: Windows wouldn't keep it there without.
+        Assert.Equal(untilDismissed ? 1 : 0, toast.Descendants("action").Count());
     }
 }
