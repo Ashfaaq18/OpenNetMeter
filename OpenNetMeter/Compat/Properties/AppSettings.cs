@@ -13,6 +13,16 @@ public class AppSettings
     public int WinHeight { get; set; } = 600;
     public bool MainWindowPositionInitialized { get; set; }
     public bool MiniWidgetVisibility { get; set; } = true;
+    // ViewModels.MiniWidgetPlacement: in the taskbar (new installs) or floating. A settings file from before the
+    // taskbar widget existed keeps the floating widget its user knows (see SettingsManager.Load).
+    public int MiniWidgetPlacement { get; set; } = ViewModels.MiniWidgetPlacement.Taskbar;
+    // How far the taskbar widget sits from the notification area, in device-independent pixels, after the user
+    // dragged it; MiniWidgetPlacement.AutomaticOffset until then.
+    public int MiniWidgetTaskbarOffset { get; set; } = ViewModels.MiniWidgetPlacement.AutomaticOffset;
+    // Whether the taskbar widget shows the totals next to the speeds.
+    public bool MiniWidgetTaskbarTotals { get; set; } = true;
+    // Hide the floating widget while a full-screen app covers its monitor. (The taskbar widget always goes with the taskbar.)
+    public bool MiniWidgetHideInFullScreen { get; set; } = true;
     public bool MiniWidgetPinned { get; set; }
     public int MiniWidgetPosX { get; set; }
     public int MiniWidgetPosY { get; set; }

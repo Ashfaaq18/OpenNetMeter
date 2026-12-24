@@ -85,6 +85,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         miniWidget.SetTotalActions(
             usageFrom => Settings.MiniWidgetTotalMode = usageFrom ? MiniWidgetUsageFrom.ModeUsageFrom : MiniWidgetUsageFrom.ModeSession,
             ChooseWidgetUsageFromDate);
+        miniWidget.SetPlacementAction(inTaskbar => Settings.MiniWidgetPlacement = inTaskbar ? MiniWidgetPlacement.Taskbar : MiniWidgetPlacement.Floating);
 
         SwitchTabCommand = new ParameterRelayCommand(parameter =>
         {

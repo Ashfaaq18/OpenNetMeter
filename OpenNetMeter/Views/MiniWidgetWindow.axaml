@@ -97,6 +97,8 @@
                   Command="{Binding OpenMainWindowCommand}"/>
         <MenuItem Header="{Binding HideMenuHeader}"
                   Command="{Binding HideWidgetCommand}"/>
+        <MenuItem Header="{Binding PlacementMenuHeader}"
+                  Command="{Binding TogglePlacementCommand}"/>
         <Separator/>
         <MenuItem Header="{Binding SessionMenuHeader}"
                   ToggleType="Radio"

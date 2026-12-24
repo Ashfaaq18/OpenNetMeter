@@ -14,6 +14,13 @@ internal sealed class WindowsWidgetZOrderHelper : IDisposable
 
     private readonly Window window;
     private readonly DispatcherTimer timer;
+    // Hidden by this helper because a full-screen app is showing. The window stays "shown" to the rest of the app.
+    private bool cloaked;
+
+    /// <summary>
+    /// Hide the widget while a full-screen app (a video, a game) covers its monitor, the way the taskbar does.
+    /// </summary>
+    public bool HideInFullScreen { get; set; } = true;
 
     public WindowsWidgetZOrderHelper(Window window)
     {
@@ -30,6 +37,7 @@ internal sealed class WindowsWidgetZOrderHelper : IDisposable
     public void Stop()
     {
         timer.Stop();
+        SetCloaked(false);
     }
 
     public void Dispose()
@@ -38,12 +46,54 @@ internal sealed class WindowsWidgetZOrderHelper : IDisposable
         timer.Tick -= Timer_Tick;
     }
 
+    private void SetCloaked(bool value)
+    {
+        if (cloaked == value)
+            return;
+
+        var windowHandle = window.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+        // Cloaked rather than hidden: the widget's own state (and the setting that shows it) doesn't change.
+        if (WindowsDwmCloak.TrySetCloaked(windowHandle, value) || !value)
+            cloaked = value;
+    }
+
+    private bool IsFullScreenAppShowing(IntPtr windowHandle)
+    {
+        var monitor = WidgetNative.GetMonitorRect(windowHandle);
+        if (monitor.Width <= 0 || monitor.Height <= 0)
+            return false;
+
+        // The foreground window is the usual case. The window in the middle of the widget's monitor covers a video
+        // left playing full screen there while the user works on another monitor.
+        var centre = new WidgetNative.Point { X = monitor.X + monitor.Width / 2, Y = monitor.Y + monitor.Height / 2 };
+        var atCentre = WidgetNative.GetAncestor(WidgetNative.WindowFromPoint(centre), WidgetNative.GaRoot);
+        return CoversMonitor(WidgetNative.GetForegroundWindow(), monitor) || CoversMonitor(atCentre, monitor);
+    }
+
+    private static bool CoversMonitor(IntPtr candidate, Avalonia.PixelRect monitor)
+    {
+        if (candidate == IntPtr.Zero || WidgetNative.IsOwnWindow(candidate))
+            return false;
+
+        var style = WidgetNative.GetStyle(candidate, WidgetNative.GwlStyle);
+        var hasFrame = (style & WidgetNative.WsCaption) == WidgetNative.WsCaption || (style & WidgetNative.WsThickFrame) != 0;
+        return FullScreenWindowCheck.IsFullScreen(
+            WidgetNative.GetClassName(candidate),
+            WidgetNative.GetScreenRect(candidate),
+            monitor,
+            maximizedWithFrame: hasFrame && WidgetNative.IsZoomed(candidate));
+    }
+
     private void Timer_Tick(object? sender, EventArgs e)
     {
         try
         {
             var windowHandle = window.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
             if (windowHandle == IntPtr.Zero)
+                return;
+
+            SetCloaked(HideInFullScreen && IsFullScreenAppShowing(windowHandle));
+            if (cloaked)
                 return;
 
             var shellTray = FindWindowEx(IntPtr.Zero, IntPtr.Zero, ShellTrayWindowClass, string.Empty);

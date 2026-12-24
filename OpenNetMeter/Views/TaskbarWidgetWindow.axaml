@@ -1,0 +1,206 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:OpenNetMeter.ViewModels"
+        x:Class="OpenNetMeter.Views.TaskbarWidgetWindow"
+        x:DataType="vm:MiniWidgetViewModel"
+        CanResize="False"
+        SystemDecorations="None"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        WindowStartupLocation="Manual"
+        Background="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        TransparencyLevelHint="Transparent"
+        RenderOptions.TextRenderingMode="Antialias">
+  <!-- The mini widget when it lives in the taskbar. WindowsTaskbarWidgetHost makes this window a child of the
+       taskbar and sizes it to the taskbar's thickness; the other dimension follows the content. Text is drawn
+       without subpixel colours because there is no opaque background to blend them into. -->
+  <Design.DataContext>
+    <vm:MiniWidgetViewModel />
+  </Design.DataContext>
+
+  <Window.Resources>
+    <ResourceDictionary>
+      <!-- Follows the taskbar's colour (the Windows mode), not the app's own theme. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="BrushDockText" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="BrushDockTextMuted" Color="#C8FFFFFF"/>
+          <!-- Never fully transparent: Windows passes clicks on fully transparent pixels to the taskbar behind. -->
+          <SolidColorBrush x:Key="BrushDockIdle" Color="#01FFFFFF"/>
+          <SolidColorBrush x:Key="BrushDockHover" Color="#18FFFFFF"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="BrushDockText" Color="#E6000000"/>
+          <SolidColorBrush x:Key="BrushDockTextMuted" Color="#A0000000"/>
+          <SolidColorBrush x:Key="BrushDockIdle" Color="#01000000"/>
+          <SolidColorBrush x:Key="BrushDockHover" Color="#12000000"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="Border.dock">
+      <Setter Property="Background" Value="{DynamicResource BrushDockIdle}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Margin" Value="0,4"/>
+      <Setter Property="Padding" Value="8,0"/>
+    </Style>
+    <Style Selector="Border.dock.vertical">
+      <Setter Property="Margin" Value="3,0"/>
+      <Setter Property="Padding" Value="0,5"/>
+    </Style>
+    <Style Selector="Border.dock:pointerover">
+      <Setter Property="Background" Value="{DynamicResource BrushDockHover}"/>
+    </Style>
+    <Style Selector="Border.dock.limitWarning">
+      <Setter Property="BorderBrush" Value="{DynamicResource BrushWarning}"/>
+    </Style>
+    <Style Selector="Border.dock.limitReached">
+      <Setter Property="BorderBrush" Value="{DynamicResource BrushDangerBright}"/>
+    </Style>
+    <Style Selector="TextBlock.arrow">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.speed">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{DynamicResource BrushDockText}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.total">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="{DynamicResource BrushDockTextMuted}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.unit">
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="Foreground" Value="{DynamicResource BrushDockTextMuted}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+  </Window.Styles>
+
+  <Border x:Name="Chrome"
+          Classes="dock"
+          Classes.vertical="{Binding IsTaskbarVertical}"
+          Classes.limitWarning="{Binding IsUsageLimitWarning}"
+          Classes.limitReached="{Binding IsUsageLimitReached}"
+          ToolTip.Tip="{Binding TaskbarToolTip}"
+          PointerPressed="Chrome_PointerPressed"
+          PointerMoved="Chrome_PointerMoved"
+          PointerReleased="Chrome_PointerReleased"
+          PointerCaptureLost="Chrome_PointerCaptureLost">
+    <Border.ContextMenu>
+      <!-- Bound rather than DynamicResource: a closed menu isn't in the tree, so it would miss a language change. -->
+      <ContextMenu>
+        <MenuItem Header="{Binding OpenMenuHeader}"
+                  Command="{Binding OpenMainWindowCommand}"/>
+        <MenuItem Header="{Binding HideMenuHeader}"
+                  Command="{Binding HideWidgetCommand}"/>
+        <MenuItem Header="{Binding PlacementMenuHeader}"
+                  Command="{Binding TogglePlacementCommand}"/>
+        <Separator/>
+        <MenuItem Header="{Binding SessionMenuHeader}"
+                  ToggleType="Radio"
+                  GroupName="TaskbarWidgetTotal"
+                  IsChecked="{Binding IsSessionTotal, Mode=TwoWay}"/>
+        <MenuItem Header="{Binding UsageFromMenuHeader}"
+                  ToggleType="Radio"
+                  GroupName="TaskbarWidgetTotal"
+                  IsChecked="{Binding IsUsageFromTotal, Mode=TwoWay}"/>
+        <MenuItem Header="{Binding ChooseDateMenuHeader}"
+                  Command="{Binding ChooseUsageFromDateCommand}"/>
+      </ContextMenu>
+    </Border.ContextMenu>
+
+    <Panel>
+      <!-- Taskbar at the bottom or top: two rows, the full speed text and (optionally) the total beside it.
+           Scales down on a taskbar too thin for two rows (Windows 10 with small buttons). -->
+      <Viewbox IsVisible="{Binding !IsTaskbarVertical}"
+               Stretch="Uniform"
+               StretchDirection="DownOnly">
+        <Grid ColumnDefinitions="Auto,Auto,Auto"
+              RowDefinitions="Auto,Auto"
+              ColumnSpacing="5"
+              RowSpacing="1"
+              VerticalAlignment="Center">
+          <TextBlock Grid.Row="0" Grid.Column="0"
+                     Classes="arrow"
+                     Text="↓"
+                     Foreground="{DynamicResource BrushDownload}"/>
+          <TextBlock Grid.Row="0" Grid.Column="1"
+                     Classes="speed"
+                     MinWidth="64"
+                     Text="{Binding DownloadSpeedText}"/>
+          <TextBlock Grid.Row="0" Grid.Column="2"
+                     Classes="total"
+                     MinWidth="50"
+                     Margin="3,0,0,0"
+                     IsVisible="{Binding ShowTaskbarTotals}"
+                     Text="{Binding TotalDownloadText}"/>
+          <TextBlock Grid.Row="1" Grid.Column="0"
+                     Classes="arrow"
+                     Text="↑"
+                     Foreground="{DynamicResource BrushUpload}"/>
+          <TextBlock Grid.Row="1" Grid.Column="1"
+                     Classes="speed"
+                     MinWidth="64"
+                     Text="{Binding UploadSpeedText}"/>
+          <TextBlock Grid.Row="1" Grid.Column="2"
+                     Classes="total"
+                     MinWidth="50"
+                     Margin="3,0,0,0"
+                     IsVisible="{Binding ShowTaskbarTotals}"
+                     Text="{Binding TotalUploadText}"/>
+        </Grid>
+      </Viewbox>
+
+      <!-- Taskbar on the left or right: it is only about as wide as one icon, so everything is stacked, with the
+           number and its unit on separate lines like the taskbar's own clock. A line that is still too wide
+           scales down. -->
+      <StackPanel IsVisible="{Binding IsTaskbarVertical}"
+                  Spacing="6"
+                  VerticalAlignment="Center">
+        <StackPanel>
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+            <StackPanel Orientation="Horizontal" Spacing="1">
+              <TextBlock Classes="arrow"
+                         Text="↓"
+                         Foreground="{DynamicResource BrushDownload}"/>
+              <TextBlock Classes="speed"
+                         Text="{Binding DownloadSpeedValue}"/>
+            </StackPanel>
+          </Viewbox>
+          <TextBlock Classes="unit"
+                     Text="{Binding DownloadSpeedUnit}"/>
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
+                   IsVisible="{Binding ShowTaskbarTotals}">
+            <TextBlock Classes="unit"
+                       Text="{Binding TotalDownloadText}"/>
+          </Viewbox>
+        </StackPanel>
+        <StackPanel>
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+            <StackPanel Orientation="Horizontal" Spacing="1">
+              <TextBlock Classes="arrow"
+                         Text="↑"
+                         Foreground="{DynamicResource BrushUpload}"/>
+              <TextBlock Classes="speed"
+                         Text="{Binding UploadSpeedValue}"/>
+            </StackPanel>
+          </Viewbox>
+          <TextBlock Classes="unit"
+                     Text="{Binding UploadSpeedUnit}"/>
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
+                   IsVisible="{Binding ShowTaskbarTotals}">
+            <TextBlock Classes="unit"
+                       Text="{Binding TotalUploadText}"/>
+          </Viewbox>
+        </StackPanel>
+      </StackPanel>
+    </Panel>
+  </Border>
+</Window>

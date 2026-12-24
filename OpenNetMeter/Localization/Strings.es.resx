@@ -303,13 +303,37 @@
     <value>Mostrar miniwidget</value>
   </data>
   <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
-    <value>Ventana flotante con las velocidades en tiempo real</value>
+    <value>Velocidades en tiempo real en la barra de tareas o en una ventana flotante</value>
+  </data>
+  <data name="Settings_WidgetPosition" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="Settings_WidgetPositionHint" xml:space="preserve">
+    <value>En la barra de tareas o en una ventana que puedes arrastrar a cualquier sitio</value>
+  </data>
+  <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
+    <value>Barra de tareas</value>
+  </data>
+  <data name="Settings_WidgetPositionFloating" xml:space="preserve">
+    <value>Flotante</value>
   </data>
   <data name="Settings_Transparency" xml:space="preserve">
     <value>Transparencia</value>
   </data>
   <data name="Settings_TransparencyHint" xml:space="preserve">
     <value>0 % es totalmente opaco</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreen" xml:space="preserve">
+    <value>Ocultar en pantalla completa</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreenHint" xml:space="preserve">
+    <value>Oculta el widget mientras se muestra una aplicación o un vídeo a pantalla completa</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotals" xml:space="preserve">
+    <value>Mostrar totales</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotalsHint" xml:space="preserve">
+    <value>Muestra el total del widget junto a las velocidades. Siempre aparece en la información en pantalla</value>
   </data>
   <data name="Settings_WidgetTotal" xml:space="preserve">
     <value>Total del widget</value>
@@ -547,6 +571,12 @@
   </data>
   <data name="Widget_Hide" xml:space="preserve">
     <value>Ocultar</value>
+  </data>
+  <data name="Widget_MoveToTaskbar" xml:space="preserve">
+    <value>Mover a la barra de tareas</value>
+  </data>
+  <data name="Widget_MakeFloating" xml:space="preserve">
+    <value>Hacer flotante</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Sesión actual</value>

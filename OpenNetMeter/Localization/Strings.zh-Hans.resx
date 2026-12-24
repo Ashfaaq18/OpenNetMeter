@@ -303,13 +303,37 @@
     <value>显示迷你悬浮窗</value>
   </data>
   <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
-    <value>显示实时速度的悬浮窗口</value>
+    <value>在任务栏或悬浮窗口中显示实时速度</value>
+  </data>
+  <data name="Settings_WidgetPosition" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Settings_WidgetPositionHint" xml:space="preserve">
+    <value>显示在任务栏中，或作为可随意拖动的窗口</value>
+  </data>
+  <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
+    <value>任务栏</value>
+  </data>
+  <data name="Settings_WidgetPositionFloating" xml:space="preserve">
+    <value>悬浮</value>
   </data>
   <data name="Settings_Transparency" xml:space="preserve">
     <value>透明度</value>
   </data>
   <data name="Settings_TransparencyHint" xml:space="preserve">
     <value>0% 为完全不透明</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreen" xml:space="preserve">
+    <value>全屏时隐藏</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreenHint" xml:space="preserve">
+    <value>全屏应用或视频显示时隐藏悬浮窗</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotals" xml:space="preserve">
+    <value>显示总量</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotalsHint" xml:space="preserve">
+    <value>在速度旁显示悬浮窗总量。工具提示中始终会显示</value>
   </data>
   <data name="Settings_WidgetTotal" xml:space="preserve">
     <value>悬浮窗总量</value>
@@ -547,6 +571,12 @@
   </data>
   <data name="Widget_Hide" xml:space="preserve">
     <value>隐藏</value>
+  </data>
+  <data name="Widget_MoveToTaskbar" xml:space="preserve">
+    <value>移到任务栏</value>
+  </data>
+  <data name="Widget_MakeFloating" xml:space="preserve">
+    <value>改为悬浮</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>本次会话</value>

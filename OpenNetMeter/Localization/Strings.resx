@@ -347,13 +347,39 @@ Do you still want to continue?</value>
     <value>Show mini widget</value>
   </data>
   <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
-    <value>Floating overlay showing live speeds</value>
+    <value>Live speeds in the taskbar or in a floating window</value>
+  </data>
+  <data name="Settings_WidgetPosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Settings_WidgetPositionHint" xml:space="preserve">
+    <value>In the taskbar, or a window you can drag anywhere</value>
+  </data>
+  <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
+    <value>Taskbar</value>
+    <comment>Option: the mini widget sits inside the Windows taskbar. Short.</comment>
+  </data>
+  <data name="Settings_WidgetPositionFloating" xml:space="preserve">
+    <value>Floating</value>
+    <comment>Option: the mini widget is a small window of its own. Short.</comment>
   </data>
   <data name="Settings_Transparency" xml:space="preserve">
     <value>Transparency</value>
   </data>
   <data name="Settings_TransparencyHint" xml:space="preserve">
     <value>0% is fully opaque</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreen" xml:space="preserve">
+    <value>Hide in full screen</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreenHint" xml:space="preserve">
+    <value>Hide the widget while a full-screen app or video is showing</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotals" xml:space="preserve">
+    <value>Show totals</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotalsHint" xml:space="preserve">
+    <value>Show the widget total next to the speeds. It is always in the tooltip</value>
   </data>
   <data name="Settings_WidgetTotal" xml:space="preserve">
     <value>Widget total</value>
@@ -616,6 +642,14 @@ Do you still want to continue?</value>
   </data>
   <data name="Widget_Hide" xml:space="preserve">
     <value>Hide</value>
+  </data>
+  <data name="Widget_MoveToTaskbar" xml:space="preserve">
+    <value>Move to taskbar</value>
+    <comment>Menu item on the floating widget: put it inside the Windows taskbar.</comment>
+  </data>
+  <data name="Widget_MakeFloating" xml:space="preserve">
+    <value>Make floating</value>
+    <comment>Menu item on the taskbar widget: turn it back into a floating window.</comment>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Current session</value>

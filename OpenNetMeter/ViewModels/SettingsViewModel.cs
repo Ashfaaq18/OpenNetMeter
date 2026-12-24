@@ -23,6 +23,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private const string RepositoryUri = "https://github.com/Ashfaaq18/OpenNetMeter";
     private const string PrivacyPolicyUri = "https://github.com/Ashfaaq18/OpenNetMeter/blob/main/PRIVACY.md";
 
+    private readonly MiniWidgetViewModel miniWidgetViewModel;
     private readonly IMiniWidgetService miniWidgetService;
     private readonly IStartupRegistrationService startupRegistrationService;
     private readonly IExternalLinkService externalLinkService;
@@ -44,6 +45,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private int selectedLanguageIndex;
     private bool miniWidgetVisible = true;
     private double miniWidgetTransparency = 20;
+    private int miniWidgetPlacement;
+    private bool miniWidgetTaskbarTotals = true;
+    private bool miniWidgetHideInFullScreen = true;
     private int miniWidgetTotalMode;
     private string miniWidgetUsageFromStored = MiniWidgetUsageFrom.FollowToday;
     private int selectedNetworkTargetIndex = 2;
@@ -65,6 +69,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     public SettingsViewModel(MiniWidgetViewModel miniWidgetViewModel, IMiniWidgetService miniWidgetService, IStartupRegistrationService startupRegistrationService, IExternalLinkService externalLinkService, IThemeService themeService, IFileSaveDialogService fileSaveDialogService, IFileRevealService fileRevealService, INetworkCaptureService networkCaptureService)
     {
         ExportStatus = new ExportStatusViewModel(fileRevealService);
+        this.miniWidgetViewModel = miniWidgetViewModel;
         this.miniWidgetService = miniWidgetService;
         this.startupRegistrationService = startupRegistrationService;
         this.externalLinkService = externalLinkService;
@@ -78,6 +83,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         selectedLanguageIndex = IndexOfLanguage(settings.Language);
         miniWidgetVisible = settings.MiniWidgetVisibility;
         miniWidgetTransparency = settings.MiniWidgetTransparentSlider;
+        miniWidgetPlacement = ViewModels.MiniWidgetPlacement.Normalize(settings.MiniWidgetPlacement);
+        miniWidgetTaskbarTotals = settings.MiniWidgetTaskbarTotals;
+        miniWidgetHideInFullScreen = settings.MiniWidgetHideInFullScreen;
         miniWidgetTotalMode = MiniWidgetUsageFrom.NormalizeMode(settings.MiniWidgetTotalMode);
         miniWidgetUsageFromStored = settings.MiniWidgetUsageFromDate ?? MiniWidgetUsageFrom.FollowToday;
         selectedNetworkTargetIndex = settings.NetworkType;
@@ -258,6 +266,77 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             SettingsManager.Save();
             miniWidgetService.RefreshAppearance(DarkMode, (int)Math.Round(value));
             OnPropertyChanged(nameof(MiniWidgetTransparency));
+        }
+    }
+
+    /// <summary><see cref="ViewModels.MiniWidgetPlacement.Taskbar"/> or <see cref="ViewModels.MiniWidgetPlacement.Floating"/>.</summary>
+    public int MiniWidgetPlacement
+    {
+        get => miniWidgetPlacement;
+        set
+        {
+            value = ViewModels.MiniWidgetPlacement.Normalize(value);
+            if (miniWidgetPlacement == value)
+                return;
+            miniWidgetPlacement = value;
+            SettingsManager.Current.MiniWidgetPlacement = value;
+            SettingsManager.Save();
+            miniWidgetService.ApplySettings();
+            OnPropertyChanged(nameof(MiniWidgetPlacement));
+            OnPropertyChanged(nameof(IsMiniWidgetInTaskbar));
+            OnPropertyChanged(nameof(IsMiniWidgetFloating));
+        }
+    }
+
+    public bool IsMiniWidgetInTaskbar
+    {
+        get => MiniWidgetPlacement == ViewModels.MiniWidgetPlacement.Taskbar;
+        set
+        {
+            if (value)
+                MiniWidgetPlacement = ViewModels.MiniWidgetPlacement.Taskbar;
+        }
+    }
+
+    public bool IsMiniWidgetFloating
+    {
+        get => MiniWidgetPlacement == ViewModels.MiniWidgetPlacement.Floating;
+        set
+        {
+            if (value)
+                MiniWidgetPlacement = ViewModels.MiniWidgetPlacement.Floating;
+        }
+    }
+
+    /// <summary>Whether the widget in the taskbar shows the totals next to the speeds.</summary>
+    public bool MiniWidgetTaskbarTotals
+    {
+        get => miniWidgetTaskbarTotals;
+        set
+        {
+            if (miniWidgetTaskbarTotals == value)
+                return;
+            miniWidgetTaskbarTotals = value;
+            SettingsManager.Current.MiniWidgetTaskbarTotals = value;
+            SettingsManager.Save();
+            miniWidgetViewModel.ShowTaskbarTotals = value;
+            OnPropertyChanged(nameof(MiniWidgetTaskbarTotals));
+        }
+    }
+
+    /// <summary>Whether the floating widget hides while a full-screen app covers its monitor.</summary>
+    public bool MiniWidgetHideInFullScreen
+    {
+        get => miniWidgetHideInFullScreen;
+        set
+        {
+            if (miniWidgetHideInFullScreen == value)
+                return;
+            miniWidgetHideInFullScreen = value;
+            SettingsManager.Current.MiniWidgetHideInFullScreen = value;
+            SettingsManager.Save();
+            miniWidgetService.ApplySettings();
+            OnPropertyChanged(nameof(MiniWidgetHideInFullScreen));
         }
     }
 

@@ -18,6 +18,10 @@ public sealed class PlaceholderMiniWidgetService : IMiniWidgetService
     {
     }
 
+    public void ApplySettings()
+    {
+    }
+
     public void RefreshAppearance(bool darkMode, int transparency)
     {
     }

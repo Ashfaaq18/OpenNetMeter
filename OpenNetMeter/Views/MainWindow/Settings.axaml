@@ -144,20 +144,61 @@
               <Border Classes="rowDivider"/>
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                  <TextBlock Text="{DynamicResource Str.Settings_Transparency}" Classes="settingTitle"/>
-                  <TextBlock Text="{DynamicResource Str.Settings_TransparencyHint}" Classes="settingHint"/>
+                  <TextBlock Text="{DynamicResource Str.Settings_WidgetPosition}" Classes="settingTitle"/>
+                  <TextBlock Text="{DynamicResource Str.Settings_WidgetPositionHint}" Classes="settingHint"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                  <Slider Width="140" Minimum="0" Maximum="100" VerticalAlignment="Center"
-                          IsSnapToTickEnabled="True" TickFrequency="1"
-                          Value="{Binding MiniWidgetTransparency, Mode=TwoWay}"
-                          IsEnabled="{Binding MiniWidgetVisible}"/>
-                  <TextBlock MinWidth="34" TextAlignment="Right" VerticalAlignment="Center"
-                             Foreground="{DynamicResource BrushTextSecondaryAlt}" FontSize="11">
-                    <Run Text="{Binding MiniWidgetTransparency}"/><Run Text="%"/>
-                  </TextBlock>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <RadioButton GroupName="WidgetPosition" Classes="pill"
+                               IsChecked="{Binding IsMiniWidgetInTaskbar, Mode=TwoWay}">
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetPositionTaskbar}"/>
+                  </RadioButton>
+                  <RadioButton GroupName="WidgetPosition" Classes="pill"
+                               IsChecked="{Binding IsMiniWidgetFloating, Mode=TwoWay}">
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetPositionFloating}"/>
+                  </RadioButton>
                 </StackPanel>
               </Grid>
+              <!-- Only the floating widget has a background to see through, and only it can be in a full-screen
+                   app's way: in the taskbar the widget goes wherever the taskbar goes. -->
+              <StackPanel IsVisible="{Binding IsMiniWidgetFloating}">
+                <Border Classes="rowDivider"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Str.Settings_Transparency}" Classes="settingTitle"/>
+                    <TextBlock Text="{DynamicResource Str.Settings_TransparencyHint}" Classes="settingHint"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Slider Width="140" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                            IsSnapToTickEnabled="True" TickFrequency="1"
+                            Value="{Binding MiniWidgetTransparency, Mode=TwoWay}"
+                            IsEnabled="{Binding MiniWidgetVisible}"/>
+                    <TextBlock MinWidth="34" TextAlignment="Right" VerticalAlignment="Center"
+                               Foreground="{DynamicResource BrushTextSecondaryAlt}" FontSize="11">
+                      <Run Text="{Binding MiniWidgetTransparency}"/><Run Text="%"/>
+                    </TextBlock>
+                  </StackPanel>
+                </Grid>
+                <Border Classes="rowDivider"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetHideFullScreen}" Classes="settingTitle"/>
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetHideFullScreenHint}" Classes="settingHint"/>
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" IsChecked="{Binding MiniWidgetHideInFullScreen, Mode=TwoWay}"
+                                VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
+                </Grid>
+              </StackPanel>
+              <StackPanel IsVisible="{Binding IsMiniWidgetInTaskbar}">
+                <Border Classes="rowDivider"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetTaskbarTotals}" Classes="settingTitle"/>
+                    <TextBlock Text="{DynamicResource Str.Settings_WidgetTaskbarTotalsHint}" Classes="settingHint"/>
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" IsChecked="{Binding MiniWidgetTaskbarTotals, Mode=TwoWay}"
+                                VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
+                </Grid>
+              </StackPanel>
               <Border Classes="rowDivider"/>
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">

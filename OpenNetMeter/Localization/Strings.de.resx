@@ -303,13 +303,37 @@ Möchten Sie trotzdem fortfahren?</value>
     <value>Mini-Widget anzeigen</value>
   </data>
   <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
-    <value>Schwebendes Fenster mit aktuellen Geschwindigkeiten</value>
+    <value>Aktuelle Geschwindigkeiten in der Taskleiste oder in einem schwebenden Fenster</value>
+  </data>
+  <data name="Settings_WidgetPosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Settings_WidgetPositionHint" xml:space="preserve">
+    <value>In der Taskleiste oder als Fenster, das sich überallhin ziehen lässt</value>
+  </data>
+  <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
+    <value>Taskleiste</value>
+  </data>
+  <data name="Settings_WidgetPositionFloating" xml:space="preserve">
+    <value>Schwebend</value>
   </data>
   <data name="Settings_Transparency" xml:space="preserve">
     <value>Transparenz</value>
   </data>
   <data name="Settings_TransparencyHint" xml:space="preserve">
     <value>0 % ist vollständig deckend</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreen" xml:space="preserve">
+    <value>Im Vollbild ausblenden</value>
+  </data>
+  <data name="Settings_WidgetHideFullScreenHint" xml:space="preserve">
+    <value>Blendet das Widget aus, solange eine App oder ein Video im Vollbild läuft</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotals" xml:space="preserve">
+    <value>Summen anzeigen</value>
+  </data>
+  <data name="Settings_WidgetTaskbarTotalsHint" xml:space="preserve">
+    <value>Zeigt die Widget-Summe neben den Geschwindigkeiten. Im Tooltip steht sie immer</value>
   </data>
   <data name="Settings_WidgetTotal" xml:space="preserve">
     <value>Widget-Summe</value>
@@ -547,6 +571,12 @@ Möchten Sie trotzdem fortfahren?</value>
   </data>
   <data name="Widget_Hide" xml:space="preserve">
     <value>Ausblenden</value>
+  </data>
+  <data name="Widget_MoveToTaskbar" xml:space="preserve">
+    <value>In die Taskleiste verschieben</value>
+  </data>
+  <data name="Widget_MakeFloating" xml:space="preserve">
+    <value>Schwebend anzeigen</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Aktuelle Sitzung</value>

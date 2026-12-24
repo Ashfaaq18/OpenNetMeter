@@ -15,8 +15,13 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
     private readonly MiniWidgetViewModel viewModel;
     private readonly MiniWidgetWindow window;
     private readonly WindowsWidgetZOrderHelper zOrderHelper;
+    private readonly WindowsTaskbarWidgetHost taskbarHost;
     private bool positionTrackingEnabled;
     private bool restoringPosition;
+    // The widget is wanted on screen, wherever it lives.
+    private bool shown;
+    // The taskbar wouldn't take the widget, so it floats until the app restarts.
+    private bool taskbarUnavailable;
 
     public event Action<bool>? VisibilityChanged;
 
@@ -28,29 +33,27 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         {
             DataContext = viewModel
         };
-        zOrderHelper = new WindowsWidgetZOrderHelper(window);
+        zOrderHelper = new WindowsWidgetZOrderHelper(window)
+        {
+            HideInFullScreen = SettingsManager.Current.MiniWidgetHideInFullScreen
+        };
+        taskbarHost = new WindowsTaskbarWidgetHost(viewModel);
+        taskbarHost.Failed += TaskbarHost_Failed;
 
         viewModel.SetActions(OpenMainWindow, Hide);
         window.Opened += Window_Opened;
         window.PositionChanged += Window_PositionChanged;
     }
 
+    private bool WantsTaskbar =>
+        !taskbarUnavailable && SettingsManager.Current.MiniWidgetPlacement == MiniWidgetPlacement.Taskbar;
+
     public void Show()
     {
         try
         {
-            if (!window.IsVisible)
-            {
-                // Position first, so the widget is never on screen at the default spot and then moved.
-                RestoreSavedPosition();
-                window.Show();
-            }
-            else
-            {
-                window.Activate();
-            }
-
-            zOrderHelper.Start();
+            shown = true;
+            Place(activateFloating: true);
             VisibilityChanged?.Invoke(true);
         }
         catch (Exception ex)
@@ -63,15 +66,84 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
     {
         try
         {
-            if (window.IsVisible)
-                window.Hide();
-
-            zOrderHelper.Stop();
+            shown = false;
+            taskbarHost.Hide();
+            HideFloating();
             VisibilityChanged?.Invoke(false);
         }
         catch (Exception ex)
         {
             EventLogger.Error("Failed to hide mini widget window", ex);
+        }
+    }
+
+    public void ApplySettings()
+    {
+        try
+        {
+            zOrderHelper.HideInFullScreen = SettingsManager.Current.MiniWidgetHideInFullScreen;
+            if (shown)
+                Place(activateFloating: false);
+        }
+        catch (Exception ex)
+        {
+            EventLogger.Error("Failed to apply the mini widget's settings", ex);
+        }
+    }
+
+    /// <summary>Shows the widget where the settings say: in the taskbar, or as the floating window.</summary>
+    private void Place(bool activateFloating)
+    {
+        if (WantsTaskbar)
+        {
+            HideFloating();
+            taskbarHost.Show();
+        }
+        else
+        {
+            taskbarHost.Hide();
+            ShowFloating(activateFloating);
+        }
+
+        // Not WantsTaskbar: showing it in the taskbar may just have failed.
+        viewModel.SetInTaskbar(taskbarHost.IsActive);
+    }
+
+    private void ShowFloating(bool activate)
+    {
+        if (!window.IsVisible)
+        {
+            // Position first, so the widget is never on screen at the default spot and then moved.
+            RestoreSavedPosition();
+            window.Show();
+        }
+        else if (activate)
+        {
+            window.Activate();
+        }
+
+        zOrderHelper.Start();
+    }
+
+    private void HideFloating()
+    {
+        if (window.IsVisible)
+            window.Hide();
+
+        zOrderHelper.Stop();
+    }
+
+    private void TaskbarHost_Failed()
+    {
+        try
+        {
+            taskbarUnavailable = true;
+            if (shown)
+                Place(activateFloating: false);
+        }
+        catch (Exception ex)
+        {
+            EventLogger.Error("Failed to fall back to the floating mini widget", ex);
         }
     }
 
@@ -85,6 +157,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         try
         {
             restoringPosition = true;
+            taskbarHost.ResetOffset();
 
             var mainWidth = Math.Max(1, (int)Math.Round(mainWindow.Bounds.Width));
             var mainHeight = Math.Max(1, (int)Math.Round(mainWindow.Bounds.Height));
@@ -111,6 +184,10 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
     {
         try
         {
+            // The floating window has no position worth checking while the widget is in the taskbar.
+            if (taskbarHost.IsActive)
+                return;
+
             if (!SettingsManager.Current.MiniWidgetPositionInitialized || !IsWindowInBounds(window))
                 ResetPosition(mainWindow);
         }
@@ -124,6 +201,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
     {
         try
         {
+            taskbarHost.Dispose();
             zOrderHelper.Dispose();
             window.Close();
         }

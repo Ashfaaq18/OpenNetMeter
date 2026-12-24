@@ -33,6 +33,10 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     private bool isPinned;
     private bool darkMode;
     private ICommand togglePinnedCommand;
+    private bool isInTaskbar;
+    private bool isTaskbarVertical;
+    private bool showTaskbarTotals;
+    private Action<bool> selectTaskbarPlacement = _ => { };
 
     public string DownloadSpeedText
     {
@@ -43,6 +47,9 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
                 return;
             downloadSpeedText = value;
             OnPropertyChanged(nameof(DownloadSpeedText));
+            OnPropertyChanged(nameof(DownloadSpeedValue));
+            OnPropertyChanged(nameof(DownloadSpeedUnit));
+            OnPropertyChanged(nameof(TaskbarToolTip));
         }
     }
 
@@ -55,6 +62,9 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
                 return;
             uploadSpeedText = value;
             OnPropertyChanged(nameof(UploadSpeedText));
+            OnPropertyChanged(nameof(UploadSpeedValue));
+            OnPropertyChanged(nameof(UploadSpeedUnit));
+            OnPropertyChanged(nameof(TaskbarToolTip));
         }
     }
 
@@ -68,6 +78,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
                 return;
             totalDownloadText = value;
             OnPropertyChanged(nameof(TotalDownloadText));
+            OnPropertyChanged(nameof(TaskbarToolTip));
         }
     }
 
@@ -81,6 +92,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
                 return;
             totalUploadText = value;
             OnPropertyChanged(nameof(TotalUploadText));
+            OnPropertyChanged(nameof(TaskbarToolTip));
         }
     }
 
@@ -105,10 +117,72 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
                 return;
             totalToolTip = value;
             OnPropertyChanged(nameof(TotalToolTip));
+            OnPropertyChanged(nameof(TaskbarToolTip));
+        }
+    }
+
+    /// <summary>The download speed's number alone ("35.2"), for a taskbar too narrow for number and unit on one line.</summary>
+    public string DownloadSpeedValue => SplitValueAndUnit(downloadSpeedText).Value;
+
+    public string DownloadSpeedUnit => SplitValueAndUnit(downloadSpeedText).Unit;
+
+    public string UploadSpeedValue => SplitValueAndUnit(uploadSpeedText).Value;
+
+    public string UploadSpeedUnit => SplitValueAndUnit(uploadSpeedText).Unit;
+
+    /// <summary>
+    /// Everything the widget knows, for the widget in the taskbar: it has no room for labels, and can be set to
+    /// leave the totals out.
+    /// </summary>
+    public string TaskbarToolTip
+    {
+        get
+        {
+            var text = $"↓ {downloadSpeedText}   ↑ {uploadSpeedText}\n{totalToolTip}: ↓ {totalDownloadText}   ↑ {totalUploadText}";
+            return usageLimitToolTip == null ? text : $"{text}\n{usageLimitToolTip}";
+        }
+    }
+
+    /// <summary>The widget is in the taskbar, not floating.</summary>
+    public bool IsInTaskbar => isInTaskbar;
+
+    public void SetInTaskbar(bool value)
+    {
+        if (isInTaskbar == value)
+            return;
+        isInTaskbar = value;
+        OnPropertyChanged(nameof(IsInTaskbar));
+        OnPropertyChanged(nameof(PlacementMenuHeader));
+    }
+
+    /// <summary>The taskbar is on the left or right screen edge, where the widget stacks its texts.</summary>
+    public bool IsTaskbarVertical
+    {
+        get => isTaskbarVertical;
+        set
+        {
+            if (isTaskbarVertical == value)
+                return;
+            isTaskbarVertical = value;
+            OnPropertyChanged(nameof(IsTaskbarVertical));
+        }
+    }
+
+    /// <summary>Whether the widget in the taskbar shows the totals next to the speeds.</summary>
+    public bool ShowTaskbarTotals
+    {
+        get => showTaskbarTotals;
+        set
+        {
+            if (showTaskbarTotals == value)
+                return;
+            showTaskbarTotals = value;
+            OnPropertyChanged(nameof(ShowTaskbarTotals));
         }
     }
 
     public string OpenMenuHeader => Strings.Widget_Open;
+    public string PlacementMenuHeader => isInTaskbar ? Strings.Widget_MakeFloating : Strings.Widget_MoveToTaskbar;
     public string HideMenuHeader => Strings.Widget_Hide;
     public string SessionMenuHeader => Strings.Widget_CurrentSession;
     public string ChooseDateMenuHeader => Strings.Widget_ChooseDate;
@@ -182,6 +256,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         isUsageLimitWarning = toolTip != null && !reached;
         isUsageLimitReached = toolTip != null && reached;
         OnPropertyChanged(nameof(UsageLimitToolTip));
+        OnPropertyChanged(nameof(TaskbarToolTip));
         OnPropertyChanged(nameof(IsUsageLimitWarning));
         OnPropertyChanged(nameof(IsUsageLimitReached));
     }
@@ -224,11 +299,14 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     public ICommand HideWidgetCommand { get; private set; } = new RelayCommand(() => { });
     public ICommand ChooseUsageFromDateCommand { get; private set; } = new RelayCommand(() => { });
     public ICommand TogglePinnedCommand => togglePinnedCommand;
+    public ICommand TogglePlacementCommand { get; }
 
     public MiniWidgetViewModel()
     {
         togglePinnedCommand = new RelayCommand(() => IsPinned = !IsPinned);
+        TogglePlacementCommand = new RelayCommand(() => selectTaskbarPlacement(!isInTaskbar));
         isPinned = SettingsManager.Current.MiniWidgetPinned;
+        showTaskbarTotals = SettingsManager.Current.MiniWidgetTaskbarTotals;
         RefreshBackground(SettingsManager.Current.DarkMode, SettingsManager.Current.MiniWidgetTransparentSlider);
     }
 
@@ -246,6 +324,12 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         this.selectUsageFromTotal = selectUsageFromTotal;
         ChooseUsageFromDateCommand = new RelayCommand(chooseUsageFromDate);
         OnPropertyChanged(nameof(ChooseUsageFromDateCommand));
+    }
+
+    /// <summary>Wires the context menu's "Move to taskbar" / "Make floating" to the owner that persists the choice.</summary>
+    public void SetPlacementAction(Action<bool> selectTaskbarPlacement)
+    {
+        this.selectTaskbarPlacement = selectTaskbarPlacement;
     }
 
     public void RefreshBackground(bool darkMode, int transparency)
@@ -268,11 +352,27 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(PinToolTip));
         OnPropertyChanged(nameof(OpenMenuHeader));
         OnPropertyChanged(nameof(HideMenuHeader));
+        OnPropertyChanged(nameof(PlacementMenuHeader));
         OnPropertyChanged(nameof(SessionMenuHeader));
         OnPropertyChanged(nameof(ChooseDateMenuHeader));
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    /// <summary>
+    /// Splits a formatted speed such as "35.2Mbps" or "1.5 MB/s" into its number and its unit. The unit starts at the
+    /// first letter; a text without one is all number.
+    /// </summary>
+    internal static (string Value, string Unit) SplitValueAndUnit(string text)
+    {
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (char.IsLetter(text[i]))
+                return (text[..i].Trim(), text[i..].Trim());
+        }
+
+        return (text.Trim(), string.Empty);
+    }
 
     private static Bitmap LoadBitmap(string assetUri)
     {

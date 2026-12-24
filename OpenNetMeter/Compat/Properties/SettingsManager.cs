@@ -55,6 +55,12 @@ internal static class SettingsManager
                 Current.WinHeight = GetInt(root, nameof(AppSettings.WinHeight), Current.WinHeight);
                 Current.MainWindowPositionInitialized = GetBool(root, nameof(AppSettings.MainWindowPositionInitialized), Current.MainWindowPositionInitialized);
                 Current.MiniWidgetVisibility = GetBool(root, nameof(AppSettings.MiniWidgetVisibility), Current.MiniWidgetVisibility);
+                // Missing means the file was written before the widget could go in the taskbar: keep it floating.
+                Current.MiniWidgetPlacement = ViewModels.MiniWidgetPlacement.Normalize(
+                    GetInt(root, nameof(AppSettings.MiniWidgetPlacement), ViewModels.MiniWidgetPlacement.Floating));
+                Current.MiniWidgetTaskbarOffset = GetInt(root, nameof(AppSettings.MiniWidgetTaskbarOffset), Current.MiniWidgetTaskbarOffset);
+                Current.MiniWidgetTaskbarTotals = GetBool(root, nameof(AppSettings.MiniWidgetTaskbarTotals), Current.MiniWidgetTaskbarTotals);
+                Current.MiniWidgetHideInFullScreen = GetBool(root, nameof(AppSettings.MiniWidgetHideInFullScreen), Current.MiniWidgetHideInFullScreen);
                 Current.MiniWidgetPinned = GetBool(root, nameof(AppSettings.MiniWidgetPinned), Current.MiniWidgetPinned);
                 Current.MiniWidgetPosX = GetInt(root, nameof(AppSettings.MiniWidgetPosX), Current.MiniWidgetPosX);
                 Current.MiniWidgetPosY = GetInt(root, nameof(AppSettings.MiniWidgetPosY), Current.MiniWidgetPosY);
@@ -130,6 +136,10 @@ internal static class SettingsManager
             root[nameof(AppSettings.WinHeight)] = Current.WinHeight;
             root[nameof(AppSettings.MainWindowPositionInitialized)] = Current.MainWindowPositionInitialized;
             root[nameof(AppSettings.MiniWidgetVisibility)] = Current.MiniWidgetVisibility;
+            root[nameof(AppSettings.MiniWidgetPlacement)] = Current.MiniWidgetPlacement;
+            root[nameof(AppSettings.MiniWidgetTaskbarOffset)] = Current.MiniWidgetTaskbarOffset;
+            root[nameof(AppSettings.MiniWidgetTaskbarTotals)] = Current.MiniWidgetTaskbarTotals;
+            root[nameof(AppSettings.MiniWidgetHideInFullScreen)] = Current.MiniWidgetHideInFullScreen;
             root[nameof(AppSettings.MiniWidgetPinned)] = Current.MiniWidgetPinned;
             root[nameof(AppSettings.MiniWidgetPosX)] = Current.MiniWidgetPosX;
             root[nameof(AppSettings.MiniWidgetPosY)] = Current.MiniWidgetPosY;
