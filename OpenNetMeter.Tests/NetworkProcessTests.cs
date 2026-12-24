@@ -29,17 +29,15 @@ public class NetworkProcessTests
     }
 
     [Fact]
-    public void SendProcess_TracksUploadWhileBuffering()
+    public void SendProcess_TracksUploadForUnnamedTraffic()
     {
         using var networkType = new NetworkTypeScope(2);
         using var netProc = CreateNetworkProcess();
-        netProc.IsBufferTime = true;
 
         netProc.TestInvokeSendProcess(IPAddress.Parse("192.168.1.50"), IPAddress.Parse("203.0.113.10"), 1024, "");
 
         Assert.Equal(1024, netProc.CurrentSessionUploadData);
-        Assert.Empty(netProc.MyProcesses!);
-        Assert.True(netProc.MyProcessesBuffer!.TryGetValue("System", out var process));
+        Assert.True(netProc.MyProcesses!.TryGetValue("System", out var process));
         Assert.NotNull(process);
         Assert.Equal(1024, process!.CurrentDataSend);
         Assert.Equal(0, process.CurrentDataRecv);

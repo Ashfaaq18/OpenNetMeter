@@ -19,25 +19,23 @@ public class WindowsNetworkCaptureServiceTests
     private static readonly byte[] EmptyIPv6 = new byte[16];
 
     [Fact]
-    public void EmitProcessTraffic_ReleasesBufferLocksBeforeEventDispatch()
+    public void EmitProcessTraffic_ReleasesTheBufferLockBeforeEventDispatch()
     {
         using var networkType = new NetworkTypeScope(2);
         using var netProc = CreateNetworkProcess();
         using var service = new WindowsNetworkCaptureService(netProc);
 
         bool eventFired = false;
-        bool locksReleasedDuringEvent = false;
+        bool lockReleasedDuringEvent = false;
 
         service.TrafficBatchObserved += (_, _) =>
         {
             eventFired = true;
-            // If EmitProcessTraffic is correctly implemented, both buffer locks
-            // must have been released before raising this event. Holding either
-            // lock here would block the ETW capture thread and could freeze the
-            // system during sustained high-throughput traffic.
-            bool mainLocked = Monitor.IsEntered(netProc.MyProcesses);
-            bool bufferLocked = Monitor.IsEntered(netProc.MyProcessesBuffer);
-            locksReleasedDuringEvent = !mainLocked && !bufferLocked;
+            // If EmitProcessTraffic is correctly implemented, the buffer lock must
+            // have been released before raising this event. Holding it here would
+            // block the ETW capture thread and could freeze the system during
+            // sustained high-throughput traffic.
+            lockReleasedDuringEvent = !Monitor.IsEntered(netProc.MyProcesses);
         };
 
         netProc.TestInvokeRecvProcess(
@@ -49,7 +47,7 @@ public class WindowsNetworkCaptureServiceTests
         netProc.DownloadSpeed = 1;
 
         Assert.True(eventFired, "TrafficBatchObserved was not raised");
-        Assert.True(locksReleasedDuringEvent, "Buffer locks were still held while TrafficBatchObserved was raised");
+        Assert.True(lockReleasedDuringEvent, "The buffer lock was still held while TrafficBatchObserved was raised");
     }
 
     [Fact]
@@ -159,7 +157,7 @@ public class WindowsNetworkCaptureServiceTests
     }
 
     [Fact]
-    public void EmitProcessTraffic_SumsNamesThatDifferOnlyByCaseAndClearsTheBuffers()
+    public void EmitProcessTraffic_SumsNamesThatDifferOnlyByCaseAndClearsTheBuffer()
     {
         using var networkType = new NetworkTypeScope(2);
         using var netProc = CreateNetworkProcess();
@@ -171,11 +169,9 @@ public class WindowsNetworkCaptureServiceTests
         var remote = IPAddress.Parse("93.184.216.34");
         var local = IPAddress.Parse("192.168.1.50");
 
-        // Both spellings in the same buffer, and a third in the other buffer.
         netProc.TestInvokeRecvProcess(remote, local, 100, "Chrome");
         netProc.TestInvokeRecvProcess(remote, local, 50, "chrome");
         netProc.TestInvokeSendProcess(local, remote, 5, "chrome");
-        netProc.IsBufferTime = true;
         netProc.TestInvokeRecvProcess(remote, local, 25, "CHROME");
 
         netProc.DownloadSpeed = 1;
@@ -186,9 +182,8 @@ public class WindowsNetworkCaptureServiceTests
         Assert.Equal("chrome", chrome.Name, ignoreCase: true);
         Assert.Equal((175L, 5L), (chrome.Received, chrome.Sent));
 
-        // What the tick took is gone from both buffers, so the next tick doesn't count it again.
+        // What the tick took is gone from the buffer, so the next tick doesn't count it again.
         Assert.Empty(netProc.MyProcesses);
-        Assert.Empty(netProc.MyProcessesBuffer);
         netProc.DownloadSpeed = 2;
         Assert.Empty(batches[1]);
 
@@ -201,21 +196,18 @@ public class WindowsNetworkCaptureServiceTests
     }
 
     [Fact]
-    public void BuildBatch_SumsDuplicatesAcrossBuffersAndSkipsEmptyEntries()
+    public void BuildBatch_SumsNamesThatDifferOnlyByCaseAndSkipsEmptyEntries()
     {
-        var main = new Dictionary<string, MyProcess_Small?>
+        var buffer = new Dictionary<string, MyProcess_Small?>
         {
             ["Chrome"] = new MyProcess_Small("Chrome", 100, 10),
             ["idle"] = new MyProcess_Small("idle", 0, 0),
             ["gone"] = null,
-        };
-        var buffer = new Dictionary<string, MyProcess_Small?>
-        {
             ["chrome"] = new MyProcess_Small("chrome", 1, 2),
             ["teams"] = new MyProcess_Small("teams", 0, 3),
         };
 
-        var batch = WindowsNetworkCaptureService.BuildBatch(main, buffer);
+        var batch = WindowsNetworkCaptureService.BuildBatch(buffer);
 
         Assert.Equal(2, batch.Count);
         var chrome = Assert.Single(batch, t => string.Equals(t.Name, "chrome", StringComparison.OrdinalIgnoreCase));

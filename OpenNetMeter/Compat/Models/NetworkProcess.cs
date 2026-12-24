@@ -135,17 +135,10 @@ namespace OpenNetMeter.Models
         public string CurrentAdapterId => currentAdapterId;
 
         /// <summary>
-        /// Primary buffer for storing process network data.
-        /// Alternates with MyProcessesBuffer to allow lock-free reading.
+        /// What each process moved since the last tick. The capture thread adds every packet under its lock;
+        /// the tick copies it out and clears it under the same lock, and does everything else outside it.
         /// </summary>
         public Dictionary<string, MyProcess_Small?> MyProcesses { get; } = new();
-
-        /// <summary>
-        /// Secondary buffer for storing process network data.
-        /// While GUI reads from MyProcesses, new data goes here (and vice versa).
-        /// This double-buffering prevents lock contention with the UI thread.
-        /// </summary>
-        public Dictionary<string, MyProcess_Small?> MyProcessesBuffer { get; } = new();
 
         /// <summary>
         /// Buffer for data pending database write. Producers add a whole tick's deltas under its lock;
@@ -189,14 +182,6 @@ namespace OpenNetMeter.Models
 
         // Where a failed database write is reported. Tests replace it so they don't write to the Windows Event Log.
         internal Action<string, Exception> DbWriteErrorLogger { get; set; } = (message, ex) => EventLogger.Error(message, ex);
-
-        /// <summary>
-        /// Controls which buffer receives incoming packet data.
-        /// true = write to MyProcessesBuffer, read from MyProcesses
-        /// false = write to MyProcesses, read from MyProcessesBuffer
-        /// Toggled by the UI layer when extracting data for display.
-        /// </summary>
-        public bool IsBufferTime { get; set; }
 
         // Running totals for current session (reset on adapter change)
         public long CurrentSessionDownloadData;
@@ -674,9 +659,8 @@ namespace OpenNetMeter.Models
             // the WAL) when nothing else is using it.
             ReleaseSessionDb();
 
-            // Clear process data buffers
+            // Clear the process data buffer
             lock (MyProcesses) MyProcesses.Clear();
-            lock (MyProcessesBuffer) MyProcessesBuffer.Clear();
 
             // Reset speed counters
             lock (tickLock)
@@ -1411,8 +1395,7 @@ namespace OpenNetMeter.Models
         }
 
         /// <summary>
-        /// Records packet data to the active process buffer.
-        /// Uses double-buffering to minimize lock contention with UI reads.
+        /// Records packet data to the process buffer.
         /// </summary>
         private void RecordToBuffer(string name, int size, bool isRecv)
         {
@@ -1420,16 +1403,13 @@ namespace OpenNetMeter.Models
             if (string.IsNullOrEmpty(name))
                 name = "System";
 
-            // Select buffer based on current phase
-            var dict = IsBufferTime ? MyProcessesBuffer : MyProcesses;
-
-            lock (dict)
+            lock (MyProcesses)
             {
                 // Get or create process entry (single lookup)
-                if (!dict.TryGetValue(name, out var proc))
+                if (!MyProcesses.TryGetValue(name, out var proc))
                 {
                     proc = new MyProcess_Small(name, 0, 0);
-                    dict[name] = proc;
+                    MyProcesses[name] = proc;
                 }
 
                 // Accumulate data
