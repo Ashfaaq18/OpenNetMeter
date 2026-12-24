@@ -17,7 +17,8 @@ Edit the `<value>` in that language's file. Keep placeholders such as `{0}`; the
 1. Copy `Strings.resx` to `Strings.<code>.resx` and translate the values. `<code>` is a .NET culture name, e.g. `fr` or `pt-BR`.
 2. Add it to `Languages` in `Localizer.cs`, with its name in its own language. If Segoe UI doesn't cover the script, also
    name a font that ships with Windows and does.
-3. Run the tests, then look through every page at the smallest window size, and the mini widget, which has the least room.
+3. Add it to `<Resources>` in `Installer/Msix/AppxManifest.template.xml`, which tells the Microsoft Store and Windows about it.
+4. Run the tests, then look through every page at the smallest window size, and the mini widget, which has the least room.
 
 Only singular and plural forms are supported (the `...One` texts), so languages with more forms need neutral wording.
 
