@@ -575,6 +575,145 @@ public class HistoryViewModelTests
         Assert.Same(icons.Loaded, history.Rows[0].Icon);
     }
 
+    private static async Task<HistoryViewModel> LoadedWithChromeFirefoxSvchostAndTeams(TestUsageDb db)
+    {
+        db.AddUsage(DateTime.Today, "Wi-Fi", "chrome", 100, 10);
+        db.AddUsage(DateTime.Today, "Wi-Fi", "firefox", 50, 5);
+        db.AddUsage(DateTime.Today, "Wi-Fi", "svchost", 20, 2);
+        db.AddUsage(DateTime.Today, "Wi-Fi", "teams", 300, 30);
+        var history = Create(db);
+        history.Activate();
+        await history.PendingLoad;
+        return history;
+    }
+
+    private static IEnumerable<string> Shown(HistoryViewModel history) => history.Rows.Select(r => r.ProcessName);
+
+    [Fact]
+    public async Task Search_ListsTheProcessesWhoseNameContainsTheText_AndLeavesTheTotalsAlone()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+
+        history.ProcessSearchText = " CH ";
+
+        Assert.Equal(["chrome", "svchost"], Shown(history));
+        // The totals are of the profile and dates, as the export is: the search only narrows the list.
+        Assert.Equal(470, history.TotalDownload);
+        Assert.Equal(47, history.TotalUpload);
+        Assert.False(history.HasNoProcessMatch);
+
+        history.ProcessSearchText = string.Empty;
+
+        Assert.Equal(["chrome", "firefox", "svchost", "teams"], Shown(history));
+    }
+
+    [Fact]
+    public async Task Search_ThatMatchesNothing_SaysSoWithTheTextThatWasTyped()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+        var raised = new List<string?>();
+        history.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        history.ProcessSearchText = "edge";
+
+        Assert.Empty(history.Rows);
+        Assert.True(history.HasNoProcessMatch);
+        Assert.Equal("No processes match \"edge\"", history.NoProcessMatchText);
+        Assert.Contains(nameof(HistoryViewModel.HasNoProcessMatch), raised);
+        Assert.Contains(nameof(HistoryViewModel.NoProcessMatchText), raised);
+        Assert.Equal(470, history.TotalDownload);
+    }
+
+    [Fact]
+    public async Task Search_StaysAsTypedAcrossAFilter_AndNarrowsTheNewResults()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+        history.ProcessSearchText = "ch";
+
+        db.AddUsage(DateTime.Today, "Wi-Fi", "SearchHost", 7, 1);
+        db.AddUsage(DateTime.Today, "Wi-Fi", "msedge", 9, 1);
+        history.FilterCommand.Execute(null);
+        await history.PendingLoad;
+
+        Assert.Equal("ch", history.ProcessSearchText);
+        // In the query's order, which puts capitals first.
+        Assert.Equal(["SearchHost", "chrome", "svchost"], Shown(history));
+        Assert.Equal(486, history.TotalDownload);
+
+        history.ProcessSearchText = string.Empty;
+
+        Assert.Equal(6, history.Rows.Count);
+    }
+
+    [Fact]
+    public async Task Sorting_DuringASearch_SortsTheHiddenProcessesToo()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+        history.ProcessSearchText = "ch";
+
+        // Descending on the second click.
+        history.SortRowsCommand.Execute("Download");
+        Assert.Equal(["svchost", "chrome"], Shown(history));
+        history.SortRowsCommand.Execute("Download");
+        Assert.Equal(["chrome", "svchost"], Shown(history));
+
+        history.ProcessSearchText = string.Empty;
+
+        Assert.Equal(["teams", "chrome", "firefox", "svchost"], Shown(history));
+    }
+
+    [Fact]
+    public async Task Search_OnlySpaces_OrTheSameTextWithSpaces_LeavesTheListAlone()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+        var listChanges = 0;
+        history.Rows.CollectionChanged += (_, _) => listChanges++;
+
+        history.ProcessSearchText = "  ";
+
+        Assert.Equal(0, listChanges);
+        Assert.Equal(4, history.Rows.Count);
+        Assert.False(history.HasNoProcessMatch);
+
+        history.ProcessSearchText = "teams";
+        var afterSearch = listChanges;
+        history.ProcessSearchText = "teams ";
+
+        Assert.Equal(afterSearch, listChanges);
+        Assert.Equal(["teams"], Shown(history));
+    }
+
+    [Fact]
+    public async Task DeleteAllDbFiles_ClearsTheProcessesTheSearchWasHidingToo()
+    {
+        using var db = new TestUsageDb();
+        var history = await LoadedWithChromeFirefoxSvchostAndTeams(db);
+        history.ProcessSearchText = "chrome";
+        db.Dispose();
+
+        history.DeleteAllDbFiles();
+        history.ProcessSearchText = string.Empty;
+
+        Assert.Empty(history.Rows);
+    }
+
+    [Fact]
+    public void Search_BeforeAnythingIsLoaded_IsANoMatch_NotACrash()
+    {
+        using var db = new TestUsageDb();
+        var history = Create(db);
+
+        history.ProcessSearchText = "chrome";
+
+        Assert.Empty(history.Rows);
+        Assert.True(history.HasNoProcessMatch);
+    }
+
     [Fact]
     public void HistoryRow_RaisesPropertyChangedWhenTheIconChanges()
     {

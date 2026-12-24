@@ -33,6 +33,11 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
     private string? currentSortColumn;
     private bool sortDescending;
     private bool isExporting;
+    // Every process of the loaded results, in display order: by name, until a column is sorted. Rows is the part of it
+    // that the "Find process" box lets through.
+    private readonly List<HistoryRowViewModel> allRows = [];
+    private string processSearchText = string.Empty;
+    private string processQuery = string.Empty;
     private DateTime? lastFilteredAt;
     private string? lastFilteredProfile;
     // History is only read while its tab is showing. Until the first Activate nothing is loaded, and
@@ -158,6 +163,35 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
     public ObservableCollection<HistoryRowViewModel> Rows { get; }
 
+    /// <summary>
+    /// What is typed in the "Find process" box. <see cref="Rows"/> holds the loaded processes whose name contains it.
+    /// It only narrows what is listed: the totals and the export still cover every process of the profile and dates.
+    /// </summary>
+    public string ProcessSearchText
+    {
+        get => processSearchText;
+        set
+        {
+            value ??= string.Empty;
+            if (processSearchText == value)
+                return;
+
+            processSearchText = value;
+            OnPropertyChanged(nameof(ProcessSearchText));
+
+            var query = ProcessSearch.ToQuery(value);
+            if (query == processQuery)
+                return;
+
+            processQuery = query;
+            ShowMatchingRows();
+        }
+    }
+
+    /// <summary>The search has text and no loaded process matches it, so the list shows <see cref="NoProcessMatchText"/>.</summary>
+    public bool HasNoProcessMatch => processQuery.Length > 0 && Rows.Count == 0;
+    public string NoProcessMatchText => Localizer.Format(Strings.Common_NoProcessMatch, processQuery);
+
     public string? CurrentSortColumn => currentSortColumn;
     public bool IsSortDescending => sortDescending;
 
@@ -251,6 +285,7 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
     public void RefreshLanguage()
     {
         OnPropertyChanged(nameof(LastFilteredTimeText));
+        OnPropertyChanged(nameof(NoProcessMatchText));
         ExportStatus.RefreshLanguage();
     }
 
@@ -309,7 +344,8 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
             DeleteIfExists($"{dbPath}-journal");
 
             Profiles.Clear();
-            Rows.Clear();
+            allRows.Clear();
+            ShowMatchingRows();
             SelectedProfile = null;
             TotalDownload = 0;
             TotalUpload = 0;
@@ -464,11 +500,12 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
     private void ApplyFilterResult(FilterResult filter)
     {
-        Rows.Clear();
+        allRows.Clear();
 
         if (filter.Rows is not { } usage)
         {
             // No profile selected, or no database: nothing to show, and the "Last filtered" line stays as it was.
+            ShowMatchingRows();
             TotalDownload = 0;
             TotalUpload = 0;
             return;
@@ -481,11 +518,13 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
             // The cached/default icon keeps this loop off the process-snapshot path; real icons arrive in the background.
             var row = new HistoryRowViewModel(item.Name, item.Download, item.Upload, externalLinkService, processIconService.GetCachedIcon(item.Name) as IImage);
             ProcessIconLoader.Attach(processIconService, item.Name, icon => row.Icon = icon, postToUi);
-            Rows.Add(row);
+            allRows.Add(row);
             download += item.Download;
             upload += item.Upload;
         }
 
+        // The search stays as typed across a reload, so the new results are narrowed by it too.
+        ShowMatchingRows();
         TotalDownload = download;
         TotalUpload = upload;
         SetLastFiltered(filter.Profile, filter.At);
@@ -516,22 +555,37 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CurrentSortColumn));
         OnPropertyChanged(nameof(IsSortDescending));
 
+        // Sorts every loaded process, so the ones a search hides are in order too when it is cleared.
         var sorted = column switch
         {
             "Download" => sortDescending
-                ? Rows.OrderByDescending(r => r.DownloadBytes).ToList()
-                : Rows.OrderBy(r => r.DownloadBytes).ToList(),
+                ? allRows.OrderByDescending(r => r.DownloadBytes).ToList()
+                : allRows.OrderBy(r => r.DownloadBytes).ToList(),
             "Upload" => sortDescending
-                ? Rows.OrderByDescending(r => r.UploadBytes).ToList()
-                : Rows.OrderBy(r => r.UploadBytes).ToList(),
+                ? allRows.OrderByDescending(r => r.UploadBytes).ToList()
+                : allRows.OrderBy(r => r.UploadBytes).ToList(),
             _ => sortDescending
-                ? Rows.OrderByDescending(r => r.ProcessName).ToList()
-                : Rows.OrderBy(r => r.ProcessName).ToList()
+                ? allRows.OrderByDescending(r => r.ProcessName).ToList()
+                : allRows.OrderBy(r => r.ProcessName).ToList()
         };
 
+        allRows.Clear();
+        allRows.AddRange(sorted);
+        ShowMatchingRows();
+    }
+
+    /// <summary>Rebuilds the displayed list: the loaded processes the search lets through, in display order.</summary>
+    private void ShowMatchingRows()
+    {
         Rows.Clear();
-        foreach (var row in sorted)
-            Rows.Add(row);
+        foreach (var row in allRows)
+        {
+            if (ProcessSearch.Matches(row.ProcessName, processQuery))
+                Rows.Add(row);
+        }
+
+        OnPropertyChanged(nameof(HasNoProcessMatch));
+        OnPropertyChanged(nameof(NoProcessMatchText));
     }
 
     private (DateTime Start, DateTime End) GetSelectedRange()

@@ -48,6 +48,15 @@
   <data name="Common_SearchOnline" xml:space="preserve">
     <value>Im Internet suchen</value>
   </data>
+  <data name="Common_FindProcess" xml:space="preserve">
+    <value>Prozess suchen</value>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="Common_NoProcessMatch" xml:space="preserve">
+    <value>Keine Prozesse für „{0}“ gefunden</value>
+  </data>
   <data name="Common_Process" xml:space="preserve">
     <value>Prozess</value>
   </data>
@@ -148,6 +157,12 @@ Möchten Sie trotzdem fortfahren?</value>
   </data>
   <data name="Summary_ProcessCount" xml:space="preserve">
     <value>{0} Prozesse</value>
+  </data>
+  <data name="Summary_ProcessCountFilteredOne" xml:space="preserve">
+    <value>{0} von {1} Prozess</value>
+  </data>
+  <data name="Summary_ProcessCountFiltered" xml:space="preserve">
+    <value>{0} von {1} Prozessen</value>
   </data>
   <data name="Summary_LastResult" xml:space="preserve">
     <value>Letztes Ergebnis</value>

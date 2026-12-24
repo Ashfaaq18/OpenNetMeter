@@ -19,6 +19,8 @@ public class SummaryActivityTests
     [
         nameof(SummaryViewModel.ProcessCount),
         nameof(SummaryViewModel.ProcessCountText),
+        nameof(SummaryViewModel.HasNoProcessMatch),
+        nameof(SummaryViewModel.NoProcessMatchText),
         nameof(SummaryViewModel.CurrentSessionDownloadText),
         nameof(SummaryViewModel.CurrentSessionUploadText),
         nameof(SummaryViewModel.TotalFromDateDownloadText),

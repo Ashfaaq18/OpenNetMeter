@@ -224,23 +224,33 @@
 
         <Grid Grid.Row="1" RowDefinitions="Auto,*">
           <Grid ColumnDefinitions="3*,1.2*,1.2*,1.2*,1.2*" Margin="10,8,10,4">
-            <ctrl:SortHeader Header="{DynamicResource Str.Summary_ColumnName}" SortKey="Name"
+            <!-- The search box shares the Name column: it takes what the header leaves, up to a readable width. -->
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*" MaxWidth="238"/>
+              </Grid.ColumnDefinitions>
+              <ctrl:SortHeader Header="{DynamicResource Str.Summary_ColumnName}" SortKey="Name" VerticalAlignment="Center"
+                               SortCommand="{Binding SortProcessesCommand}"
+                               CurrentSortColumn="{Binding CurrentSortColumn}"
+                               IsSortDescending="{Binding IsSortDescending}"/>
+              <ctrl:SearchBox Grid.Column="1" Margin="8,0,10,0"
+                              Text="{Binding ProcessSearchText}"
+                              Watermark="{DynamicResource Str.Common_FindProcess}"/>
+            </Grid>
+            <ctrl:SortHeader Grid.Column="1" VerticalAlignment="Center" Header="{DynamicResource Str.Summary_ColumnCurrentDownload}" SortKey="CurrentDownload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="1" Header="{DynamicResource Str.Summary_ColumnCurrentDownload}" SortKey="CurrentDownload"
+            <ctrl:SortHeader Grid.Column="2" VerticalAlignment="Center" Header="{DynamicResource Str.Summary_ColumnCurrentUpload}" SortKey="CurrentUpload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="2" Header="{DynamicResource Str.Summary_ColumnCurrentUpload}" SortKey="CurrentUpload"
+            <ctrl:SortHeader Grid.Column="3" VerticalAlignment="Center" Header="{DynamicResource Str.Summary_ColumnTotalDownload}" SortKey="TotalDownload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="3" Header="{DynamicResource Str.Summary_ColumnTotalDownload}" SortKey="TotalDownload"
-                             SortCommand="{Binding SortProcessesCommand}"
-                             CurrentSortColumn="{Binding CurrentSortColumn}"
-                             IsSortDescending="{Binding IsSortDescending}"/>
-            <ctrl:SortHeader Grid.Column="4" Header="{DynamicResource Str.Summary_ColumnTotalUpload}" SortKey="TotalUpload"
+            <ctrl:SortHeader Grid.Column="4" VerticalAlignment="Center" Header="{DynamicResource Str.Summary_ColumnTotalUpload}" SortKey="TotalUpload"
                              SortCommand="{Binding SortProcessesCommand}"
                              CurrentSortColumn="{Binding CurrentSortColumn}"
                              IsSortDescending="{Binding IsSortDescending}"/>
@@ -285,6 +295,9 @@
               </ItemsControl.ItemTemplate>
             </ItemsControl>
           </ScrollViewer>
+          <TextBlock Grid.Row="1" Margin="12,8" VerticalAlignment="Top"
+                     Text="{Binding NoProcessMatchText}" IsVisible="{Binding HasNoProcessMatch}"
+                     Foreground="{DynamicResource BrushTextMuted}" FontSize="11" TextWrapping="Wrap"/>
         </Grid>
       </Grid>
     </Border>

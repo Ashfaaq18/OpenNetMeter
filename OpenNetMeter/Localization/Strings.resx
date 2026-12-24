@@ -54,6 +54,18 @@
   <data name="Common_SearchOnline" xml:space="preserve">
     <value>Search online</value>
   </data>
+  <data name="Common_FindProcess" xml:space="preserve">
+    <value>Find process</value>
+    <comment>Placeholder in the box above a process list; typing there shows only the processes whose name contains the text. Very little room.</comment>
+  </data>
+  <data name="Common_ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+    <comment>Tooltip of the button that empties the Find process box.</comment>
+  </data>
+  <data name="Common_NoProcessMatch" xml:space="preserve">
+    <value>No processes match "{0}"</value>
+    <comment>{0} is what was typed in the Find process box.</comment>
+  </data>
   <data name="Common_Process" xml:space="preserve">
     <value>Process</value>
     <comment>A running program (column header).</comment>
@@ -172,6 +184,14 @@ Do you still want to continue?</value>
   <data name="Summary_ProcessCount" xml:space="preserve">
     <value>{0} processes</value>
     <comment>{0} is the number of processes in the list.</comment>
+  </data>
+  <data name="Summary_ProcessCountFilteredOne" xml:space="preserve">
+    <value>{0} of {1} process</value>
+    <comment>Used when {1} is 1.</comment>
+  </data>
+  <data name="Summary_ProcessCountFiltered" xml:space="preserve">
+    <value>{0} of {1} processes</value>
+    <comment>Shown while the Find process box has text: {0} of the {1} processes in the list match it.</comment>
   </data>
   <data name="Summary_LastResult" xml:space="preserve">
     <value>Last result</value>

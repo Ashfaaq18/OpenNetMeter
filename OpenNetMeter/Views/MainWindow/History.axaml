@@ -96,19 +96,29 @@
       <Grid RowDefinitions="Auto,*">
         <Border Grid.Row="0" Padding="12,8" Background="{DynamicResource BrushHeaderRow}" BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="0,0,0,0.4">
           <Grid ColumnDefinitions="3*,1.5*,1.5*">
-            <StackPanel Orientation="Horizontal">
-              <TextBlock Text="{DynamicResource Str.Common_Process}" Foreground="{DynamicResource BrushTextHeader}"
-                         FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
-              <Button Command="{Binding SortRowsCommand}" CommandParameter="Process"
-                      Background="{DynamicResource BrushHeaderRow}" BorderBrush="{DynamicResource BrushBorderEmphasis}"
-                      BorderThickness="1" CornerRadius="4" Padding="4,2">
-                <ctrl:SortIndicatorControl ColumnName="Process"
-                                           CurrentSortColumn="{Binding CurrentSortColumn}"
-                                           IsSortDescending="{Binding IsSortDescending}"/>
-              </Button>
-            </StackPanel>
+            <!-- The search box shares the Process column: it takes what the header leaves, up to a readable width. -->
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*" MaxWidth="240"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource Str.Common_Process}" Foreground="{DynamicResource BrushTextHeader}"
+                           FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <Button Command="{Binding SortRowsCommand}" CommandParameter="Process"
+                        Background="{DynamicResource BrushHeaderRow}" BorderBrush="{DynamicResource BrushBorderEmphasis}"
+                        BorderThickness="1" CornerRadius="4" Padding="4,2">
+                  <ctrl:SortIndicatorControl ColumnName="Process"
+                                             CurrentSortColumn="{Binding CurrentSortColumn}"
+                                             IsSortDescending="{Binding IsSortDescending}"/>
+                </Button>
+              </StackPanel>
+              <ctrl:SearchBox Grid.Column="1" Margin="8,0,12,0"
+                              Text="{Binding ProcessSearchText}"
+                              Watermark="{DynamicResource Str.Common_FindProcess}"/>
+            </Grid>
 
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock Text="{DynamicResource Str.History_DataReceived}" Foreground="{DynamicResource BrushTextHeader}"
                          FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
               <Button Command="{Binding SortRowsCommand}" CommandParameter="Download"
@@ -120,7 +130,7 @@
               </Button>
             </StackPanel>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock Text="{DynamicResource Str.History_DataSent}" Foreground="{DynamicResource BrushTextHeader}"
                          FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
               <Button Command="{Binding SortRowsCommand}" CommandParameter="Upload"
@@ -165,6 +175,9 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </ScrollViewer>
+        <TextBlock Grid.Row="1" Margin="12,8" VerticalAlignment="Top"
+                   Text="{Binding NoProcessMatchText}" IsVisible="{Binding HasNoProcessMatch}"
+                   Foreground="{DynamicResource BrushTextMuted}" FontSize="11" TextWrapping="Wrap"/>
       </Grid>
     </Border>
 

@@ -25,6 +25,11 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     private readonly IFileSaveDialogService fileSaveDialogService;
     private readonly IFileRevealService fileRevealService;
     private readonly Dictionary<string, SummaryProcessRowViewModel> processIndex = new(StringComparer.OrdinalIgnoreCase);
+    // Every process seen this session, in display order: as they appeared, until a column is sorted. ActiveProcesses
+    // is the part of it that the "Find process" box lets through.
+    private readonly List<SummaryProcessRowViewModel> allProcesses = [];
+    private string processSearchText = string.Empty;
+    private string processQuery = string.Empty;
     private readonly object pendingLock = new();
     private readonly Dictionary<string, PendingTraffic> pendingByProcess = new(StringComparer.OrdinalIgnoreCase);
     // The capture tick is the app's one clock: every batch it raises drives one UI flush. This timer is only a
@@ -185,8 +190,45 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     public DateTime WidgetUsageFromDate => widgetUsage.FromDate;
     public string DownloadSpeedText => FormatSpeed(latestDownloadBytesPerSecond) + "ps";
     public string UploadSpeedText => FormatSpeed(latestUploadBytesPerSecond) + "ps";
-    public int ProcessCount => ActiveProcesses.Count;
-    public string ProcessCountText => Localizer.Format(ProcessCount == 1 ? Strings.Summary_ProcessCountOne : Strings.Summary_ProcessCount, ProcessCount);
+    /// <summary>Every process seen this session, whether or not the search shows it.</summary>
+    public int ProcessCount => allProcesses.Count;
+    public string ProcessCountText => processQuery.Length == 0
+        ? Localizer.Format(ProcessCount == 1 ? Strings.Summary_ProcessCountOne : Strings.Summary_ProcessCount, ProcessCount)
+        : Localizer.Format(
+            ProcessCount == 1 ? Strings.Summary_ProcessCountFilteredOne : Strings.Summary_ProcessCountFiltered,
+            ActiveProcesses.Count,
+            ProcessCount);
+
+    /// <summary>
+    /// What is typed in the "Find process" box. <see cref="ActiveProcesses"/> holds the processes whose name contains
+    /// it; the others keep counting and come back when it is cleared.
+    /// </summary>
+    public string ProcessSearchText
+    {
+        get => processSearchText;
+        set
+        {
+            value ??= string.Empty;
+            if (processSearchText == value)
+                return;
+
+            processSearchText = value;
+            OnPropertyChanged(nameof(ProcessSearchText));
+
+            var query = ProcessSearch.ToQuery(value);
+            if (query == processQuery)
+                return;
+
+            processQuery = query;
+            ShowMatchingProcesses();
+            // Not held back while the page is hidden: this happens once, on the user's input, not on every flush.
+            NotifyProcessCountChanged();
+        }
+    }
+
+    /// <summary>The search has text and no process matches it, so the list shows <see cref="NoProcessMatchText"/>.</summary>
+    public bool HasNoProcessMatch => processQuery.Length > 0 && ActiveProcesses.Count == 0;
+    public string NoProcessMatchText => Localizer.Format(Strings.Common_NoProcessMatch, processQuery);
 
     /// <summary>The connected network's name; empty while disconnected.</summary>
     public string ActiveAdapterName => activeAdapterName;
@@ -271,7 +313,9 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
             return;
 
         uiActive = active;
-        foreach (var row in ActiveProcesses)
+        // Every row, not only the ones the search shows: a hidden row must not notify either, and must be current
+        // when the search brings it back.
+        foreach (var row in allProcesses)
             row.SetUiActive(active);
 
         if (!active)
@@ -335,6 +379,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         weeklyTrendTickCounter = 0;
 
         ActiveProcesses.Clear();
+        allProcesses.Clear();
         processIndex.Clear();
         if (uiActive)
             NotifyPageValuesChanged();
@@ -584,6 +629,8 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     {
         OnPropertyChanged(nameof(ProcessCount));
         OnPropertyChanged(nameof(ProcessCountText));
+        OnPropertyChanged(nameof(HasNoProcessMatch));
+        OnPropertyChanged(nameof(NoProcessMatchText));
     }
 
     private void NotifySpeedTextsChanged()
@@ -776,7 +823,9 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
                     newRow.SetUiActive(false);
                 row = newRow;
                 processIndex[kvp.Key] = row;
-                ActiveProcesses.Add(row);
+                allProcesses.Add(row);
+                if (ProcessSearch.Matches(row.ProcessName, processQuery))
+                    ActiveProcesses.Add(row);
                 if (uiActive)
                     NotifyProcessCountChanged();
             }
@@ -811,14 +860,26 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
         NotifySortPropertiesChanged();
 
+        // Sorts every process, so the ones a search hides are in order too when it is cleared.
         var selector = SortSelectors.GetValueOrDefault(column, SortSelectors["Name"]);
         var sorted = sortDescending
-            ? ActiveProcesses.OrderByDescending(selector).ToList()
-            : ActiveProcesses.OrderBy(selector).ToList();
+            ? allProcesses.OrderByDescending(selector).ToList()
+            : allProcesses.OrderBy(selector).ToList();
 
+        allProcesses.Clear();
+        allProcesses.AddRange(sorted);
+        ShowMatchingProcesses();
+    }
+
+    /// <summary>Rebuilds the displayed list: the processes the search lets through, in display order.</summary>
+    private void ShowMatchingProcesses()
+    {
         ActiveProcesses.Clear();
-        foreach (var item in sorted)
-            ActiveProcesses.Add(item);
+        foreach (var row in allProcesses)
+        {
+            if (ProcessSearch.Matches(row.ProcessName, processQuery))
+                ActiveProcesses.Add(row);
+        }
     }
 
     /// <summary>
@@ -830,19 +891,29 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     /// </summary>
     private void SortProcessesByLiveSpeed()
     {
-        if (currentSortColumn != null || ActiveProcesses.Count < 2)
+        if (currentSortColumn != null || allProcesses.Count < 2)
             return;
 
-        var ranked = ActiveProcesses
+        // Ranks every process, so the ones a search hides are in order too when it is cleared.
+        var ranked = allProcesses
             .OrderByDescending(row => row.CurrentDownloadBytes + row.CurrentUploadBytes)
             .ThenBy(row => row.ProcessName, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        for (var position = 0; position < ranked.Count; position++)
+        allProcesses.Clear();
+        allProcesses.AddRange(ranked);
+
+        // The displayed list always holds exactly the processes the search lets through, so each one is in it.
+        var position = 0;
+        foreach (var row in ranked)
         {
-            var index = ActiveProcesses.IndexOf(ranked[position]);
+            if (!ProcessSearch.Matches(row.ProcessName, processQuery))
+                continue;
+
+            var index = ActiveProcesses.IndexOf(row);
             if (index != position)
                 ActiveProcesses.Move(index, position);
+            position++;
         }
     }
 
@@ -857,6 +928,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     {
         // Raised even while the page is hidden: this happens once, and the page would otherwise show the old text.
         OnPropertyChanged(nameof(ProcessCountText));
+        OnPropertyChanged(nameof(NoProcessMatchText));
         WeeklyTrend.RefreshLanguage();
         lastRecordingResults?.RefreshLanguage();
         WidgetStateChanged?.Invoke(this, EventArgs.Empty);

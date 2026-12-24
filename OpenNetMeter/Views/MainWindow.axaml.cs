@@ -11,6 +11,7 @@ using OpenNetMeter.Services;
 using OpenNetMeter.ViewModels;
 using OpenNetMeter.Properties;
 using OpenNetMeter.Utilities;
+using OpenNetMeter.Views.Controls;
 
 namespace OpenNetMeter.Views;
 
@@ -75,6 +76,22 @@ public partial class MainWindow : Window
             if (e.Property == IsVisibleProperty && overlay.IsVisible)
                 Dispatcher.UIThread.Post(() => target.Focus(NavigationMethod.Tab), DispatcherPriority.Loaded);
         };
+    }
+
+    /// <summary>
+    /// Ctrl+F goes to the "Find process" box of the tab that is showing. A tab without one (Settings), or an open
+    /// dialog (the window behind it is disabled), leaves the key alone.
+    /// </summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        if (e.Handled || e.Key != Key.F || e.KeyModifiers != KeyModifiers.Control)
+            return;
+
+        // Only the selected tab's content is in the visual tree, so this finds that tab's box.
+        if (SearchBox.FocusFirstIn(this))
+            e.Handled = true;
     }
 
     public void InitializeWindowState(IMiniWidgetService miniWidgetService, ITrayNotificationService trayNotificationService)
