@@ -1,0 +1,117 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    A compact number box: Border.field draws the frame, and what goes inside it (a NumericUpDown, and a ComboBox for the
+    unit) has none of its own, so they read as one control. The frame uses the drop-downs' own colours to match them.
+  -->
+  <Style Selector="Border.field">
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}"/>
+  </Style>
+  <Style Selector="Border.field:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushPointerOver}"/>
+  </Style>
+  <Style Selector="Border.field:focus-within">
+    <Setter Property="BorderBrush" Value="{DynamicResource BrushAccentBlue}"/>
+  </Style>
+  <Style Selector="Border.field:disabled">
+    <Setter Property="Opacity" Value="0.45"/>
+  </Style>
+  <Style Selector="Border.fieldDivider">
+    <Setter Property="Width" Value="1"/>
+    <Setter Property="Margin" Value="0,6"/>
+    <Setter Property="Background" Value="{DynamicResource BrushDivider}"/>
+  </Style>
+  <Style Selector="TextBlock.fieldSuffix">
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}"/>
+    <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Margin" Value="3,0"/>
+  </Style>
+
+  <Style Selector="Border.field NumericUpDown">
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Padding" Value="8,0,4,0"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.field NumericUpDown /template/ TextBox#PART_TextBox">
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="TextAlignment" Value="Right"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.field NumericUpDown /template/ TextBox#PART_TextBox /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+
+  <!-- The two arrows are stacked at the end of the box instead of being two full-size buttons next to it. -->
+  <Style Selector="Border.field NumericUpDown /template/ ButtonSpinner#PART_Spinner">
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto" Background="Transparent">
+          <ContentPresenter Grid.Column="0" Content="{TemplateBinding Content}"
+                            VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch"/>
+          <Grid Grid.Column="1" RowDefinitions="*,*" Width="18" Margin="0,2,2,2">
+            <RepeatButton x:Name="PART_IncreaseButton" Grid.Row="0" Classes="fieldStep" Padding="0,2,0,0" IsTabStop="False">
+              <Path Data="M0,4 L3.5,0.5 L7,4"/>
+            </RepeatButton>
+            <RepeatButton x:Name="PART_DecreaseButton" Grid.Row="1" Classes="fieldStep" Padding="0,0,0,2" IsTabStop="False">
+              <Path Data="M0,0.5 L3.5,4 L7,0.5"/>
+            </RepeatButton>
+          </Grid>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RepeatButton.fieldStep">
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="RepeatButton.fieldStep Path">
+    <Setter Property="Stroke" Value="{Binding $parent[RepeatButton].Foreground}"/>
+    <Setter Property="StrokeThickness" Value="1.2"/>
+    <Setter Property="StrokeLineCap" Value="Round"/>
+    <Setter Property="StrokeJoin" Value="Round"/>
+  </Style>
+  <Style Selector="RepeatButton.fieldStep:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource BrushTextBody}"/>
+  </Style>
+  <Style Selector="RepeatButton.fieldStep:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource BrushDivider}"/>
+  </Style>
+  <!-- An arrow at the end of its range only fades; the theme would put a grey block behind it. -->
+  <Style Selector="RepeatButton.fieldStep:disabled">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+  <Style Selector="RepeatButton.fieldStep:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+
+  <Style Selector="Border.field ComboBox">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Padding" Value="10,0,0,0"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+  </Style>
+</Styles>

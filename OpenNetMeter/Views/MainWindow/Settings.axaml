@@ -14,6 +14,7 @@
     </DataTemplate>
   </UserControl.Resources>
   <UserControl.Styles>
+    <StyleInclude Source="avares://OpenNetMeter/Views/Styles/NumberFieldStyles.axaml"/>
     <!-- Each setting is a "*,Auto" row: title + hint on the left, control on the right. -->
     <Style Selector="TextBlock.settingTitle">
       <Setter Property="Foreground" Value="{DynamicResource BrushTextBody}"/>
@@ -417,7 +418,7 @@
                       <TextBlock Text="{DynamicResource Str.Settings_LimitNetwork}" Classes="settingTitle"/>
                       <TextBlock Text="{DynamicResource Str.Settings_LimitNetworkHint}" Classes="settingHint"/>
                     </StackPanel>
-                    <ComboBox Grid.Column="1" Width="190" VerticalAlignment="Center"
+                    <ComboBox Grid.Column="1" Width="190" MinHeight="28" Height="28" Padding="12,0,0,0" VerticalAlignment="Center"
                               PlaceholderText="{DynamicResource Str.Settings_LimitChooseNetwork}"
                               ItemsSource="{Binding UsageLimit.Profiles}"
                               SelectedItem="{Binding UsageLimit.SelectedProfile, Mode=TwoWay}"/>
@@ -428,13 +429,16 @@
                       <TextBlock Text="{DynamicResource Str.Settings_LimitAmount}" Classes="settingTitle"/>
                       <TextBlock Text="{DynamicResource Str.Settings_LimitAmountHint}" Classes="settingHint"/>
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                      <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="0.01" Maximum="1000000" Increment="1"
-                                     FormatString="0.##" ClipValueToMinMax="True" VerticalAlignment="Center"
-                                     Value="{Binding UsageLimit.AmountInput, Mode=TwoWay}"/>
-                      <ComboBox Width="70" ItemsSource="{Binding UsageLimit.Units}"
-                                SelectedIndex="{Binding UsageLimit.SelectedUnitIndex, Mode=TwoWay}"/>
-                    </StackPanel>
+                    <Border Grid.Column="1" Classes="field">
+                      <StackPanel Orientation="Horizontal">
+                        <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="90" Minimum="0.01" Maximum="1000000" Increment="1"
+                                       FormatString="0.##" ClipValueToMinMax="True"
+                                       Value="{Binding UsageLimit.AmountInput, Mode=TwoWay}"/>
+                        <Border Classes="fieldDivider"/>
+                        <ComboBox Width="62" ItemsSource="{Binding UsageLimit.Units}"
+                                  SelectedIndex="{Binding UsageLimit.SelectedUnitIndex, Mode=TwoWay}"/>
+                      </StackPanel>
+                    </Border>
                   </Grid>
                   <Border Classes="rowDivider"/>
                   <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
@@ -470,11 +474,11 @@
                         <TextBlock Text="{DynamicResource Str.Settings_LimitResetDay}" Classes="settingTitle"/>
                         <TextBlock Text="{DynamicResource Str.Settings_LimitResetDayHint}" Classes="settingHint"/>
                       </StackPanel>
-                      <Panel Grid.Column="1">
-                        <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="1" Maximum="31" Increment="1"
-                                       FormatString="0" ClipValueToMinMax="True" VerticalAlignment="Center"
+                      <Border Grid.Column="1" Classes="field">
+                        <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="70" Minimum="1" Maximum="31" Increment="1"
+                                       FormatString="0" ClipValueToMinMax="True"
                                        Value="{Binding UsageLimit.ResetDayInput, Mode=TwoWay}"/>
-                      </Panel>
+                      </Border>
                     </Grid>
                   </StackPanel>
                   <Border Classes="rowDivider"/>
@@ -484,11 +488,15 @@
                       <TextBlock Text="{DynamicResource Str.Settings_LimitWarningHint}" Classes="settingHint"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                      <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="120" Minimum="1" Maximum="99" Increment="1"
-                                     FormatString="0" ClipValueToMinMax="True" VerticalAlignment="Center"
-                                     IsEnabled="{Binding UsageLimit.WarningEnabled}"
-                                     Value="{Binding UsageLimit.WarningPercentInput, Mode=TwoWay}"/>
-                      <TextBlock Text="%" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource BrushTextSecondaryAlt}"/>
+                      <Border Classes="field" IsEnabled="{Binding UsageLimit.WarningEnabled}">
+                        <NumericUpDown Classes="limitInput" Spinned="LimitInput_Spinned" Width="70" Minimum="1" Maximum="99" Increment="1"
+                                       FormatString="0" ClipValueToMinMax="True"
+                                       Value="{Binding UsageLimit.WarningPercentInput, Mode=TwoWay}">
+                          <NumericUpDown.InnerRightContent>
+                            <TextBlock Text="%" Classes="fieldSuffix"/>
+                          </NumericUpDown.InnerRightContent>
+                        </NumericUpDown>
+                      </Border>
                       <ToggleSwitch IsChecked="{Binding UsageLimit.WarningEnabled, Mode=TwoWay}"
                                   VerticalAlignment="Center" OnContent="" OffContent="" Margin="0,0,-8,0"/>
                     </StackPanel>
