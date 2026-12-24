@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.ViewModels;
 
@@ -78,13 +79,13 @@ internal static class RecordingExporter
 
     internal static void WriteHtml(TextWriter writer, TrafficRecording recording)
     {
-        HtmlReport.WriteDocumentStart(writer, "OpenNetMeter recording");
+        HtmlReport.WriteDocumentStart(writer, Strings.Report_RecordingTitle);
         HtmlReport.WriteMeta(writer,
         [
-            ("Started", HtmlReport.FormatDateTime(recording.StartedAt)),
-            ("Ended", recording.StoppedAt is { } stoppedAt ? HtmlReport.FormatDateTime(stoppedAt) : "Still running"),
-            ("Duration", TrafficRecording.FormatElapsed(recording.GetDuration(DateTime.Now))),
-            ("Adapters", recording.Adapters.Count > 0 ? string.Join(", ", recording.Adapters) : "None"),
+            (Strings.Report_Started, HtmlReport.FormatDateTime(recording.StartedAt)),
+            (Strings.Report_Ended, recording.StoppedAt is { } stoppedAt ? HtmlReport.FormatDateTime(stoppedAt) : Strings.Report_StillRunning),
+            (Strings.Report_Duration, TrafficRecording.FormatElapsed(recording.GetDuration(DateTime.Now))),
+            (Strings.Report_Adapters, recording.Adapters.Count > 0 ? string.Join(Strings.Format_ListSeparator, recording.Adapters) : Strings.Report_None),
             (HtmlReport.TotalDownloadLabel, ByteSizeFormatter.FormatBytes(recording.TotalDownload)),
             (HtmlReport.TotalUploadLabel, ByteSizeFormatter.FormatBytes(recording.TotalUpload))
         ]);

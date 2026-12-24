@@ -4,6 +4,7 @@ using System.Runtime.Versioning;
 using System.Xml.Linq;
 using Avalonia.Platform;
 using Microsoft.Win32;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Properties;
 using OpenNetMeter.Utilities;
 using Windows.Data.Xml.Dom;
@@ -136,11 +137,11 @@ internal sealed class WindowsToastNotifier : IDisposable
                 new XElement("actions",
                     canOpenApp
                         ? new XElement("action",
-                            new XAttribute("content", "Open OpenNetMeter"),
+                            new XAttribute("content", Strings.Toast_Open),
                             new XAttribute("arguments", "open"))
                         : null,
                     new XElement("action",
-                        new XAttribute("content", "Dismiss"),
+                        new XAttribute("content", Strings.Toast_Dismiss),
                         new XAttribute("arguments", DismissArgument),
                         new XAttribute("activationType", "system"))));
         }

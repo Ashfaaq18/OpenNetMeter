@@ -5,6 +5,7 @@ using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Utilities;
 using OpenNetMeter.ViewModels;
 
@@ -48,7 +49,7 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
             return;
 
         hasShownMinimizedNotification = Show(
-            minimizedHint, mainWindow, string.Empty, "Minimized to system tray", TimeSpan.FromSeconds(5), onClick: null);
+            minimizedHint, mainWindow, string.Empty, Strings.Tray_Minimized, TimeSpan.FromSeconds(5), onClick: null);
     }
 
     /// <summary>

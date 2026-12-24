@@ -24,6 +24,7 @@ This program provides the following features,
 - follows the network adapter Windows actually uses for internet traffic, so full-tunnel VPNs (WireGuard etc.) are counted per app. You can also pin a specific adapter.
 - set a daily or monthly usage limit for a network and get a notification when you reach it, with an optional early warning.
 - A mini widget to show the network speed (can be placed over the taskbar), plus your usage for the session or since a date you choose.
+- available in English, Simplified Chinese, Spanish and German. Want another language, or found a mistake? See [how to translate](OpenNetMeter/Localization/README.md).
 
 ## Installation
 

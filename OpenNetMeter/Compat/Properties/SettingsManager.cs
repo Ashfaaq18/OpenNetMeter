@@ -46,6 +46,7 @@ internal static class SettingsManager
                     return;
 
                 Current.DarkMode = GetBool(root, nameof(AppSettings.DarkMode), Current.DarkMode);
+                Current.Language = GetString(root, nameof(AppSettings.Language), Current.Language);
                 Current.StartWithWin = GetBool(root, nameof(AppSettings.StartWithWin), Current.StartWithWin);
                 Current.MinimizeOnStart = GetBool(root, nameof(AppSettings.MinimizeOnStart), Current.MinimizeOnStart);
                 Current.WinPosX = GetInt(root, nameof(AppSettings.WinPosX), Current.WinPosX);
@@ -120,6 +121,7 @@ internal static class SettingsManager
             }
 
             root[nameof(AppSettings.DarkMode)] = Current.DarkMode;
+            root[nameof(AppSettings.Language)] = Current.Language;
             root[nameof(AppSettings.StartWithWin)] = Current.StartWithWin;
             root[nameof(AppSettings.MinimizeOnStart)] = Current.MinimizeOnStart;
             root[nameof(AppSettings.WinPosX)] = Current.WinPosX;

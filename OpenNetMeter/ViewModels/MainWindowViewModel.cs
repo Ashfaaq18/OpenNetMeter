@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia.Threading;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.Properties;
 using OpenNetMeter.Services;
@@ -25,7 +26,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     private readonly MiniWidgetSync miniWidgetSync;
     private readonly SummaryActivityGate summaryActivity;
     private readonly UsageLimitMonitor usageLimitMonitor;
-    private string networkStatus = "Disconnected";
+    // The connected adapter's display name; empty while disconnected.
     private string connectedAdapterName = string.Empty;
     private string pinnedAdapterWarning = string.Empty;
     private string usageLimitWarning = string.Empty;
@@ -101,6 +102,8 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         MinimizeWindowCommand = new RelayCommand(() => this.windowService.MinimizeMainWindow());
         CloseWindowCommand = new RelayCommand(() => this.windowService.CloseMainWindow());
 
+        Localizer.LanguageChanged += OnLanguageChanged;
+
         this.networkCaptureService.NetworkChanged += OnNetworkChanged;
         CatchUpWithCaptureSnapshot();
         SyncMiniWidgetFromSummary();
@@ -109,7 +112,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     public SummaryViewModel Summary { get; }
     public HistoryViewModel History { get; }
     public SettingsViewModel Settings { get; }
-    public string AboutVersionText { get; } = $"Version: {Assembly.GetExecutingAssembly()?.GetName().Version}";
+    public string AboutVersionText => Localizer.Format(Strings.About_Version, Assembly.GetExecutingAssembly()?.GetName().Version);
     public string AboutRepositoryUrl { get; } = AboutRepositoryUri;
 
     public ICommand SwitchTabCommand { get; }
@@ -124,23 +127,30 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     public bool IsHistoryTab => SelectedTabIndex == 1;
     public bool IsSettingsTab => SelectedTabIndex == 2;
 
-    public string NetworkStatus
+    public string NetworkStatus => IsNetworkConnected
+        ? Localizer.Format(Strings.Main_Connected, connectedAdapterName)
+        : Strings.Main_Disconnected;
+
+    public bool IsNetworkConnected => connectedAdapterName.Length > 0;
+
+    public string NetworkStatusTooltip => IsNetworkConnected
+        ? Localizer.Format(Strings.Main_Monitoring, connectedAdapterName)
+        : Strings.Main_NoActiveAdapter;
+
+    private void SetConnectedAdapter(string adapterName)
     {
-        get => networkStatus;
-        private set
-        {
-            if (networkStatus == value)
-                return;
-            networkStatus = value;
-            OnPropertyChanged(nameof(NetworkStatus));
-            OnPropertyChanged(nameof(IsNetworkConnected));
-            OnPropertyChanged(nameof(NetworkStatusTooltip));
-        }
+        if (connectedAdapterName == adapterName)
+            return;
+        connectedAdapterName = adapterName;
+        NotifyNetworkStatusChanged();
     }
 
-    public bool IsNetworkConnected => !string.Equals(NetworkStatus, "Disconnected", StringComparison.OrdinalIgnoreCase);
-
-    public string NetworkStatusTooltip => IsNetworkConnected ? $"Monitoring {connectedAdapterName}" : "No active adapter";
+    private void NotifyNetworkStatusChanged()
+    {
+        OnPropertyChanged(nameof(NetworkStatus));
+        OnPropertyChanged(nameof(IsNetworkConnected));
+        OnPropertyChanged(nameof(NetworkStatusTooltip));
+    }
 
     /// <summary>
     /// Shown in the status bar while a pinned adapter is selected but not connected; empty otherwise.
@@ -273,6 +283,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
 
     public void Dispose()
     {
+        Localizer.LanguageChanged -= OnLanguageChanged;
         Settings.PropertyChanged -= Settings_PropertyChanged;
         Settings.DeleteAllDataConfirmed -= Settings_DeleteAllDataConfirmed;
         Settings.RetentionShortened -= Settings_RetentionShortened;
@@ -310,15 +321,14 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     {
         if (string.IsNullOrWhiteSpace(adapterName))
         {
-            NetworkStatus = "Disconnected";
+            SetConnectedAdapter(string.Empty);
             UpdatePinnedAdapterWarning();
             Summary.ClearOnDisconnect();
             RefreshAdapterChoicesIfVisible();
             return;
         }
 
-        connectedAdapterName = adapterName;
-        NetworkStatus = $"Connected : {adapterName}";
+        SetConnectedAdapter(adapterName);
         UpdatePinnedAdapterWarning();
         Summary.SetActiveAdapter(adapterName);
         Settings.UsageLimit.NoteConnectedProfile(adapterName);
@@ -346,6 +356,20 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     {
         var settings = SettingsManager.Current;
         PinnedAdapterWarning = PinnedAdapterStatus.GetWarningText(settings.NetworkAdapterId, settings.NetworkAdapterName, IsNetworkConnected);
+    }
+
+    /// <summary>XAML texts follow the language by themselves; this refreshes the ones view models build.</summary>
+    private void OnLanguageChanged()
+    {
+        NotifyNetworkStatusChanged();
+        UpdatePinnedAdapterWarning();
+        OnPropertyChanged(nameof(AboutVersionText));
+        Settings.RefreshLanguage();
+        History.RefreshLanguage();
+        miniWidget.RefreshLanguage();
+        usageLimitMonitor.RefreshLanguage();
+        // Also re-syncs the mini widget, whose totals' texts come from the Summary.
+        Summary.RefreshLanguage();
     }
 
     private void ConfigureUsageLimit() => usageLimitMonitor.Configure(Settings.UsageLimit.Limit);
@@ -415,7 +439,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         {
             networkCaptureService.Stop();
             Summary.ClearOnDisconnect();
-            NetworkStatus = "Disconnected";
+            SetConnectedAdapter(string.Empty);
         }
 
         History.DeleteAllDbFiles();

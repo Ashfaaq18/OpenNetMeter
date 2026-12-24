@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Format_Date" xml:space="preserve">
+    <value>d MMM yyyy</value>
+  </data>
+  <data name="Format_DateTime" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Format_WeekdayDate" xml:space="preserve">
+    <value>ddd, d MMM</value>
+  </data>
+  <data name="Format_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>d 'de' MMMM</value>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="Common_OpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="Common_SearchOnline" xml:space="preserve">
+    <value>Buscar en Internet</value>
+  </data>
+  <data name="Common_Process" xml:space="preserve">
+    <value>Proceso</value>
+  </data>
+  <data name="Common_Download" xml:space="preserve">
+    <value>Descarga</value>
+  </data>
+  <data name="Common_Upload" xml:space="preserve">
+    <value>Subida</value>
+  </data>
+  <data name="Common_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Common_DL" xml:space="preserve">
+    <value>DL</value>
+  </data>
+  <data name="Common_UL" xml:space="preserve">
+    <value>UL</value>
+  </data>
+  <data name="Common_SupportApp" xml:space="preserve">
+    <value>Apoyar OpenNetMeter ☕</value>
+  </data>
+  <data name="Main_TabSummary" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="Main_TabHistory" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Main_TabSettings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Main_DownloadSpeed" xml:space="preserve">
+    <value>Descarga:</value>
+  </data>
+  <data name="Main_UploadSpeed" xml:space="preserve">
+    <value>Subida:</value>
+  </data>
+  <data name="Main_Connected" xml:space="preserve">
+    <value>Conectado: {0}</value>
+  </data>
+  <data name="Main_Disconnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="Main_Monitoring" xml:space="preserve">
+    <value>Supervisando {0}</value>
+  </data>
+  <data name="Main_NoActiveAdapter" xml:space="preserve">
+    <value>Ningún adaptador activo</value>
+  </data>
+  <data name="Main_PinnedAdapterWarning" xml:space="preserve">
+    <value>El adaptador fijado «{0}» no está conectado; no se está contando nada</value>
+  </data>
+  <data name="Main_PinnedAdapterFallbackName" xml:space="preserve">
+    <value>el adaptador seleccionado</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versión: {0}</value>
+  </data>
+  <data name="About_Maintainer" xml:space="preserve">
+    <value>Este producto ha sido creado y es mantenido por Ashfaaq Riphque.</value>
+  </data>
+  <data name="About_ReportIssues" xml:space="preserve">
+    <value>Si encuentra algún problema con el producto o tiene ideas para mejorarlo, puede crear una incidencia en:</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Confirm_DeleteAll" xml:space="preserve">
+    <value>¡Advertencia! Se eliminarán todos los perfiles guardados.
+¿Desea continuar?</value>
+  </data>
+  <data name="Confirm_ShortenRetention" xml:space="preserve">
+    <value>El historial de uso de más de {0} se eliminará de forma permanente.
+¿Desea continuar?</value>
+  </data>
+  <data name="Summary_CurrentSession" xml:space="preserve">
+    <value>Sesión actual</value>
+  </data>
+  <data name="Summary_UsageFrom" xml:space="preserve">
+    <value>Uso desde</value>
+  </data>
+  <data name="Summary_WeeklyTrend" xml:space="preserve">
+    <value>Tendencia semanal</value>
+  </data>
+  <data name="Summary_WeeklyTrendComparison" xml:space="preserve">
+    <value>En comparación con los 7 días anteriores</value>
+  </data>
+  <data name="Summary_WeeklyTrendDayToolTip" xml:space="preserve">
+    <value>{0}  •  DL {1}  •  UL {2}</value>
+  </data>
+  <data name="Summary_ActiveProcesses" xml:space="preserve">
+    <value>Procesos activos</value>
+  </data>
+  <data name="Summary_ProcessCountOne" xml:space="preserve">
+    <value>{0} proceso</value>
+  </data>
+  <data name="Summary_ProcessCount" xml:space="preserve">
+    <value>{0} procesos</value>
+  </data>
+  <data name="Summary_LastResult" xml:space="preserve">
+    <value>Último resultado</value>
+  </data>
+  <data name="Summary_LastResultToolTip" xml:space="preserve">
+    <value>Mostrar los resultados de la última grabación</value>
+  </data>
+  <data name="Summary_Record" xml:space="preserve">
+    <value>Grabar</value>
+  </data>
+  <data name="Summary_RecordToolTip" xml:space="preserve">
+    <value>Grabar el tráfico de cada proceso hasta que pulse Detener</value>
+  </data>
+  <data name="Summary_Rec" xml:space="preserve">
+    <value>REC</value>
+  </data>
+  <data name="Summary_Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Summary_StopToolTip" xml:space="preserve">
+    <value>Detener la grabación y mostrar los resultados</value>
+  </data>
+  <data name="Summary_ColumnName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Summary_ColumnCurrentDownload" xml:space="preserve">
+    <value>DL actual</value>
+  </data>
+  <data name="Summary_ColumnCurrentUpload" xml:space="preserve">
+    <value>UL actual</value>
+  </data>
+  <data name="Summary_ColumnTotalDownload" xml:space="preserve">
+    <value>DL total</value>
+  </data>
+  <data name="Summary_ColumnTotalUpload" xml:space="preserve">
+    <value>UL total</value>
+  </data>
+  <data name="Summary_NetworkSpeed" xml:space="preserve">
+    <value>Velocidad de la red</value>
+  </data>
+  <data name="Recording_Title" xml:space="preserve">
+    <value>Resultados de la grabación</value>
+  </data>
+  <data name="Recording_NoTraffic" xml:space="preserve">
+    <value>No se registró tráfico.</value>
+  </data>
+  <data name="Recording_NoNetwork" xml:space="preserve">
+    <value>Sin red</value>
+  </data>
+  <data name="Recording_ExportToolTip" xml:space="preserve">
+    <value>Guardar esta grabación como CSV, JSON o informe HTML</value>
+  </data>
+  <data name="Recording_ExportDialogTitle" xml:space="preserve">
+    <value>Exportar grabación</value>
+  </data>
+  <data name="History_UsageOf" xml:space="preserve">
+    <value>Uso de</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>Desde</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>Hasta</value>
+  </data>
+  <data name="History_Filter" xml:space="preserve">
+    <value>Filtrar</value>
+  </data>
+  <data name="History_ExportToolTip" xml:space="preserve">
+    <value>Exportar el uso diario de este perfil e intervalo de fechas como CSV, JSON o informe HTML</value>
+  </data>
+  <data name="History_LastFiltered" xml:space="preserve">
+    <value>Último filtro:</value>
+  </data>
+  <data name="History_DataReceived" xml:space="preserve">
+    <value>Datos recibidos</value>
+  </data>
+  <data name="History_DataSent" xml:space="preserve">
+    <value>Datos enviados</value>
+  </data>
+  <data name="History_ExportDialogTitle" xml:space="preserve">
+    <value>Exportar historial de uso</value>
+  </data>
+  <data name="Export_InProgress" xml:space="preserve">
+    <value>Exportando...</value>
+  </data>
+  <data name="Export_SuccessOne" xml:space="preserve">
+    <value>{0} fila exportada a</value>
+  </data>
+  <data name="Export_Success" xml:space="preserve">
+    <value>{0} filas exportadas a</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Error al exportar.</value>
+  </data>
+  <data name="Export_FileTypeCsv" xml:space="preserve">
+    <value>Archivo CSV</value>
+  </data>
+  <data name="Export_FileTypeJson" xml:space="preserve">
+    <value>Archivo JSON</value>
+  </data>
+  <data name="Export_FileTypeHtml" xml:space="preserve">
+    <value>Informe HTML</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Iniciar con Windows</value>
+  </data>
+  <data name="Settings_StartWithWindowsHint" xml:space="preserve">
+    <value>Abrir automáticamente al iniciar sesión</value>
+  </data>
+  <data name="Settings_MinimizeOnStart" xml:space="preserve">
+    <value>Iniciar minimizado</value>
+  </data>
+  <data name="Settings_MinimizeOnStartHint" xml:space="preserve">
+    <value>Iniciar discretamente en la bandeja del sistema</value>
+  </data>
+  <data name="Settings_DarkMode" xml:space="preserve">
+    <value>Modo oscuro</value>
+  </data>
+  <data name="Settings_DarkModeHint" xml:space="preserve">
+    <value>Usar el tema oscuro en la interfaz</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Idioma de la aplicación y de los informes exportados</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Predeterminado del sistema</value>
+  </data>
+  <data name="Settings_MiniWidget" xml:space="preserve">
+    <value>Miniwidget</value>
+  </data>
+  <data name="Settings_ShowMiniWidget" xml:space="preserve">
+    <value>Mostrar miniwidget</value>
+  </data>
+  <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
+    <value>Ventana flotante con las velocidades en tiempo real</value>
+  </data>
+  <data name="Settings_Transparency" xml:space="preserve">
+    <value>Transparencia</value>
+  </data>
+  <data name="Settings_TransparencyHint" xml:space="preserve">
+    <value>0 % es totalmente opaco</value>
+  </data>
+  <data name="Settings_WidgetTotal" xml:space="preserve">
+    <value>Total del widget</value>
+  </data>
+  <data name="Settings_WidgetTotalHint" xml:space="preserve">
+    <value>Qué cuenta el total del widget</value>
+  </data>
+  <data name="Settings_WidgetTotalSession" xml:space="preserve">
+    <value>Esta sesión</value>
+  </data>
+  <data name="Settings_WidgetTotalSinceDate" xml:space="preserve">
+    <value>Desde una fecha</value>
+  </data>
+  <data name="Settings_CountUsageFrom" xml:space="preserve">
+    <value>Contar el uso desde</value>
+  </data>
+  <data name="Settings_NetworkMonitoring" xml:space="preserve">
+    <value>Supervisión de red</value>
+  </data>
+  <data name="Settings_NetworkAdapter" xml:space="preserve">
+    <value>Adaptador de red</value>
+  </data>
+  <data name="Settings_NetworkAdapterHint" xml:space="preserve">
+    <value>Fije un adaptador, como una VPN, para contar solo su tráfico</value>
+  </data>
+  <data name="Settings_NetworkAdapterToolTip" xml:space="preserve">
+    <value>Automático sigue la conexión que Windows usa para el tráfico de Internet. Un adaptador fijado se mide por separado y no se cuenta nada mientras está desconectado.</value>
+  </data>
+  <data name="Settings_AdapterAutomatic" xml:space="preserve">
+    <value>Automático (recomendado)</value>
+  </data>
+  <data name="Settings_AdapterNotConnected" xml:space="preserve">
+    <value>{0} (no conectado)</value>
+  </data>
+  <data name="Settings_AdapterMissing" xml:space="preserve">
+    <value>No conectado. No se contará nada hasta que se vuelva a conectar o elija Automático.</value>
+  </data>
+  <data name="Settings_NetworksToMonitor" xml:space="preserve">
+    <value>Redes supervisadas</value>
+  </data>
+  <data name="Settings_NetworksToMonitorHint" xml:space="preserve">
+    <value>Elija Pública para contar solo el tráfico de Internet</value>
+  </data>
+  <data name="Settings_NetworkPrivate" xml:space="preserve">
+    <value>Privada</value>
+  </data>
+  <data name="Settings_NetworkPublic" xml:space="preserve">
+    <value>Pública</value>
+  </data>
+  <data name="Settings_NetworkBoth" xml:space="preserve">
+    <value>Ambas</value>
+  </data>
+  <data name="Settings_SpeedFormat" xml:space="preserve">
+    <value>Formato de velocidad</value>
+  </data>
+  <data name="Settings_SpeedFormatHint" xml:space="preserve">
+    <value>Magnitud y unidad de las velocidades</value>
+  </data>
+  <data name="Settings_Magnitude" xml:space="preserve">
+    <value>Magnitud</value>
+  </data>
+  <data name="Settings_Unit" xml:space="preserve">
+    <value>Unidad</value>
+  </data>
+  <data name="Settings_MagnitudeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Settings_MagnitudeKilo" xml:space="preserve">
+    <value>Kilo</value>
+  </data>
+  <data name="Settings_MagnitudeMega" xml:space="preserve">
+    <value>Mega</value>
+  </data>
+  <data name="Settings_MagnitudeGiga" xml:space="preserve">
+    <value>Giga</value>
+  </data>
+  <data name="Settings_UnitBits" xml:space="preserve">
+    <value>bps (bits/s)</value>
+  </data>
+  <data name="Settings_UnitBytes" xml:space="preserve">
+    <value>Bps (bytes/s)</value>
+  </data>
+  <data name="Settings_HistoryAndData" xml:space="preserve">
+    <value>Historial y datos</value>
+  </data>
+  <data name="Settings_Retention" xml:space="preserve">
+    <value>Conservar historial</value>
+  </data>
+  <data name="Settings_RetentionHint" xml:space="preserve">
+    <value>Cuánto tiempo se guarda el uso diario</value>
+  </data>
+  <data name="Settings_RetentionForeverWarning" xml:space="preserve">
+    <value>El historial nunca se elimina, por lo que la base de datos sigue creciendo (actualmente {0}). Si ocupa demasiado, exporte los datos o elija un período más corto.</value>
+  </data>
+  <data name="Retention_60Days" xml:space="preserve">
+    <value>60 días</value>
+  </data>
+  <data name="Retention_180Days" xml:space="preserve">
+    <value>180 días</value>
+  </data>
+  <data name="Retention_1Year" xml:space="preserve">
+    <value>1 año</value>
+  </data>
+  <data name="Retention_Forever" xml:space="preserve">
+    <value>Siempre</value>
+  </data>
+  <data name="Settings_ExportData" xml:space="preserve">
+    <value>Exportar datos de uso</value>
+  </data>
+  <data name="Settings_ExportDataHint" xml:space="preserve">
+    <value>Guardar todo el historial como CSV, JSON o HTML</value>
+  </data>
+  <data name="Settings_ExportButton" xml:space="preserve">
+    <value>Exportar...</value>
+  </data>
+  <data name="Settings_DeleteHistory" xml:space="preserve">
+    <value>Eliminar historial de uso</value>
+  </data>
+  <data name="Settings_DeleteHistoryHint" xml:space="preserve">
+    <value>Elimina todos los registros guardados. No se puede deshacer.</value>
+  </data>
+  <data name="Settings_DeleteAllButton" xml:space="preserve">
+    <value>Eliminar todo...</value>
+  </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>Límite de datos</value>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>Notificarme al alcanzar un límite de datos</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>Cuenta las descargas y subidas de una red. El tráfico nunca se bloquea.</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>Cada red Wi-Fi se cuenta por separado</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>Elija una red</value>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>Límite</value>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>Pulse Entrar para aplicar</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>Contar 1 GB como 1000 MB</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>Algunos proveedores cuentan así; consulte el suyo. Las demás páginas usan 1024 MB, por lo que muestran cifras más bajas.</value>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>Cada cuánto se reinicia la cuenta</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>Diario</value>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>Mensual</value>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>Día de reinicio</value>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>Día del mes en que se renueva su plan de datos</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>Aviso previo</value>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>Notificar también a este porcentaje del límite</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>El tráfico de la red local también cuenta. Para contar solo el tráfico de Internet, elija «Pública» en «Redes supervisadas».</value>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>Elija una red para empezar a contar.</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>Leyendo el uso...</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>Límite de datos alcanzado</value>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>Uso de datos al {0} %</value>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>Uso de hoy: {0}. Se reinicia a medianoche.</value>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>Uso de este mes: {0}. Se reinicia el {1}.</value>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>Uso desde el {1}: {0}. Se reinicia el {2}.</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>Política de privacidad</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="Settings_DownloadUpdate" xml:space="preserve">
+    <value>Descargar actualización</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Buscando actualizaciones...</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>¡Nueva versión {0} disponible!</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Tiene la versión más reciente.</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Error al buscar actualizaciones.</value>
+  </data>
+  <data name="Update_NoDownload" xml:space="preserve">
+    <value>No hay ninguna actualización para descargar.</value>
+  </data>
+  <data name="Update_OpenFailed" xml:space="preserve">
+    <value>Error al abrir el enlace de descarga.</value>
+  </data>
+  <data name="Widget_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Ocultar</value>
+  </data>
+  <data name="Widget_CurrentSession" xml:space="preserve">
+    <value>Sesión actual</value>
+  </data>
+  <data name="Widget_UsageFromToday" xml:space="preserve">
+    <value>Uso desde hoy</value>
+  </data>
+  <data name="Widget_UsageFromDate" xml:space="preserve">
+    <value>Uso desde el {0}</value>
+  </data>
+  <data name="Widget_ChooseDate" xml:space="preserve">
+    <value>Elegir fecha…</value>
+  </data>
+  <data name="Widget_TotalLabel" xml:space="preserve">
+    <value>Total:</value>
+  </data>
+  <data name="Widget_TodayLabel" xml:space="preserve">
+    <value>Hoy:</value>
+  </data>
+  <data name="Widget_SinceLabel" xml:space="preserve">
+    <value>Desde:</value>
+  </data>
+  <data name="Widget_UsageTodayToolTip" xml:space="preserve">
+    <value>Uso de hoy, desde medianoche</value>
+  </data>
+  <data name="Widget_UsageSinceToolTip" xml:space="preserve">
+    <value>Uso desde el {0}</value>
+  </data>
+  <data name="Widget_Pin" xml:space="preserve">
+    <value>Fijar</value>
+  </data>
+  <data name="Widget_Unpin" xml:space="preserve">
+    <value>Desfijar</value>
+  </data>
+  <data name="Tray_ResetPositions" xml:space="preserve">
+    <value>Restablecer la posición de todas las ventanas</value>
+  </data>
+  <data name="Tray_ShowMiniWidget" xml:space="preserve">
+    <value>Mostrar miniwidget</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Tray_Minimized" xml:space="preserve">
+    <value>Minimizado en la bandeja del sistema</value>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>Abrir OpenNetMeter</value>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="Report_UsageTitle" xml:space="preserve">
+    <value>Informe de uso de OpenNetMeter</value>
+  </data>
+  <data name="Report_RecordingTitle" xml:space="preserve">
+    <value>Grabación de OpenNetMeter</value>
+  </data>
+  <data name="Report_GeneratedOn" xml:space="preserve">
+    <value>Generado por OpenNetMeter el {0}</value>
+  </data>
+  <data name="Report_TotalDownload" xml:space="preserve">
+    <value>Descarga total</value>
+  </data>
+  <data name="Report_TotalUpload" xml:space="preserve">
+    <value>Subida total</value>
+  </data>
+  <data name="Report_Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Report_Profiles" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="Report_Period" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Report_None" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="Report_NoData" xml:space="preserve">
+    <value>Sin datos</value>
+  </data>
+  <data name="Report_NoTraffic" xml:space="preserve">
+    <value>No se registró tráfico.</value>
+  </data>
+  <data name="Report_ByProcess" xml:space="preserve">
+    <value>Por proceso</value>
+  </data>
+  <data name="Report_ByDay" xml:space="preserve">
+    <value>Por día</value>
+  </data>
+  <data name="Report_Share" xml:space="preserve">
+    <value>Porcentaje</value>
+  </data>
+  <data name="Report_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Report_ExpandHint" xml:space="preserve">
+    <value>Haga clic en un proceso para ver su uso por día.</value>
+  </data>
+  <data name="Report_ExactBytes" xml:space="preserve">
+    <value>{0} bytes</value>
+  </data>
+  <data name="Report_Started" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Report_Ended" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Report_StillRunning" xml:space="preserve">
+    <value>Aún en curso</value>
+  </data>
+  <data name="Report_Duration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="Report_Adapters" xml:space="preserve">
+    <value>Adaptadores</value>
+  </data>
+</root>

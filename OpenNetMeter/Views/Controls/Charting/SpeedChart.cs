@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Media;
 using OpenNetMeter.ViewModels;
 
@@ -363,7 +364,8 @@ public sealed class SpeedChart : Control
 
         var gridBrush = GridLineBrush;
         var labelBrush = LabelBrush;
-        var typeface = Typeface.Default;
+        // The window's font, which follows the app's language.
+        var typeface = new Typeface(TextElement.GetFontFamily(this));
         var culture = CultureInfo.CurrentCulture;
         var labelStyle = new LabelStyle(typeface, LabelFontSize, labelBrush, culture);
         var gridPen = gridBrush is null ? null : penCache.Get(GridPenSlot, gridBrush, 1);

@@ -18,6 +18,7 @@ public class SummaryActivityTests
     private static readonly string[] PageNames =
     [
         nameof(SummaryViewModel.ProcessCount),
+        nameof(SummaryViewModel.ProcessCountText),
         nameof(SummaryViewModel.CurrentSessionDownloadText),
         nameof(SummaryViewModel.CurrentSessionUploadText),
         nameof(SummaryViewModel.TotalFromDateDownloadText),

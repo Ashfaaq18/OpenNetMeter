@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Utilities;
 
 namespace OpenNetMeter.ViewModels;
@@ -99,6 +100,13 @@ public sealed class WeeklyUsageTrendViewModel : INotifyPropertyChanged
 
         ApplyDays(today, dailyTotals);
         NotifyTotalsChanged();
+    }
+
+    /// <summary>Refreshes the days' names and tooltips after the app's language changed.</summary>
+    internal void RefreshLanguage()
+    {
+        foreach (var day in Days)
+            day.RefreshTexts();
     }
 
     /// <summary>
@@ -202,6 +210,9 @@ public sealed class WeeklyUsageDayViewModel : INotifyPropertyChanged
     private const double BarAreaHeight = 34;
     private const double MinBarHeight = 3;
 
+    private DateTime date;
+    private long downloadBytes;
+    private long uploadBytes;
     private string dayLabel = string.Empty;
     private string tooltipText = string.Empty;
     private bool isToday;
@@ -242,18 +253,32 @@ public sealed class WeeklyUsageDayViewModel : INotifyPropertyChanged
             }
         }
 
-        dayLabel = CultureInfo.CurrentCulture.DateTimeFormat.GetShortestDayName(date.DayOfWeek);
-        tooltipText = $"{date.ToString("ddd, MMM d", CultureInfo.CurrentCulture)}  •  DL {ByteSizeFormatter.FormatBytes(downloadBytes)}  •  UL {ByteSizeFormatter.FormatBytes(uploadBytes)}";
+        this.date = date;
+        this.downloadBytes = downloadBytes;
+        this.uploadBytes = uploadBytes;
         isToday = isDateToday;
         downloadBarHeight = downloadHeight;
         uploadBarHeight = uploadHeight;
 
-        OnPropertyChanged(nameof(DayLabel));
-        OnPropertyChanged(nameof(TooltipText));
+        RefreshTexts();
         OnPropertyChanged(nameof(IsToday));
         OnPropertyChanged(nameof(DownloadBarHeight));
         OnPropertyChanged(nameof(UploadBarHeight));
         OnPropertyChanged(nameof(TotalBarHeight));
+    }
+
+    /// <summary>Rebuilds the texts from the day's values in the app's current language.</summary>
+    internal void RefreshTexts()
+    {
+        dayLabel = CultureInfo.CurrentCulture.DateTimeFormat.GetShortestDayName(date.DayOfWeek);
+        tooltipText = Localizer.Format(
+            Strings.Summary_WeeklyTrendDayToolTip,
+            DisplayDateFormat.WeekdayDate(date),
+            ByteSizeFormatter.FormatBytes(downloadBytes),
+            ByteSizeFormatter.FormatBytes(uploadBytes));
+
+        OnPropertyChanged(nameof(DayLabel));
+        OnPropertyChanged(nameof(TooltipText));
     }
 
     private void OnPropertyChanged(string propertyName)

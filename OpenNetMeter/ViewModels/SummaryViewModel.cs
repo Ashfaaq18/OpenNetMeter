@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia.Threading;
 using Avalonia.Media;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.PlatformAbstractions;
 using OpenNetMeter.Utilities;
@@ -185,6 +186,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     public string DownloadSpeedText => FormatSpeed(latestDownloadBytesPerSecond) + "ps";
     public string UploadSpeedText => FormatSpeed(latestUploadBytesPerSecond) + "ps";
     public int ProcessCount => ActiveProcesses.Count;
+    public string ProcessCountText => Localizer.Format(ProcessCount == 1 ? Strings.Summary_ProcessCountOne : Strings.Summary_ProcessCount, ProcessCount);
 
     /// <summary>The connected network's name; empty while disconnected.</summary>
     public string ActiveAdapterName => activeAdapterName;
@@ -566,7 +568,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     // Everything the Summary page binds that a flush changes (the row values refresh themselves, see SetUiActive).
     private void NotifyPageValuesChanged()
     {
-        OnPropertyChanged(nameof(ProcessCount));
+        NotifyProcessCountChanged();
         OnPropertyChanged(nameof(CurrentSessionDownloadText));
         OnPropertyChanged(nameof(CurrentSessionUploadText));
         OnPropertyChanged(nameof(TotalFromDateDownloadText));
@@ -574,6 +576,12 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         OnPropertyChanged(nameof(RecordingElapsedText));
         OnPropertyChanged(nameof(RecordingDownloadText));
         OnPropertyChanged(nameof(RecordingUploadText));
+    }
+
+    private void NotifyProcessCountChanged()
+    {
+        OnPropertyChanged(nameof(ProcessCount));
+        OnPropertyChanged(nameof(ProcessCountText));
     }
 
     private void NotifySpeedTextsChanged()
@@ -768,7 +776,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
                 processIndex[kvp.Key] = row;
                 ActiveProcesses.Add(row);
                 if (uiActive)
-                    OnPropertyChanged(nameof(ProcessCount));
+                    NotifyProcessCountChanged();
             }
 
             row.ApplyTick(kvp.Value.DownloadBytes, kvp.Value.UploadBytes);
@@ -811,6 +819,16 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     {
         OnPropertyChanged(nameof(CurrentSortColumn));
         OnPropertyChanged(nameof(IsSortDescending));
+    }
+
+    /// <summary>Refreshes the texts built here after the app's language changed.</summary>
+    public void RefreshLanguage()
+    {
+        // Raised even while the page is hidden: this happens once, and the page would otherwise show the old text.
+        OnPropertyChanged(nameof(ProcessCountText));
+        WeeklyTrend.RefreshLanguage();
+        lastRecordingResults?.RefreshLanguage();
+        WidgetStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public void RefreshSpeedDisplayFormat()

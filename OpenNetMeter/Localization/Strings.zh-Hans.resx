@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Format_Date" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="Format_DateTime" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Format_WeekdayDate" xml:space="preserve">
+    <value>M月d日 ddd</value>
+  </data>
+  <data name="Format_ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>M月d日</value>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Common_OpenFolder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="Common_SearchOnline" xml:space="preserve">
+    <value>在线搜索</value>
+  </data>
+  <data name="Common_Process" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="Common_Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Common_Upload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Common_Total" xml:space="preserve">
+    <value>总计</value>
+  </data>
+  <data name="Common_DL" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Common_UL" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Common_SupportApp" xml:space="preserve">
+    <value>支持 OpenNetMeter ☕</value>
+  </data>
+  <data name="Main_TabSummary" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="Main_TabHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="Main_TabSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Main_About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Main_DownloadSpeed" xml:space="preserve">
+    <value>下载速度：</value>
+  </data>
+  <data name="Main_UploadSpeed" xml:space="preserve">
+    <value>上传速度：</value>
+  </data>
+  <data name="Main_Connected" xml:space="preserve">
+    <value>已连接：{0}</value>
+  </data>
+  <data name="Main_Disconnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Main_Monitoring" xml:space="preserve">
+    <value>正在监控 {0}</value>
+  </data>
+  <data name="Main_NoActiveAdapter" xml:space="preserve">
+    <value>没有活动的适配器</value>
+  </data>
+  <data name="Main_PinnedAdapterWarning" xml:space="preserve">
+    <value>固定的适配器“{0}”未连接，当前不统计任何流量</value>
+  </data>
+  <data name="Main_PinnedAdapterFallbackName" xml:space="preserve">
+    <value>所选适配器</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>版本：{0}</value>
+  </data>
+  <data name="About_Maintainer" xml:space="preserve">
+    <value>本产品由 Ashfaaq Riphque 开发和维护。</value>
+  </data>
+  <data name="About_ReportIssues" xml:space="preserve">
+    <value>如果您发现任何问题或有改进建议，欢迎在此提交 issue：</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Confirm_DeleteAll" xml:space="preserve">
+    <value>警告！此操作将删除所有已保存的配置文件。
+仍要继续吗？</value>
+  </data>
+  <data name="Confirm_ShortenRetention" xml:space="preserve">
+    <value>超过{0}的使用记录将被永久删除。
+仍要继续吗？</value>
+  </data>
+  <data name="Summary_CurrentSession" xml:space="preserve">
+    <value>本次会话</value>
+  </data>
+  <data name="Summary_UsageFrom" xml:space="preserve">
+    <value>起始日期用量</value>
+  </data>
+  <data name="Summary_WeeklyTrend" xml:space="preserve">
+    <value>每周趋势</value>
+  </data>
+  <data name="Summary_WeeklyTrendComparison" xml:space="preserve">
+    <value>与前 7 天相比</value>
+  </data>
+  <data name="Summary_WeeklyTrendDayToolTip" xml:space="preserve">
+    <value>{0}  •  下载 {1}  •  上传 {2}</value>
+  </data>
+  <data name="Summary_ActiveProcesses" xml:space="preserve">
+    <value>活动进程</value>
+  </data>
+  <data name="Summary_ProcessCountOne" xml:space="preserve">
+    <value>{0} 个进程</value>
+  </data>
+  <data name="Summary_ProcessCount" xml:space="preserve">
+    <value>{0} 个进程</value>
+  </data>
+  <data name="Summary_LastResult" xml:space="preserve">
+    <value>上次结果</value>
+  </data>
+  <data name="Summary_LastResultToolTip" xml:space="preserve">
+    <value>显示上次录制的结果</value>
+  </data>
+  <data name="Summary_Record" xml:space="preserve">
+    <value>录制</value>
+  </data>
+  <data name="Summary_RecordToolTip" xml:space="preserve">
+    <value>录制每个进程的流量，直到按下“停止”</value>
+  </data>
+  <data name="Summary_Rec" xml:space="preserve">
+    <value>录制中</value>
+  </data>
+  <data name="Summary_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Summary_StopToolTip" xml:space="preserve">
+    <value>停止录制并显示结果</value>
+  </data>
+  <data name="Summary_ColumnName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Summary_ColumnCurrentDownload" xml:space="preserve">
+    <value>当前下载</value>
+  </data>
+  <data name="Summary_ColumnCurrentUpload" xml:space="preserve">
+    <value>当前上传</value>
+  </data>
+  <data name="Summary_ColumnTotalDownload" xml:space="preserve">
+    <value>总下载</value>
+  </data>
+  <data name="Summary_ColumnTotalUpload" xml:space="preserve">
+    <value>总上传</value>
+  </data>
+  <data name="Summary_NetworkSpeed" xml:space="preserve">
+    <value>网络速度</value>
+  </data>
+  <data name="Recording_Title" xml:space="preserve">
+    <value>录制结果</value>
+  </data>
+  <data name="Recording_NoTraffic" xml:space="preserve">
+    <value>未录制到流量。</value>
+  </data>
+  <data name="Recording_NoNetwork" xml:space="preserve">
+    <value>无网络</value>
+  </data>
+  <data name="Recording_ExportToolTip" xml:space="preserve">
+    <value>将此录制保存为 CSV、JSON 或 HTML 报告</value>
+  </data>
+  <data name="Recording_ExportDialogTitle" xml:space="preserve">
+    <value>导出录制</value>
+  </data>
+  <data name="History_UsageOf" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>到</value>
+  </data>
+  <data name="History_Filter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="History_ExportToolTip" xml:space="preserve">
+    <value>将此配置文件在所选日期范围内的每日用量导出为 CSV、JSON 或 HTML 报告</value>
+  </data>
+  <data name="History_LastFiltered" xml:space="preserve">
+    <value>上次筛选：</value>
+  </data>
+  <data name="History_DataReceived" xml:space="preserve">
+    <value>接收数据</value>
+  </data>
+  <data name="History_DataSent" xml:space="preserve">
+    <value>发送数据</value>
+  </data>
+  <data name="History_ExportDialogTitle" xml:space="preserve">
+    <value>导出使用记录</value>
+  </data>
+  <data name="Export_InProgress" xml:space="preserve">
+    <value>正在导出…</value>
+  </data>
+  <data name="Export_SuccessOne" xml:space="preserve">
+    <value>已导出 {0} 行到</value>
+  </data>
+  <data name="Export_Success" xml:space="preserve">
+    <value>已导出 {0} 行到</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>导出失败。</value>
+  </data>
+  <data name="Export_FileTypeCsv" xml:space="preserve">
+    <value>CSV 文件</value>
+  </data>
+  <data name="Export_FileTypeJson" xml:space="preserve">
+    <value>JSON 文件</value>
+  </data>
+  <data name="Export_FileTypeHtml" xml:space="preserve">
+    <value>HTML 报告</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>开机时启动</value>
+  </data>
+  <data name="Settings_StartWithWindowsHint" xml:space="preserve">
+    <value>登录 Windows 时自动启动</value>
+  </data>
+  <data name="Settings_MinimizeOnStart" xml:space="preserve">
+    <value>启动时最小化到托盘</value>
+  </data>
+  <data name="Settings_MinimizeOnStartHint" xml:space="preserve">
+    <value>在系统托盘中静默启动</value>
+  </data>
+  <data name="Settings_DarkMode" xml:space="preserve">
+    <value>深色模式</value>
+  </data>
+  <data name="Settings_DarkModeHint" xml:space="preserve">
+    <value>界面使用深色主题</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>应用和导出报告的语言</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings_MiniWidget" xml:space="preserve">
+    <value>迷你悬浮窗</value>
+  </data>
+  <data name="Settings_ShowMiniWidget" xml:space="preserve">
+    <value>显示迷你悬浮窗</value>
+  </data>
+  <data name="Settings_ShowMiniWidgetHint" xml:space="preserve">
+    <value>显示实时速度的悬浮窗口</value>
+  </data>
+  <data name="Settings_Transparency" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="Settings_TransparencyHint" xml:space="preserve">
+    <value>0% 为完全不透明</value>
+  </data>
+  <data name="Settings_WidgetTotal" xml:space="preserve">
+    <value>悬浮窗总量</value>
+  </data>
+  <data name="Settings_WidgetTotalHint" xml:space="preserve">
+    <value>悬浮窗中总量的统计范围</value>
+  </data>
+  <data name="Settings_WidgetTotalSession" xml:space="preserve">
+    <value>本次会话</value>
+  </data>
+  <data name="Settings_WidgetTotalSinceDate" xml:space="preserve">
+    <value>自指定日期</value>
+  </data>
+  <data name="Settings_CountUsageFrom" xml:space="preserve">
+    <value>统计起始日期</value>
+  </data>
+  <data name="Settings_NetworkMonitoring" xml:space="preserve">
+    <value>网络监控</value>
+  </data>
+  <data name="Settings_NetworkAdapter" xml:space="preserve">
+    <value>网络适配器</value>
+  </data>
+  <data name="Settings_NetworkAdapterHint" xml:space="preserve">
+    <value>固定某个适配器（如 VPN），仅统计其流量</value>
+  </data>
+  <data name="Settings_NetworkAdapterToolTip" xml:space="preserve">
+    <value>“自动”会跟随 Windows 用于互联网流量的连接。固定的适配器会单独统计，断开连接期间不统计任何流量。</value>
+  </data>
+  <data name="Settings_AdapterAutomatic" xml:space="preserve">
+    <value>自动（推荐）</value>
+  </data>
+  <data name="Settings_AdapterNotConnected" xml:space="preserve">
+    <value>{0}（未连接）</value>
+  </data>
+  <data name="Settings_AdapterMissing" xml:space="preserve">
+    <value>未连接。在其重新连接或您选择“自动”之前，不会统计任何流量。</value>
+  </data>
+  <data name="Settings_NetworksToMonitor" xml:space="preserve">
+    <value>要监控的网络</value>
+  </data>
+  <data name="Settings_NetworksToMonitorHint" xml:space="preserve">
+    <value>选择“公共”仅统计互联网流量</value>
+  </data>
+  <data name="Settings_NetworkPrivate" xml:space="preserve">
+    <value>专用</value>
+  </data>
+  <data name="Settings_NetworkPublic" xml:space="preserve">
+    <value>公共</value>
+  </data>
+  <data name="Settings_NetworkBoth" xml:space="preserve">
+    <value>两者</value>
+  </data>
+  <data name="Settings_SpeedFormat" xml:space="preserve">
+    <value>速度格式</value>
+  </data>
+  <data name="Settings_SpeedFormatHint" xml:space="preserve">
+    <value>实时速度的量级和单位</value>
+  </data>
+  <data name="Settings_Magnitude" xml:space="preserve">
+    <value>量级</value>
+  </data>
+  <data name="Settings_Unit" xml:space="preserve">
+    <value>单位</value>
+  </data>
+  <data name="Settings_MagnitudeAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Settings_MagnitudeKilo" xml:space="preserve">
+    <value>千 (K)</value>
+  </data>
+  <data name="Settings_MagnitudeMega" xml:space="preserve">
+    <value>兆 (M)</value>
+  </data>
+  <data name="Settings_MagnitudeGiga" xml:space="preserve">
+    <value>吉 (G)</value>
+  </data>
+  <data name="Settings_UnitBits" xml:space="preserve">
+    <value>bps（比特/秒）</value>
+  </data>
+  <data name="Settings_UnitBytes" xml:space="preserve">
+    <value>Bps（字节/秒）</value>
+  </data>
+  <data name="Settings_HistoryAndData" xml:space="preserve">
+    <value>历史与数据</value>
+  </data>
+  <data name="Settings_Retention" xml:space="preserve">
+    <value>历史记录保留期</value>
+  </data>
+  <data name="Settings_RetentionHint" xml:space="preserve">
+    <value>每日用量的保留时长</value>
+  </data>
+  <data name="Settings_RetentionForeverWarning" xml:space="preserve">
+    <value>历史记录永不删除，数据库会持续增大（当前 {0}）。如果过大，请导出数据或选择更短的保留期。</value>
+  </data>
+  <data name="Retention_60Days" xml:space="preserve">
+    <value>60 天</value>
+  </data>
+  <data name="Retention_180Days" xml:space="preserve">
+    <value>180 天</value>
+  </data>
+  <data name="Retention_1Year" xml:space="preserve">
+    <value>1 年</value>
+  </data>
+  <data name="Retention_Forever" xml:space="preserve">
+    <value>永久</value>
+  </data>
+  <data name="Settings_ExportData" xml:space="preserve">
+    <value>导出使用数据</value>
+  </data>
+  <data name="Settings_ExportDataHint" xml:space="preserve">
+    <value>将全部历史记录保存为 CSV、JSON 或 HTML</value>
+  </data>
+  <data name="Settings_ExportButton" xml:space="preserve">
+    <value>导出…</value>
+  </data>
+  <data name="Settings_DeleteHistory" xml:space="preserve">
+    <value>删除使用记录</value>
+  </data>
+  <data name="Settings_DeleteHistoryHint" xml:space="preserve">
+    <value>将移除所有已保存的记录，且无法撤销。</value>
+  </data>
+  <data name="Settings_DeleteAllButton" xml:space="preserve">
+    <value>全部删除…</value>
+  </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>流量限额</value>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>达到流量限额时通知我</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>统计一个网络的下载和上传流量，不会阻止任何流量。</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>每个 Wi-Fi 网络单独统计</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>选择网络</value>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>限额</value>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>按 Enter 键应用</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>按 1 GB = 1,000 MB 计算</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>部分运营商按此方式计算，请向您的运营商确认。其他页面仍按 1,024 MB 计算，因此显示的数值会偏小。</value>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>多久重新开始统计</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>每日</value>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>重置日</value>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>您的流量套餐每月续期的日期</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>提前提醒</value>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>用量达到限额的此百分比时也通知</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>本地网络中的流量也会计入。若仅统计互联网流量，请将“要监控的网络”设为“公共”。</value>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>选择一个网络以开始统计。</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>正在读取用量…</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>已达到流量限额</value>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>流量已用 {0}%</value>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>今日已用 {0}。午夜重置。</value>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>本月已用 {0}。将于 {1}重置。</value>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>自 {1}起已用 {0}。将于 {2}重置。</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Settings_DownloadUpdate" xml:space="preserve">
+    <value>下载更新</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>正在检查更新…</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>有新版本 {0} 可用！</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>您使用的已是最新版本。</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>检查更新时出错。</value>
+  </data>
+  <data name="Update_NoDownload" xml:space="preserve">
+    <value>没有可下载的更新。</value>
+  </data>
+  <data name="Update_OpenFailed" xml:space="preserve">
+    <value>打开更新下载链接时出错。</value>
+  </data>
+  <data name="Widget_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="Widget_CurrentSession" xml:space="preserve">
+    <value>本次会话</value>
+  </data>
+  <data name="Widget_UsageFromToday" xml:space="preserve">
+    <value>今日用量</value>
+  </data>
+  <data name="Widget_UsageFromDate" xml:space="preserve">
+    <value>{0} 起的用量</value>
+  </data>
+  <data name="Widget_ChooseDate" xml:space="preserve">
+    <value>选择日期…</value>
+  </data>
+  <data name="Widget_TotalLabel" xml:space="preserve">
+    <value>总计:</value>
+  </data>
+  <data name="Widget_TodayLabel" xml:space="preserve">
+    <value>今日:</value>
+  </data>
+  <data name="Widget_SinceLabel" xml:space="preserve">
+    <value>累计:</value>
+  </data>
+  <data name="Widget_UsageTodayToolTip" xml:space="preserve">
+    <value>今日零点以来的用量</value>
+  </data>
+  <data name="Widget_UsageSinceToolTip" xml:space="preserve">
+    <value>自 {0} 以来的用量</value>
+  </data>
+  <data name="Widget_Pin" xml:space="preserve">
+    <value>固定</value>
+  </data>
+  <data name="Widget_Unpin" xml:space="preserve">
+    <value>取消固定</value>
+  </data>
+  <data name="Tray_ResetPositions" xml:space="preserve">
+    <value>重置所有窗口位置</value>
+  </data>
+  <data name="Tray_ShowMiniWidget" xml:space="preserve">
+    <value>显示迷你悬浮窗</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Tray_Minimized" xml:space="preserve">
+    <value>已最小化到系统托盘</value>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>打开 OpenNetMeter</value>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Report_UsageTitle" xml:space="preserve">
+    <value>OpenNetMeter 使用报告</value>
+  </data>
+  <data name="Report_RecordingTitle" xml:space="preserve">
+    <value>OpenNetMeter 录制</value>
+  </data>
+  <data name="Report_GeneratedOn" xml:space="preserve">
+    <value>由 OpenNetMeter 生成于 {0}</value>
+  </data>
+  <data name="Report_TotalDownload" xml:space="preserve">
+    <value>总下载</value>
+  </data>
+  <data name="Report_TotalUpload" xml:space="preserve">
+    <value>总上传</value>
+  </data>
+  <data name="Report_Profile" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="Report_Profiles" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="Report_Period" xml:space="preserve">
+    <value>时间段</value>
+  </data>
+  <data name="Report_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Report_NoData" xml:space="preserve">
+    <value>无数据</value>
+  </data>
+  <data name="Report_NoTraffic" xml:space="preserve">
+    <value>没有流量记录。</value>
+  </data>
+  <data name="Report_ByProcess" xml:space="preserve">
+    <value>按进程</value>
+  </data>
+  <data name="Report_ByDay" xml:space="preserve">
+    <value>按日期</value>
+  </data>
+  <data name="Report_Share" xml:space="preserve">
+    <value>占比</value>
+  </data>
+  <data name="Report_Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Report_ExpandHint" xml:space="preserve">
+    <value>点击进程可查看其每日用量。</value>
+  </data>
+  <data name="Report_ExactBytes" xml:space="preserve">
+    <value>{0} 字节</value>
+  </data>
+  <data name="Report_Started" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="Report_Ended" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="Report_StillRunning" xml:space="preserve">
+    <value>仍在进行</value>
+  </data>
+  <data name="Report_Duration" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="Report_Adapters" xml:space="preserve">
+    <value>适配器</value>
+  </data>
+</root>

@@ -39,22 +39,22 @@
                    Width="28" Height="28" Margin="14,0,0,0"
                    VerticalAlignment="Center"/>
 
-            <Button Grid.Column="1" Content="Summary" Classes="tab"
+            <Button Grid.Column="1" Content="{DynamicResource Str.Main_TabSummary}" Classes="tab"
                     Classes.active="{Binding IsSummaryTab}"
                     Command="{Binding SwitchTabCommand}" CommandParameter="0"
                     Margin="16,0,4,0"/>
-            <Button Grid.Column="2" Content="History" Classes="tab"
+            <Button Grid.Column="2" Content="{DynamicResource Str.Main_TabHistory}" Classes="tab"
                     Classes.active="{Binding IsHistoryTab}"
                     Command="{Binding SwitchTabCommand}" CommandParameter="1"
                     Margin="0,0,4,0"/>
-            <Button Grid.Column="3" Content="Settings" Classes="tab"
+            <Button Grid.Column="3" Content="{DynamicResource Str.Main_TabSettings}" Classes="tab"
                     Classes.active="{Binding IsSettingsTab}"
                     Command="{Binding SwitchTabCommand}" CommandParameter="2"/>
 
             <Border Grid.Column="4" Background="{DynamicResource BrushTransparent}" IsHitTestVisible="True"
                     PointerPressed="TitleBar_PointerPressed"/>
 
-            <Button Grid.Column="5" Content="About" Classes="titleBtn"
+            <Button Grid.Column="5" Content="{DynamicResource Str.Main_About}" Classes="titleBtn"
                     Command="{Binding AboutCommand}"/>
 
             <Button Grid.Column="6" Classes="titleBtn" Command="{Binding MinimizeWindowCommand}">
@@ -124,13 +124,13 @@
                          IsVisible="{Binding HasUsageLimitWarning}"/>
             </Grid>
 
-            <TextBlock Grid.Column="1" Text="Download Speed :" FontSize="12"
+            <TextBlock Grid.Column="1" Text="{DynamicResource Str.Main_DownloadSpeed}" FontSize="12"
                        Foreground="{DynamicResource BrushTextSecondaryAlt}" VerticalAlignment="Center" Margin="0,0,4,0"/>
             <TextBlock Grid.Column="2" FontSize="12" Foreground="{DynamicResource BrushTextUi}"
                        VerticalAlignment="Center" Margin="0,0,16,0"
                        Text="{Binding Summary.DownloadSpeedText}"/>
 
-            <TextBlock Grid.Column="3" Text="Upload Speed :" FontSize="12"
+            <TextBlock Grid.Column="3" Text="{DynamicResource Str.Main_UploadSpeed}" FontSize="12"
                        Foreground="{DynamicResource BrushTextSecondaryAlt}" VerticalAlignment="Center" Margin="0,0,4,0"/>
             <TextBlock Grid.Column="4" FontSize="12" Foreground="{DynamicResource BrushTextUi}"
                        VerticalAlignment="Center"
@@ -193,10 +193,10 @@
                              FontSize="{DynamicResource FontSizeMd}"
                              Foreground="{DynamicResource BrushTextPrimary}"/>
                   <TextBlock TextWrapping="Wrap"
-                             Text="This product is created and maintained by Ashfaaq Riphque."
+                             Text="{DynamicResource Str.About_Maintainer}"
                              Foreground="{DynamicResource BrushTextPrimary}"/>
                   <TextBlock TextWrapping="Wrap"
-                             Text="If you find any problems with the product or have ideas for improvements, feel free to create an issue at:"
+                             Text="{DynamicResource Str.About_ReportIssues}"
                              Foreground="{DynamicResource BrushTextPrimary}"/>
                   <Button Classes="linkBtn"
                           Command="{Binding OpenAboutRepositoryCommand}"
@@ -208,7 +208,7 @@
                   <Button Classes="linkBtn"
                           Command="{Binding OpenAboutSupportCommand}"
                           HorizontalAlignment="Left">
-                    <TextBlock Text="Support OpenNetMeter &#x2615;"
+                    <TextBlock Text="{DynamicResource Str.Common_SupportApp}"
                                Foreground="{DynamicResource BrushLink}"
                                TextDecorations="Underline"/>
                   </Button>
@@ -235,7 +235,7 @@
 
             <Border Grid.Row="0" Background="{DynamicResource BrushBgTitleBar}">
               <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Text="Confirm" VerticalAlignment="Center"
+                <TextBlock Grid.Column="0" Text="{DynamicResource Str.Confirm_Title}" VerticalAlignment="Center"
                            Margin="15,0" Foreground="{DynamicResource BrushTextPrimary}"/>
 
                 <Button Grid.Column="1" Classes="titleBtn closeBtn" HorizontalAlignment="Right"
@@ -256,10 +256,10 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
                   <Button MinWidth="60" Padding="16,8" Command="{Binding Settings.ConfirmCommand}">
-                    <TextBlock Text="Yes" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Str.Common_Yes}" HorizontalAlignment="Center"/>
                   </Button>
                   <Button x:Name="ConfirmNoButton" MinWidth="60" Padding="16,8" Command="{Binding Settings.CancelConfirmationCommand}">
-                    <TextBlock Text="No" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Str.Common_No}" HorizontalAlignment="Center"/>
                   </Button>
                 </StackPanel>
               </StackPanel>
@@ -284,7 +284,7 @@
 
             <Border Grid.Row="0" Background="{DynamicResource BrushBgTitleBar}">
               <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Text="Recording results" VerticalAlignment="Center"
+                <TextBlock Grid.Column="0" Text="{DynamicResource Str.Recording_Title}" VerticalAlignment="Center"
                            Margin="15,0" Foreground="{DynamicResource BrushTextPrimary}"/>
 
                 <Button x:Name="RecordingResultsCloseButton" Grid.Column="1" Classes="titleBtn closeBtn" HorizontalAlignment="Right"
@@ -331,11 +331,11 @@
                         <Border Grid.Row="0" Padding="12,8" Background="{DynamicResource BrushHeaderRow}"
                                 BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="0,0,0,0.4">
                           <Grid ColumnDefinitions="3*,1.5*,1.5*">
-                            <TextBlock Text="Process" Foreground="{DynamicResource BrushTextHeader}"
+                            <TextBlock Text="{DynamicResource Str.Common_Process}" Foreground="{DynamicResource BrushTextHeader}"
                                        FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="Download" Foreground="{DynamicResource BrushTextHeader}"
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str.Common_Download}" Foreground="{DynamicResource BrushTextHeader}"
                                        FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="2" Text="Upload" Foreground="{DynamicResource BrushTextHeader}"
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Str.Common_Upload}" Foreground="{DynamicResource BrushTextHeader}"
                                        FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
                           </Grid>
                         </Border>
@@ -355,7 +355,7 @@
                                     <Button Command="{Binding SearchProcessCommand}"
                                             Background="Transparent" BorderThickness="0"
                                             Padding="2" Cursor="Hand"
-                                            ToolTip.Tip="Search online">
+                                            ToolTip.Tip="{DynamicResource Str.Common_SearchOnline}">
                                       <PathIcon Data="{DynamicResource IconSearch}"
                                                 Width="12" Height="12"
                                                 Foreground="{DynamicResource BrushTextSecondary}"/>
@@ -377,7 +377,7 @@
                           </ItemsControl>
                         </ScrollViewer>
 
-                        <TextBlock Grid.Row="1" Text="No traffic was recorded." Margin="12,10"
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Str.Recording_NoTraffic}" Margin="12,10"
                                    Foreground="{DynamicResource BrushTextMuted}"
                                    IsVisible="{Binding !HasRows}"/>
                       </Grid>
@@ -409,7 +409,7 @@
                       <Button Grid.Column="3" Classes="linkBtn" VerticalAlignment="Center"
                               Command="{Binding ExportStatus.RevealCommand}"
                               IsVisible="{Binding ExportStatus.CanReveal}">
-                        <TextBlock Text="Open folder" FontSize="10" Foreground="{DynamicResource BrushLink}" TextDecorations="Underline"/>
+                        <TextBlock Text="{DynamicResource Str.Common_OpenFolder}" FontSize="10" Foreground="{DynamicResource BrushLink}" TextDecorations="Underline"/>
                       </Button>
                     </Grid>
                   </Border>
@@ -417,16 +417,16 @@
                   <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
                     <Button MinWidth="80" Padding="16,6" CornerRadius="6" HorizontalContentAlignment="Center"
                             Command="{Binding Summary.LastRecordingResults.ExportCommand}"
-                            ToolTip.Tip="Save this recording as CSV, JSON or an HTML report"
+                            ToolTip.Tip="{DynamicResource Str.Recording_ExportToolTip}"
                             Background="{DynamicResource BrushHeaderRow}" Foreground="{DynamicResource BrushTextUi}"
                             BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="1">
-                      <TextBlock Text="Export"/>
+                      <TextBlock Text="{DynamicResource Str.Common_Export}"/>
                     </Button>
                     <Button MinWidth="80" Padding="16,6" CornerRadius="6" HorizontalContentAlignment="Center"
                             Command="{Binding Summary.CloseRecordingResultsCommand}"
                             Background="{DynamicResource BrushHeaderRow}" Foreground="{DynamicResource BrushTextUi}"
                             BorderBrush="{DynamicResource BrushBorderEmphasis}" BorderThickness="1">
-                      <TextBlock Text="Close"/>
+                      <TextBlock Text="{DynamicResource Str.Common_Close}"/>
                     </Button>
                   </StackPanel>
                 </Grid>

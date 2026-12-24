@@ -91,13 +91,14 @@
           Padding="4,2"
           PointerPressed="WidgetChrome_PointerPressed">
     <Border.ContextMenu>
+      <!-- Bound rather than DynamicResource: a closed menu isn't in the tree, so it would miss a language change. -->
       <ContextMenu>
-        <MenuItem Header="Open"
+        <MenuItem Header="{Binding OpenMenuHeader}"
                   Command="{Binding OpenMainWindowCommand}"/>
-        <MenuItem Header="Hide"
+        <MenuItem Header="{Binding HideMenuHeader}"
                   Command="{Binding HideWidgetCommand}"/>
         <Separator/>
-        <MenuItem Header="Current session"
+        <MenuItem Header="{Binding SessionMenuHeader}"
                   ToggleType="Radio"
                   GroupName="WidgetTotal"
                   IsChecked="{Binding IsSessionTotal, Mode=TwoWay}"/>
@@ -105,7 +106,7 @@
                   ToggleType="Radio"
                   GroupName="WidgetTotal"
                   IsChecked="{Binding IsUsageFromTotal, Mode=TwoWay}"/>
-        <MenuItem Header="Choose date…"
+        <MenuItem Header="{Binding ChooseDateMenuHeader}"
                   Command="{Binding ChooseUsageFromDateCommand}"/>
       </ContextMenu>
     </Border.ContextMenu>

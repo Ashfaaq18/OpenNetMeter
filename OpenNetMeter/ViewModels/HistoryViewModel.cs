@@ -10,6 +10,7 @@ using System.Windows.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Microsoft.Data.Sqlite;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.PlatformAbstractions;
 using OpenNetMeter.Services;
@@ -244,6 +245,13 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
         if (loads != HistoryLoads.None)
             RequestLoad(loads);
+    }
+
+    /// <summary>Refreshes the texts built here after the app's language changed.</summary>
+    public void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(LastFilteredTimeText));
+        ExportStatus.RefreshLanguage();
     }
 
     /// <summary>Called when the History tab is left; refreshes are deferred until the next <see cref="Activate"/>.</summary>
@@ -546,7 +554,7 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
         {
             var (start, end) = GetSelectedRange();
             string? path = await fileSaveDialogService.PickSavePathAsync(
-                "Export usage history",
+                Strings.History_ExportDialogTitle,
                 SanitizeFileName($"OpenNetMeter-{profile}-{start:yyyyMMdd}-{end:yyyyMMdd}"),
                 UsageExporter.FileTypes);
             if (string.IsNullOrWhiteSpace(path))

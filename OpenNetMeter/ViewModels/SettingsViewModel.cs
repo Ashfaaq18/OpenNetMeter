@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia.Threading;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.Services;
 using OpenNetMeter.PlatformAbstractions;
@@ -33,10 +34,14 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private bool isRebuildingAdapterChoices;
     private bool isPinnedAdapterMissing;
     private string missingAdapterId = string.Empty;
+    // What the adapter list was last built from, to rebuild its labels when the language changes.
+    private IReadOnlyList<NetworkAdapterOption> knownAdapters = [];
+    private bool isAdapterListKnown;
     private int adapterRefreshVersion;
     private bool startWithWindows;
     private bool minimizeOnStart;
     private bool darkMode;
+    private int selectedLanguageIndex;
     private bool miniWidgetVisible = true;
     private double miniWidgetTransparency = 20;
     private int miniWidgetTotalMode;
@@ -46,7 +51,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private int selectedSpeedUnitIndex;
     private bool isCheckingForUpdates;
     private bool isUpdateAvailable;
-    private string updateStatusMessage = string.Empty;
+    // Builds the message in the current language; null when there is none.
+    private Func<string>? getUpdateStatusMessage;
     private string downloadUrl = string.Empty;
     private int selectedRetentionIndex;
     private string foreverRetentionWarning = string.Empty;
@@ -69,6 +75,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         startWithWindows = settings.StartWithWin;
         minimizeOnStart = settings.MinimizeOnStart;
         darkMode = settings.DarkMode;
+        selectedLanguageIndex = IndexOfLanguage(settings.Language);
         miniWidgetVisible = settings.MiniWidgetVisibility;
         miniWidgetTransparency = settings.MiniWidgetTransparentSlider;
         miniWidgetTotalMode = MiniWidgetUsageFrom.NormalizeMode(settings.MiniWidgetTotalMode);
@@ -167,6 +174,56 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             miniWidgetService.RefreshAppearance(value, (int)Math.Round(MiniWidgetTransparency));
             OnPropertyChanged(nameof(DarkMode));
         }
+    }
+
+    /// <summary>"System default" first, then <see cref="Localizer.Languages"/>, each under its own name.</summary>
+    public LocalizedOption[] LanguageOptions { get; } =
+    [
+        new(() => Strings.Settings_LanguageSystem),
+        .. Localizer.Languages.Select(language => new LocalizedOption(() => language.NativeName))
+    ];
+
+    public int SelectedLanguageIndex
+    {
+        get => selectedLanguageIndex;
+        set
+        {
+            if (selectedLanguageIndex == value || value < 0 || value >= LanguageOptions.Length)
+                return;
+            selectedLanguageIndex = value;
+            var code = value == 0 ? Localizer.FollowSystem : Localizer.Languages[value - 1].Code;
+            SettingsManager.Current.Language = code;
+            SettingsManager.Save();
+            // Takes effect immediately, here included: MainWindowViewModel calls RefreshLanguage.
+            Localizer.Apply(code);
+            OnPropertyChanged(nameof(SelectedLanguageIndex));
+        }
+    }
+
+    // A code this version doesn't know shows as "System default", which is also how Localizer treats it.
+    private static int IndexOfLanguage(string code)
+    {
+        for (int i = 0; i < Localizer.Languages.Count; i++)
+        {
+            if (string.Equals(Localizer.Languages[i].Code, code, StringComparison.OrdinalIgnoreCase))
+                return i + 1;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Refreshes the texts built here after the app's language changed.</summary>
+    public void RefreshLanguage()
+    {
+        foreach (var option in LanguageOptions.Concat(SpeedMagnitudes).Concat(SpeedUnits).Concat(RetentionOptions))
+            option.RefreshText();
+
+        if (IsForeverRetentionSelected)
+            foreverRetentionWarning = BuildForeverRetentionWarning();
+        OnPropertyChanged(nameof(ForeverRetentionWarning));
+        OnPropertyChanged(nameof(UpdateStatusMessage));
+        ExportStatus.RefreshLanguage();
+        ApplyAdapterChoices(knownAdapters, isAdapterListKnown);
     }
 
     public bool MiniWidgetVisible
@@ -284,8 +341,6 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         SetMiniWidgetUsageFromStored(MiniWidgetUsageFrom.ToStored(EffectiveMiniWidgetUsageFromDate, DateTime.Today));
     }
 
-    public string[] NetworkTargets { get; } = ["Private", "Public", "Both"];
-
     public int SelectedNetworkTargetIndex
     {
         get => selectedNetworkTargetIndex;
@@ -333,7 +388,13 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    public string[] SpeedMagnitudes { get; } = ["Auto", "Kilo", "Mega", "Giga"];
+    public LocalizedOption[] SpeedMagnitudes { get; } =
+    [
+        new(() => Strings.Settings_MagnitudeAuto),
+        new(() => Strings.Settings_MagnitudeKilo),
+        new(() => Strings.Settings_MagnitudeMega),
+        new(() => Strings.Settings_MagnitudeGiga)
+    ];
 
     public int SelectedSpeedMagnitudeIndex
     {
@@ -349,7 +410,11 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    public string[] SpeedUnits { get; } = ["bps (bits/sec)", "Bps (bytes/sec)"];
+    public LocalizedOption[] SpeedUnits { get; } =
+    [
+        new(() => Strings.Settings_UnitBits),
+        new(() => Strings.Settings_UnitBytes)
+    ];
 
     public int SelectedSpeedUnitIndex
     {
@@ -450,10 +515,13 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     /// </param>
     private void ApplyAdapterChoices(IReadOnlyList<NetworkAdapterOption> adapters, bool listIsKnown)
     {
+        knownAdapters = adapters;
+        isAdapterListKnown = listIsKnown;
+
         var settings = SettingsManager.Current;
         var savedId = settings.NetworkAdapterId ?? string.Empty;
 
-        var choices = new List<AdapterChoice> { new(string.Empty, "Automatic (recommended)") };
+        var choices = new List<AdapterChoice> { new(string.Empty, Strings.Settings_AdapterAutomatic) };
         adapterNames.Clear();
         foreach (var adapter in adapters)
         {
@@ -469,7 +537,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         {
             var name = string.IsNullOrWhiteSpace(settings.NetworkAdapterName) ? savedId : settings.NetworkAdapterName;
             adapterNames[savedId] = name;
-            choices.Add(new AdapterChoice(savedId, isMissing ? $"{name} (not connected)" : name));
+            choices.Add(new AdapterChoice(savedId, isMissing ? Localizer.Format(Strings.Settings_AdapterNotConnected, name) : name));
         }
 
         var selected = choices.FirstOrDefault(c => string.Equals(c.Id, savedId, StringComparison.OrdinalIgnoreCase)) ?? choices[0];
@@ -505,7 +573,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         IsPinnedAdapterMissing = isMissing;
     }
 
-    public string[] RetentionOptions { get; } = HistoryRetention.Options.Select(o => o.Label).ToArray();
+    public LocalizedOption[] RetentionOptions { get; } = HistoryRetention.Options.Select(o => new LocalizedOption(o.GetLabel)).ToArray();
 
     public int SelectedRetentionIndex
     {
@@ -525,7 +593,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             selectedRetentionIndex = value;
             NotifyRetentionSelectionChanged();
 
-            var (label, newDays) = HistoryRetention.Options[value];
+            var (getLabel, newDays) = HistoryRetention.Options[value];
             if (!HistoryRetention.IsShorter(newDays, SettingsManager.Current.HistoryRetentionDays))
             {
                 SaveRetention(newDays);
@@ -533,7 +601,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             }
 
             OpenConfirmation(
-                $"Usage history older than {label} will be permanently deleted.\nDo you still want to continue?",
+                Localizer.Format(Strings.Confirm_ShortenRetention, getLabel()),
                 onConfirm: () =>
                 {
                     SaveRetention(newDays);
@@ -555,9 +623,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
     // Stats the database files, so it is computed when the selection changes rather than on every read.
     private static string BuildForeverRetentionWarning() =>
-        "History is never deleted, so the database keeps growing " +
-        $"(currently {ByteSizeFormatter.FormatBytes(UsageDatabase.GetDatabaseSizeBytes())}). " +
-        "Export or pick a shorter period if it gets large.";
+        Localizer.Format(
+            Strings.Settings_RetentionForeverWarning,
+            ByteSizeFormatter.FormatBytes(UsageDatabase.GetDatabaseSizeBytes()));
 
     public ExportStatusViewModel ExportStatus { get; }
 
@@ -589,16 +657,12 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    public string UpdateStatusMessage
+    public string UpdateStatusMessage => getUpdateStatusMessage?.Invoke() ?? string.Empty;
+
+    private void SetUpdateStatus(Func<string>? getMessage)
     {
-        get => updateStatusMessage;
-        private set
-        {
-            if (updateStatusMessage == value)
-                return;
-            updateStatusMessage = value;
-            OnPropertyChanged(nameof(UpdateStatusMessage));
-        }
+        getUpdateStatusMessage = getMessage;
+        OnPropertyChanged(nameof(UpdateStatusMessage));
     }
 
     public bool IsConfirmationOpen
@@ -659,7 +723,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             return;
 
         OpenConfirmation(
-            "Warning!!! This will delete all saved profiles.\nDo you still want to continue?",
+            Strings.Confirm_DeleteAll,
             onConfirm: () => DeleteAllDataConfirmed?.Invoke());
     }
 
@@ -692,7 +756,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         try
         {
             string? path = await fileSaveDialogService.PickSavePathAsync(
-                "Export usage data",
+                Strings.Settings_ExportData,
                 $"OpenNetMeter-usage-{DateTime.Today:yyyyMMdd}",
                 UsageExporter.FileTypes);
             if (string.IsNullOrWhiteSpace(path))
@@ -719,10 +783,10 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             return;
 
         IsCheckingForUpdates = true;
-        UpdateStatusMessage = "Checking for updates...";
+        SetUpdateStatus(() => Strings.Update_Checking);
         IsUpdateAvailable = false;
         downloadUrl = string.Empty;
-        string statusMessage = string.Empty;
+        Func<string>? statusMessage = null;
 
         const int minDisplayTimeMs = 2000;
         var stopwatch = Stopwatch.StartNew();
@@ -736,22 +800,22 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
                 if (currentVersion != null && latestVersion > currentVersion)
                 {
                     downloadUrl = nextDownloadUrl;
-                    statusMessage = $"A new version {latestVersion} is available!";
+                    statusMessage = () => Localizer.Format(Strings.Update_Available, latestVersion);
                     IsUpdateAvailable = true;
                 }
                 else
                 {
-                    statusMessage = "You have the latest version.";
+                    statusMessage = () => Strings.Update_UpToDate;
                 }
             }
             else
             {
-                statusMessage = "Error checking for updates.";
+                statusMessage = () => Strings.Update_CheckFailed;
             }
         }
         catch (Exception ex)
         {
-            statusMessage = "Error checking for updates.";
+            statusMessage = () => Strings.Update_CheckFailed;
             EventLogger.Error("Error checking for updates", ex);
         }
         finally
@@ -765,7 +829,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             }
 
             IsCheckingForUpdates = false;
-            UpdateStatusMessage = statusMessage;
+            SetUpdateStatus(statusMessage);
         }
     }
 
@@ -776,7 +840,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
         if (string.IsNullOrWhiteSpace(downloadUrl))
         {
-            UpdateStatusMessage = "No update download is available.";
+            SetUpdateStatus(() => Strings.Update_NoDownload);
             return;
         }
 
@@ -787,7 +851,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             EventLogger.Error("Error launching update download URL", ex);
-            UpdateStatusMessage = "Error launching update download URL.";
+            SetUpdateStatus(() => Strings.Update_OpenFailed);
         }
     }
 

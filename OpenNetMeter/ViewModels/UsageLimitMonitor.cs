@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Threading.Tasks;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
 using OpenNetMeter.Utilities;
 
@@ -131,6 +132,9 @@ internal sealed class UsageLimitMonitor : IDisposable
         PublishState();
     }
 
+    /// <summary>Rebuilds the texts after the app's language changed.</summary>
+    public void RefreshLanguage() => PublishState();
+
     private void OnFlushed(object? sender, EventArgs e)
     {
         if (limit is not { IsActive: true } active)
@@ -227,7 +231,7 @@ internal sealed class UsageLimitMonitor : IDisposable
         SetAlertRecord(new UsageLimitAlertRecord(key, level));
         AlertRaised?.Invoke(new UsageLimitAlert(
             LevelText(active, level),
-            $"{active.Profile}: {UsageText(active)}",
+            Localizer.Format(Strings.Format_LabelValue, active.Profile, UsageText(active)),
             level == UsageLimitLevel.Reached));
     }
 
@@ -256,40 +260,40 @@ internal sealed class UsageLimitMonitor : IDisposable
             return UsageLimitState.Off;
 
         if (!active.IsActive)
-            return new UsageLimitState(UsageLimitLevel.None, "Choose a network to start counting.", string.Empty);
+            return new UsageLimitState(UsageLimitLevel.None, Strings.UsageLimit_ChooseNetwork, string.Empty);
 
         if (!isTotalKnown)
-            return new UsageLimitState(UsageLimitLevel.None, "Reading usage...", string.Empty);
+            return new UsageLimitState(UsageLimitLevel.None, Strings.UsageLimit_Reading, string.Empty);
 
         var level = active.GetLevel(UsedBytes);
         var warning = level != UsageLimitLevel.None && IsLimitedNetworkConnected(active)
-            ? $"{LevelText(active, level)}: {AmountText(active)}"
+            ? Localizer.Format(Strings.Format_LabelValue, LevelText(active, level), AmountText(active))
             : string.Empty;
         return new UsageLimitState(level, UsageText(active), warning);
     }
 
     private string LevelText(UsageLimit active, UsageLimitLevel level) =>
         level == UsageLimitLevel.Reached
-            ? "Data limit reached"
-            : $"Data usage at {(int)(UsedBytes * 100.0 / active.LimitBytes)}%";
+            ? Strings.UsageLimit_Reached
+            : Localizer.Format(Strings.UsageLimit_AtPercent, (int)(UsedBytes * 100.0 / active.LimitBytes));
 
     /// <summary>For example "40 GB of 50 GB", in the limit's own units.</summary>
     private string AmountText(UsageLimit active)
     {
         var isMegabytes = active.Unit == UsageLimit.UnitMegabytes;
         var used = ByteSizeFormatter.FormatBytes(UsedBytes, active.DecimalUnits, isMegabytes ? "MB" : "GB");
-        return $"{used} of {active.Amount:0.##} {(isMegabytes ? "MB" : "GB")}";
+        return Localizer.Format(Strings.UsageLimit_Amount, used, $"{active.Amount:0.##} {(isMegabytes ? "MB" : "GB")}");
     }
 
     private string UsageText(UsageLimit active)
     {
         var amount = AmountText(active);
         if (active.Period == UsageLimit.PeriodDaily)
-            return $"{amount} used today. Resets at midnight.";
+            return Localizer.Format(Strings.UsageLimit_UsedToday, amount);
 
-        var since = active.ResetDay == 1 ? "this month" : $"since {ShortDate(periodStart)}";
-        return $"{amount} used {since}. Resets on {ShortDate(active.GetNextReset(periodStart))}.";
+        var nextReset = DisplayDateFormat.DayMonth(active.GetNextReset(periodStart));
+        return active.ResetDay == 1
+            ? Localizer.Format(Strings.UsageLimit_UsedThisMonth, amount, nextReset)
+            : Localizer.Format(Strings.UsageLimit_UsedSince, amount, DisplayDateFormat.DayMonth(periodStart), nextReset);
     }
-
-    private static string ShortDate(DateTime date) => date.ToString("d MMM", CultureInfo.CurrentCulture);
 }

@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using OpenNetMeter.Localization;
 using OpenNetMeter.PlatformAbstractions;
 
 namespace OpenNetMeter.ViewModels;
@@ -20,7 +21,8 @@ public sealed class ExportStatusViewModel : INotifyPropertyChanged
     private readonly TimeSpan successDisplayTime;
     private readonly RelayCommand revealCommand;
     private CancellationTokenSource? hideCts;
-    private string message = string.Empty;
+    // Builds the message in the current language; null when there is none.
+    private Func<string>? getMessage;
     private bool isError;
     private bool isShown;
     private string? filePath;
@@ -37,7 +39,7 @@ public sealed class ExportStatusViewModel : INotifyPropertyChanged
         revealCommand = new RelayCommand(Reveal, () => CanReveal);
     }
 
-    public string Message => message;
+    public string Message => getMessage?.Invoke() ?? string.Empty;
     public bool IsError => isError;
     public bool IsSuccess => filePath != null && !isError;
     // Cleared messages and the auto-hide both turn this off; the auto-hide keeps the text so the view can fade it out.
@@ -49,18 +51,21 @@ public sealed class ExportStatusViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public void ShowProgress() => Set("Exporting...", isError: false, path: null);
+    public void ShowProgress() => Set(() => Strings.Export_InProgress, isError: false, path: null);
 
     public void ShowSuccess(int rowCount, string path)
     {
         // The file name is shown separately (see FileName) so the view can trim it independently.
-        Set($"Exported {rowCount:N0} rows to", isError: false, path);
+        Set(() => Localizer.Format(rowCount == 1 ? Strings.Export_SuccessOne : Strings.Export_Success, rowCount.ToString("N0")), isError: false, path);
         HideAfterDelay();
     }
 
-    public void ShowError() => Set("Export failed.", isError: true, path: null);
+    public void ShowError() => Set(() => Strings.Export_Failed, isError: true, path: null);
 
-    public void Clear() => Set(string.Empty, isError: false, path: null);
+    public void Clear() => Set(null, isError: false, path: null);
+
+    /// <summary>Refreshes the message after the app's language changed.</summary>
+    public void RefreshLanguage() => OnPropertyChanged(nameof(Message));
 
     private void Reveal()
     {
@@ -95,16 +100,16 @@ public sealed class ExportStatusViewModel : INotifyPropertyChanged
         revealCommand.RaiseCanExecuteChanged();
     }
 
-    private void Set(string newMessage, bool isError, string? path)
+    private void Set(Func<string>? newMessage, bool isError, string? path)
     {
         // Any new state replaces a pending auto-hide.
         hideCts?.Cancel();
         hideCts = null;
 
-        message = newMessage;
+        getMessage = newMessage;
         this.isError = isError;
         filePath = path;
-        isShown = newMessage.Length > 0;
+        isShown = newMessage != null;
 
         OnPropertyChanged(nameof(Message));
         OnPropertyChanged(nameof(IsError));

@@ -1,11 +1,14 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Microsoft.Data.Sqlite;
 using OpenNetMeter.Models;
+using OpenNetMeter.Localization;
 using OpenNetMeter.Services;
 using OpenNetMeter.ViewModels;
 using OpenNetMeter.Views;
@@ -18,6 +21,10 @@ namespace OpenNetMeter;
 public partial class App : Application
 {
     private static bool unhandledHandlersRegistered;
+    // The Fluent theme's font for every window, popup and tooltip.
+    private const string ThemeFontKey = "ContentControlThemeFontFamily";
+
+    private ResourceDictionary? localizedTexts;
 
     /// <summary>
     /// How long after the capture start a /StartMinimized launch waits before pre-warming the main window: long enough
@@ -28,6 +35,31 @@ public partial class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // The texts go in before any window is built. This runs in the XAML previewer too, which shows them as well.
+        Localizer.Apply(SettingsManager.Current.Language);
+        ApplyLocalizedTexts();
+        Localizer.LanguageChanged += ApplyLocalizedTexts;
+    }
+
+    /// <summary>
+    /// Publishes the current language's texts as the <c>Str.*</c> resources XAML uses. The whole dictionary is swapped,
+    /// so a language change updates everything on screen in one pass.
+    /// </summary>
+    private void ApplyLocalizedTexts()
+    {
+        var texts = new ResourceDictionary();
+        foreach (var (name, text) in Localizer.GetTexts())
+            texts[Localizer.ResourceKeyPrefix + name] = text;
+        if (Localizer.Current.Font is { } font)
+            texts[ThemeFontKey] = new FontFamily(font);
+
+        var merged = Resources.MergedDictionaries;
+        if (localizedTexts != null && merged.IndexOf(localizedTexts) is var index and >= 0)
+            merged[index] = texts;
+        else
+            merged.Add(texts);
+        localizedTexts = texts;
     }
 
     public override void OnFrameworkInitializationCompleted()
