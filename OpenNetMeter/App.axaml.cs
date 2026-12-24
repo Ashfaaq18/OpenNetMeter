@@ -149,6 +149,13 @@ public partial class App : Application
             var viewModel = new MainWindowViewModel(windowService, networkCaptureService, processIconService, externalLinkService, miniWidgetViewModel, miniWidgetService, startupRegistrationService, themeService, fileSaveDialogService, fileRevealService);
             mainViewModel = viewModel;
 
+            // A click on the notification opens the window. (Its handle is for the fallback, which hangs off a window.)
+            viewModel.UsageLimitAlertRaised += alert =>
+            {
+                var window = EnsureMainWindow();
+                trayNotificationService.ShowUsageLimitAlert(window, alert, window.OpenFromTray);
+            };
+
             // Work that must not compete with the capture start runs once it has returned (success or not).
             _ = captureStart.ContinueWith(
                 started =>

@@ -629,6 +629,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
     public ExportStatusViewModel ExportStatus { get; }
 
+    public UsageLimitSettingsViewModel UsageLimit { get; } = new();
+
     public string VersionText { get; } = FormatVersion(Assembly.GetExecutingAssembly().GetName().Version);
 
     public bool IsCheckingForUpdates

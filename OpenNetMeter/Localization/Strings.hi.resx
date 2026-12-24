@@ -24,6 +24,12 @@
   <data name="Format_ListSeparator" xml:space="preserve">
     <value>, </value>
   </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>d MMM</value>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
@@ -413,6 +419,87 @@
   <data name="Settings_DeleteAllButton" xml:space="preserve">
     <value>सब मिटाएँ…</value>
   </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>डेटा सीमा</value>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>डेटा सीमा पूरी होने पर सूचना दें</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>एक नेटवर्क के डाउनलोड और अपलोड गिनता है। ट्रैफ़िक कभी रोका नहीं जाता।</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>नेटवर्क</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>हर Wi-Fi नेटवर्क अलग से गिना जाता है</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>नेटवर्क चुनें</value>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>सीमा</value>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>लागू करने के लिए Enter दबाएँ</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>1 GB को 1,000 MB गिनें</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>कुछ इंटरनेट कंपनियाँ इसी तरह गिनती हैं; अपनी कंपनी से जाँच लें। बाकी पेज 1,024 MB ही मानते हैं, इसलिए वहाँ संख्या कम दिखती है।</value>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>गिनती कितने समय में फिर से शुरू हो</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>दैनिक</value>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>मासिक</value>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>रीसेट का दिन</value>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>महीने का वह दिन जब आपका डेटा प्लान रिन्यू होता है</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>पहले से चेतावनी</value>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>सीमा के इतने प्रतिशत पर भी सूचना दें</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>आपके लोकल नेटवर्क का ट्रैफ़िक भी गिना जाता है। सिर्फ़ इंटरनेट ट्रैफ़िक गिनने के लिए "किन नेटवर्क की निगरानी हो" में "पब्लिक" चुनें।</value>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>गिनती शुरू करने के लिए नेटवर्क चुनें।</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>उपयोग पढ़ा जा रहा है…</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>डेटा सीमा पूरी हो गई</value>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>डेटा उपयोग {0}% पर</value>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{1} में से {0}</value>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>आज {0} इस्तेमाल हुआ। आधी रात को रीसेट होगा।</value>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>इस महीने {0} इस्तेमाल हुआ। {1} को रीसेट होगा।</value>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>{1} से अब तक {0} इस्तेमाल हुआ। {2} को रीसेट होगा।</value>
+  </data>
   <data name="Settings_PrivacyPolicy" xml:space="preserve">
     <value>गोपनीयता नीति</value>
   </data>
@@ -493,6 +580,12 @@
   </data>
   <data name="Tray_Minimized" xml:space="preserve">
     <value>सिस्टम ट्रे में मिनिमाइज़ किया गया</value>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>OpenNetMeter खोलें</value>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>खारिज करें</value>
   </data>
   <data name="Report_UsageTitle" xml:space="preserve">
     <value>OpenNetMeter उपयोग रिपोर्ट</value>

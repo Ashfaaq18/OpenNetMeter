@@ -24,6 +24,12 @@
   <data name="Format_ListSeparator" xml:space="preserve">
     <value>, </value>
   </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>d. MMMM</value>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
@@ -413,6 +419,87 @@ Möchten Sie trotzdem fortfahren?</value>
   <data name="Settings_DeleteAllButton" xml:space="preserve">
     <value>Alles löschen …</value>
   </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>Datenlimit</value>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>Bei Erreichen eines Datenlimits benachrichtigen</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>Zählt Downloads und Uploads in einem Netzwerk. Datenverkehr wird nie blockiert.</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>Jedes WLAN wird einzeln gezählt</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>Netzwerk wählen</value>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>Mit Enter übernehmen</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>1 GB als 1.000 MB zählen</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>Manche Anbieter zählen so; prüfen Sie das bei Ihrem. Andere Seiten rechnen weiter mit 1.024 MB und zeigen daher niedrigere Werte.</value>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>Zeitraum</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>Wie oft die Zählung neu beginnt</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>Täglich</value>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>Monatlich</value>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>Stichtag</value>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>Tag des Monats, an dem Ihr Datentarif neu beginnt</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>Vorwarnung</value>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>Auch bei diesem Prozentsatz des Limits benachrichtigen</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>Datenverkehr im lokalen Netzwerk zählt mit. Um nur Internetverkehr zu zählen, stellen Sie „Überwachte Netzwerke“ auf „Öffentlich“.</value>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>Wählen Sie ein Netzwerk, um mit dem Zählen zu beginnen.</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>Nutzung wird gelesen …</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>Datenlimit erreicht</value>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>Datenverbrauch bei {0} %</value>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>{0} heute verbraucht. Zurücksetzung um Mitternacht.</value>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>{0} in diesem Monat verbraucht. Zurücksetzung am {1}.</value>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>{0} seit dem {1} verbraucht. Zurücksetzung am {2}.</value>
+  </data>
   <data name="Settings_PrivacyPolicy" xml:space="preserve">
     <value>Datenschutz</value>
   </data>
@@ -493,6 +580,12 @@ Möchten Sie trotzdem fortfahren?</value>
   </data>
   <data name="Tray_Minimized" xml:space="preserve">
     <value>In den Infobereich minimiert</value>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>OpenNetMeter öffnen</value>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>Schließen</value>
   </data>
   <data name="Report_UsageTitle" xml:space="preserve">
     <value>OpenNetMeter-Nutzungsbericht</value>

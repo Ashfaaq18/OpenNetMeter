@@ -25,9 +25,12 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     private readonly MiniWidgetViewModel miniWidget;
     private readonly MiniWidgetSync miniWidgetSync;
     private readonly SummaryActivityGate summaryActivity;
+    private readonly UsageLimitMonitor usageLimitMonitor;
     // The connected adapter's display name; empty while disconnected.
     private string connectedAdapterName = string.Empty;
     private string pinnedAdapterWarning = string.Empty;
+    private string usageLimitWarning = string.Empty;
+    private bool isUsageLimitReached;
     private bool isAboutOpen;
 
     public MainWindowViewModel()
@@ -64,6 +67,18 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         miniWidgetSync = new MiniWidgetSync(Summary, () => Settings.IsMiniWidgetTotalUsageFrom, ApplyToMiniWidget);
         // The window usually isn't showing at startup, so the Summary starts out inactive; MainWindow reports changes.
         summaryActivity = new SummaryActivityGate(Summary);
+
+        usageLimitMonitor = new UsageLimitMonitor(
+            Summary,
+            (profile, from, to) => UsageSinceTracker.TryReadDbTotals(UsageDatabase.ResolveDatabasePath(), profile, from, to),
+            () => DateTime.Today,
+            action => Dispatcher.UIThread.Post(action),
+            LoadUsageLimitAlertRecord(),
+            SaveUsageLimitAlertRecord);
+        usageLimitMonitor.StateChanged += ApplyUsageLimitState;
+        usageLimitMonitor.AlertRaised += alert => UsageLimitAlertRaised?.Invoke(alert);
+        Settings.UsageLimit.Changed += ConfigureUsageLimit;
+        ConfigureUsageLimit();
 
         Summary.SetWidgetUsageFrom(Settings.EffectiveMiniWidgetUsageFromDate, Settings.MiniWidgetUsageFromFollowsToday);
         miniWidget.SetUsageFromTotal(Settings.IsMiniWidgetTotalUsageFrom);
@@ -155,6 +170,39 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
 
     public bool HasPinnedAdapterWarning => pinnedAdapterWarning.Length > 0;
 
+    /// <summary>
+    /// Shown in the status bar once the connected network's usage reaches the early warning or the limit; empty otherwise.
+    /// </summary>
+    public string UsageLimitWarning
+    {
+        get => usageLimitWarning;
+        private set
+        {
+            if (usageLimitWarning == value)
+                return;
+            usageLimitWarning = value;
+            OnPropertyChanged(nameof(UsageLimitWarning));
+            OnPropertyChanged(nameof(HasUsageLimitWarning));
+        }
+    }
+
+    public bool HasUsageLimitWarning => usageLimitWarning.Length > 0;
+
+    public bool IsUsageLimitReached
+    {
+        get => isUsageLimitReached;
+        private set
+        {
+            if (isUsageLimitReached == value)
+                return;
+            isUsageLimitReached = value;
+            OnPropertyChanged(nameof(IsUsageLimitReached));
+        }
+    }
+
+    /// <summary>A usage limit notification is due. Raised on the UI thread.</summary>
+    public event Action<UsageLimitAlert>? UsageLimitAlertRaised;
+
     public bool IsAboutOpen
     {
         get => isAboutOpen;
@@ -183,6 +231,8 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
                 return;
 
             var wasHistoryTab = IsHistoryTab;
+            if (IsSettingsTab)
+                Settings.UsageLimit.CommitInputs();
             base.SelectedTabIndex = value;
             OnPropertyChanged(nameof(IsSummaryTab));
             OnPropertyChanged(nameof(IsHistoryTab));
@@ -198,7 +248,10 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
 
             // Network changes only refresh the adapter list while Settings is open, so catch up on arrival.
             if (IsSettingsTab)
+            {
                 Settings.RefreshAdapterChoices();
+                Settings.UsageLimit.RefreshProfiles();
+            }
         }
     }
 
@@ -207,7 +260,13 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
     /// the Summary holds back the notifications nothing is displaying (and the widget, which doesn't depend on the
     /// window, keeps updating from the per-flush event).
     /// </summary>
-    public void SetWindowActive(bool active) => summaryActivity.SetWindowActive(active);
+    public void SetWindowActive(bool active)
+    {
+        summaryActivity.SetWindowActive(active);
+        // Closing to the tray while a number box still has the focus must not lose what was typed.
+        if (!active)
+            Settings.UsageLimit.CommitInputs();
+    }
 
     /// <summary>
     /// Called on the UI thread once the capture start that App began in the background has returned, whether or
@@ -229,7 +288,9 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         Settings.DeleteAllDataConfirmed -= Settings_DeleteAllDataConfirmed;
         Settings.RetentionShortened -= Settings_RetentionShortened;
         Summary.PropertyChanged -= Summary_PropertyChanged;
+        Settings.UsageLimit.Changed -= ConfigureUsageLimit;
         miniWidgetSync.Dispose();
+        usageLimitMonitor.Dispose();
         Summary.Dispose();
         networkCaptureService.NetworkChanged -= OnNetworkChanged;
         networkCaptureService.Dispose();
@@ -270,6 +331,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         SetConnectedAdapter(adapterName);
         UpdatePinnedAdapterWarning();
         Summary.SetActiveAdapter(adapterName);
+        Settings.UsageLimit.NoteConnectedProfile(adapterName);
         // History opens on the connected adapter's profile the first time it is shown.
         History.PreferredProfile = adapterName;
         History.ReloadProfiles();
@@ -305,8 +367,31 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         Settings.RefreshLanguage();
         History.RefreshLanguage();
         miniWidget.RefreshLanguage();
+        usageLimitMonitor.RefreshLanguage();
         // Also re-syncs the mini widget, whose totals' texts come from the Summary.
         Summary.RefreshLanguage();
+    }
+
+    private void ConfigureUsageLimit() => usageLimitMonitor.Configure(Settings.UsageLimit.Limit);
+
+    private void ApplyUsageLimitState(UsageLimitState state)
+    {
+        var reached = state.Level == UsageLimitLevel.Reached;
+        Settings.UsageLimit.StatusText = state.StatusText;
+        UsageLimitWarning = state.WarningText;
+        IsUsageLimitReached = reached;
+        miniWidget.SetUsageLimitWarning(state.WarningText, reached);
+    }
+
+    private static UsageLimitAlertRecord LoadUsageLimitAlertRecord() => new(
+        SettingsManager.Current.UsageLimitAlertedKey,
+        (UsageLimitLevel)SettingsManager.Current.UsageLimitAlertedLevel);
+
+    private static void SaveUsageLimitAlertRecord(UsageLimitAlertRecord record)
+    {
+        SettingsManager.Current.UsageLimitAlertedKey = record.Key ?? string.Empty;
+        SettingsManager.Current.UsageLimitAlertedLevel = (int)record.Level;
+        SettingsManager.SaveInBackground();
     }
 
     private void Settings_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -361,6 +446,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
 
         // Disconnected totals are held rather than zeroed, so re-read the now-empty DB explicitly.
         Summary.RefreshAfterHistoryPurge();
+        usageLimitMonitor.OnHistoryDeleted();
 
         if (wasConnected)
         {

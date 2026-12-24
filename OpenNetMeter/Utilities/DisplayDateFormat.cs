@@ -19,4 +19,8 @@ internal static class DisplayDateFormat
     /// <summary>A day with its weekday and no year, e.g. "Thu, Oct 22".</summary>
     public static string WeekdayDate(DateTime value) =>
         value.ToString(Strings.Format_WeekdayDate, CultureInfo.CurrentCulture);
+
+    /// <summary>A day without its year, for use inside a sentence, e.g. "22 Oct".</summary>
+    public static string DayMonth(DateTime value) =>
+        value.ToString(Strings.Format_DayMonth, CultureInfo.CurrentCulture);
 }

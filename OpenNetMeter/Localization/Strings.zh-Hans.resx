@@ -24,6 +24,12 @@
   <data name="Format_ListSeparator" xml:space="preserve">
     <value>、</value>
   </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>M月d日</value>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>关闭</value>
   </data>
@@ -413,6 +419,87 @@
   <data name="Settings_DeleteAllButton" xml:space="preserve">
     <value>全部删除…</value>
   </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>流量限额</value>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>达到流量限额时通知我</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>统计一个网络的下载和上传流量，不会阻止任何流量。</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>每个 Wi-Fi 网络单独统计</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>选择网络</value>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>限额</value>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>按 Enter 键应用</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>按 1 GB = 1,000 MB 计算</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>部分运营商按此方式计算，请向您的运营商确认。其他页面仍按 1,024 MB 计算，因此显示的数值会偏小。</value>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>多久重新开始统计</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>每日</value>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>重置日</value>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>您的流量套餐每月续期的日期</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>提前提醒</value>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>用量达到限额的此百分比时也通知</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>本地网络中的流量也会计入。若仅统计互联网流量，请将“要监控的网络”设为“公共”。</value>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>选择一个网络以开始统计。</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>正在读取用量…</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>已达到流量限额</value>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>流量已用 {0}%</value>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>今日已用 {0}。午夜重置。</value>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>本月已用 {0}。将于 {1}重置。</value>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>自 {1}起已用 {0}。将于 {2}重置。</value>
+  </data>
   <data name="Settings_PrivacyPolicy" xml:space="preserve">
     <value>隐私政策</value>
   </data>
@@ -493,6 +580,12 @@
   </data>
   <data name="Tray_Minimized" xml:space="preserve">
     <value>已最小化到系统托盘</value>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>打开 OpenNetMeter</value>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>关闭</value>
   </data>
   <data name="Report_UsageTitle" xml:space="preserve">
     <value>OpenNetMeter 使用报告</value>

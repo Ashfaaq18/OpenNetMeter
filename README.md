@@ -3,7 +3,7 @@
   <img src="Installer/Msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png" width="128" alt="OpenNetMeter logo"/>
 </p>
 
-<h1 align="center">OpenNetMeter</h1>
+<h1 align="center">OpenNetMeter™</h1>
 
 A simple program to monitor your network/data usage. Made for the average windows user.
 https://opennetmeter.com
@@ -22,6 +22,7 @@ This program provides the following features,
 - retrieve detailed data usage for any date range within your chosen history retention (60 days by default, up to forever), and export it as CSV, JSON or an HTML report.
 - record per-app data usage between Start and Stop (e.g. a game download or a video call), and export the result.
 - follows the network adapter Windows actually uses for internet traffic, so full-tunnel VPNs (WireGuard etc.) are counted per app. You can also pin a specific adapter.
+- set a daily or monthly usage limit for a network and get a notification when you reach it, with an optional early warning.
 - A mini widget to show the network speed (can be placed over the taskbar), plus your usage for the session or since a date you choose.
 - available in English, Simplified Chinese, Hindi and German. Want another language, or found a mistake? See [how to translate](OpenNetMeter/Localization/README.md).
 
@@ -65,6 +66,10 @@ see https://opennetmeter.com/features for a full product tour
 ## Support
 
 OpenNetMeter is free and built by one person. If it's useful to you, you can support it at https://buymeacoffee.com/ashfaaq18 ☕
+
+## License and trademark
+
+The source code is licensed under the [Apache License 2.0](LICENSE). The OpenNetMeter name and logo are trademarks of the project's maintainer and are not covered by that license. If you fork the project, see the [trademark policy](TRADEMARKS.md).
 
 
 

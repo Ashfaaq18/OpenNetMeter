@@ -187,6 +187,13 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     public string UploadSpeedText => FormatSpeed(latestUploadBytesPerSecond) + "ps";
     public int ProcessCount => ActiveProcesses.Count;
     public string ProcessCountText => Localizer.Format(ProcessCount == 1 ? Strings.Summary_ProcessCountOne : Strings.Summary_ProcessCount, ProcessCount);
+
+    /// <summary>The connected network's name; empty while disconnected.</summary>
+    public string ActiveAdapterName => activeAdapterName;
+
+    /// <summary>Bytes received and sent that the latest flush added to the session (0 after a disconnect).</summary>
+    public long LastFlushBytes => latestDownloadBytesPerSecond + latestUploadBytesPerSecond;
+
     public DateTime DateMin =>
         HistoryRetention.GetCutoff(DateMax, Properties.SettingsManager.Current.HistoryRetentionDays) ?? DateTime.MinValue;
     public DateTime DateMax => DateTime.Today;

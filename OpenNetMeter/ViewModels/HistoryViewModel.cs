@@ -368,7 +368,7 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
         if (request.Loads.HasFlag(HistoryLoads.Profiles))
         {
-            profiles = ReadProfiles();
+            profiles = UsageDatabase.ReadProfiles(dbPath);
 
             // The first load goes to the connected adapter's profile; a later one keeps the user's selection.
             var wanted = firstLoad ? request.PreferredProfile : request.SelectedProfile;
@@ -417,26 +417,6 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
         if (result.Filter is { } filter)
             ApplyFilterResult(filter);
-    }
-
-    private List<string> ReadProfiles()
-    {
-        var profiles = new List<string>();
-        if (!File.Exists(dbPath))
-            return profiles;
-
-        using var connection = UsageDatabase.OpenReadOnlyConnection(dbPath);
-        connection.Open();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT Name FROM Adapter ORDER BY Name";
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            if (!reader.IsDBNull(0))
-                profiles.Add(reader.GetString(0));
-        }
-
-        return profiles;
     }
 
     // Filters ProcessDate by adapter id and date ids so it can use IX_ProcessDate_AdapterID_DateID instead of

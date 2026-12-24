@@ -148,6 +148,33 @@ public class LocalizerTests : IDisposable
     }
 
     [Fact]
+    public async Task UsageLimit_FollowsTheLanguage_WithoutAlertingAgain()
+    {
+        var posts = new List<Action>();
+        var alerts = new List<UsageLimitAlert>();
+        var summary = new SummaryViewModel(
+            new PlaceholderNetworkCaptureService(), new PlaceholderProcessIconService(), new NoLinks(), new PlaceholderFileSaveDialogService(),
+            new PlaceholderFileRevealService(), _ => { }, () => 0, startFallbackTimer: false,
+            (_, _, _) => (0, 0), (_, _, _) => []);
+        using var monitor = new UsageLimitMonitor(
+            summary, (_, _, _) => (1000L * 1000 * 1000, 0), () => October, posts.Add, default, _ => { });
+        monitor.AlertRaised += alerts.Add;
+        monitor.Configure(UsageLimitTests.Limit(amount: 1000, profile: "Ethernet", resetDay: 15));
+        await monitor.PendingRead;
+        posts.Single()();
+        Assert.Equal("1000 MB of 1000 MB used since 15 Oct. Resets on 15 Nov.", monitor.State.StatusText);
+
+        Localizer.Apply("de");
+        monitor.RefreshLanguage();
+        Assert.Equal("1000 MB von 1000 MB seit dem 15. Oktober verbraucht. Zurücksetzung am 15. November.", monitor.State.StatusText);
+
+        Localizer.Apply("zh-Hans");
+        monitor.RefreshLanguage();
+        Assert.Equal("自 10月15日起已用 1000 MB / 1000 MB。将于 11月15日重置。", monitor.State.StatusText);
+        Assert.Empty(alerts);
+    }
+
+    [Fact]
     public void HtmlReport_IsWrittenInTheLanguage()
     {
         Localizer.Apply("de");

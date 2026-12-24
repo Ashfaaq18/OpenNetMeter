@@ -28,6 +28,14 @@
     <value>, </value>
     <comment>Separates the items of a list, e.g. adapter names.</comment>
   </data>
+  <data name="Format_DayMonth" xml:space="preserve">
+    <value>d MMM</value>
+    <comment>Date pattern without the year, used inside a sentence. Avoid one that ends in a full stop.</comment>
+  </data>
+  <data name="Format_LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>{0} is a label or a network name, {1} the text about it.</comment>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -458,6 +466,102 @@ Do you still want to continue?</value>
   <data name="Settings_DeleteAllButton" xml:space="preserve">
     <value>Delete all...</value>
   </data>
+  <data name="Settings_UsageLimit" xml:space="preserve">
+    <value>Usage limit</value>
+    <comment>Card title.</comment>
+  </data>
+  <data name="Settings_LimitNotify" xml:space="preserve">
+    <value>Notify me at a usage limit</value>
+  </data>
+  <data name="Settings_LimitNotifyHint" xml:space="preserve">
+    <value>Counts downloads and uploads on one network. Traffic is never blocked.</value>
+  </data>
+  <data name="Settings_LimitNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Settings_LimitNetworkHint" xml:space="preserve">
+    <value>Each Wi-Fi network is counted separately</value>
+  </data>
+  <data name="Settings_LimitChooseNetwork" xml:space="preserve">
+    <value>Choose a network</value>
+    <comment>Shown in the empty network dropdown.</comment>
+  </data>
+  <data name="Settings_LimitAmount" xml:space="preserve">
+    <value>Limit</value>
+    <comment>The amount of data. Little space.</comment>
+  </data>
+  <data name="Settings_LimitAmountHint" xml:space="preserve">
+    <value>Press Enter to apply</value>
+  </data>
+  <data name="Settings_LimitDecimalUnits" xml:space="preserve">
+    <value>Count 1 GB as 1,000 MB</value>
+  </data>
+  <data name="Settings_LimitDecimalUnitsHint" xml:space="preserve">
+    <value>Some providers count this way; check yours. Other pages keep 1,024 MB, so they show lower numbers.</value>
+    <comment>Providers are internet or mobile network providers.</comment>
+  </data>
+  <data name="Settings_LimitPeriod" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Settings_LimitPeriodHint" xml:space="preserve">
+    <value>How often the count starts over</value>
+  </data>
+  <data name="Settings_LimitDaily" xml:space="preserve">
+    <value>Daily</value>
+    <comment>Little space.</comment>
+  </data>
+  <data name="Settings_LimitMonthly" xml:space="preserve">
+    <value>Monthly</value>
+    <comment>Little space.</comment>
+  </data>
+  <data name="Settings_LimitResetDay" xml:space="preserve">
+    <value>Reset day</value>
+    <comment>Day of the month the count starts over.</comment>
+  </data>
+  <data name="Settings_LimitResetDayHint" xml:space="preserve">
+    <value>Day of the month your data plan renews</value>
+  </data>
+  <data name="Settings_LimitWarning" xml:space="preserve">
+    <value>Early warning</value>
+    <comment>Little space.</comment>
+  </data>
+  <data name="Settings_LimitWarningHint" xml:space="preserve">
+    <value>Also notify at this percentage of the limit</value>
+  </data>
+  <data name="Settings_LimitLocalTrafficHint" xml:space="preserve">
+    <value>Traffic on your local network counts too. To count only internet traffic, set Networks to monitor to Public.</value>
+    <comment>Uses the names of Settings_NetworksToMonitor and Settings_NetworkPublic.</comment>
+  </data>
+  <data name="UsageLimit_ChooseNetwork" xml:space="preserve">
+    <value>Choose a network to start counting.</value>
+  </data>
+  <data name="UsageLimit_Reading" xml:space="preserve">
+    <value>Reading usage...</value>
+  </data>
+  <data name="UsageLimit_Reached" xml:space="preserve">
+    <value>Data limit reached</value>
+    <comment>Notification title, also shown in the status bar.</comment>
+  </data>
+  <data name="UsageLimit_AtPercent" xml:space="preserve">
+    <value>Data usage at {0}%</value>
+    <comment>Notification title, also shown in the status bar. {0} is a number.</comment>
+  </data>
+  <data name="UsageLimit_Amount" xml:space="preserve">
+    <value>{0} of {1}</value>
+    <comment>Used amount and limit, e.g. "40 GB of 50 GB". Becomes {0} in the UsageLimit_Used texts.</comment>
+  </data>
+  <data name="UsageLimit_UsedToday" xml:space="preserve">
+    <value>{0} used today. Resets at midnight.</value>
+    <comment>{0} is UsageLimit_Amount.</comment>
+  </data>
+  <data name="UsageLimit_UsedThisMonth" xml:space="preserve">
+    <value>{0} used this month. Resets on {1}.</value>
+    <comment>{0} is UsageLimit_Amount, {1} a date.</comment>
+  </data>
+  <data name="UsageLimit_UsedSince" xml:space="preserve">
+    <value>{0} used since {1}. Resets on {2}.</value>
+    <comment>{0} is UsageLimit_Amount, {1} and {2} are dates.</comment>
+  </data>
   <data name="Settings_PrivacyPolicy" xml:space="preserve">
     <value>Privacy policy</value>
   </data>
@@ -547,6 +651,14 @@ Do you still want to continue?</value>
   <data name="Tray_Minimized" xml:space="preserve">
     <value>Minimized to system tray</value>
     <comment>Notification shown the first time the window is closed.</comment>
+  </data>
+  <data name="Toast_Open" xml:space="preserve">
+    <value>Open OpenNetMeter</value>
+    <comment>Notification button.</comment>
+  </data>
+  <data name="Toast_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+    <comment>Notification button.</comment>
   </data>
   <data name="Report_UsageTitle" xml:space="preserve">
     <value>OpenNetMeter usage report</value>
