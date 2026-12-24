@@ -10,8 +10,15 @@ compare link, so leave those out here.
 ### What's new
 - OpenNetMeter now speaks Simplified Chinese, Spanish and German. It follows your Windows display language by default, so it may switch language after this update. You can change it anytime in Settings > General > Language (#41)
 - Usage limit: set a daily or monthly limit for a network in Settings and get a Windows notification when you reach it, with an optional early warning. The status bar and mini widget show the warning too. Traffic is never blocked (#50)
+- The mini widget can now sit inside the Windows taskbar, next to the notification area, on any screen edge. Click it to open the main window, drag it to slide it along the bar, and hover for speeds and totals. Switch with "Move to taskbar" / "Make floating" in the widget's menu, or with Position in Settings > Mini widget. New installs start in the taskbar; if you already use the floating widget, it stays floating (#120)
+- The mini widget no longer covers full-screen apps: the taskbar widget disappears with the taskbar, and the floating widget hides while a full-screen app is showing ("Hide in full screen", on by default) (#120)
+- Find a process: a search box in the Name column of the Summary and History lists narrows the list as you type. Ctrl+F jumps to it and Esc clears it. It only hides rows, so totals and exports still cover everything
+
+### Fixes
+- OpenNetMeter no longer closes by itself three days after you sign in when it starts with Windows. Existing installs are repaired automatically the next time the app starts, thanks to @twzchi
 
 ### Improvements
+- Summary's Active Processes list is now ordered by live speed, so whatever is using the network right now is at the top. Clicking a column header still sorts by that column, thanks to @twzchi
 - Exported HTML reports are written in the app's language. CSV and JSON exports stay the same in every language
 - Small memory optimisation when showing data sizes, thanks to @ImmortalWhiteIsBack (#134)
 - The installer is larger (about 62 MB) because of the Windows components that notifications need
