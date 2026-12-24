@@ -20,7 +20,6 @@ public sealed class UsageLimitSettingsViewModel : INotifyPropertyChanged
     private readonly AppSettings settings;
     private readonly Action save;
     private string connectedProfile = string.Empty;
-    private bool isRebuildingProfiles;
     private decimal? amountInput;
     private decimal? resetDayInput;
     private decimal? warningPercentInput;
@@ -76,8 +75,8 @@ public sealed class UsageLimitSettingsViewModel : INotifyPropertyChanged
         get => settings.UsageLimitProfile.Length == 0 ? null : settings.UsageLimitProfile;
         set
         {
-            // The ComboBox clears its selection while the list is rebuilt; ApplyProfiles restores it.
-            if (isRebuildingProfiles || string.IsNullOrEmpty(value) || settings.UsageLimitProfile == value)
+            // The ComboBox reports null when it loses its selection; that is never the user's choice.
+            if (string.IsNullOrEmpty(value) || settings.UsageLimitProfile == value)
                 return;
 
             settings.UsageLimitProfile = value;
@@ -232,26 +231,24 @@ public sealed class UsageLimitSettingsViewModel : INotifyPropertyChanged
             .Append(settings.UsageLimitProfile)
             .Where(name => !string.IsNullOrWhiteSpace(name))
             .Distinct(StringComparer.Ordinal)
-            .Order(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(name => name, StringComparer.Ordinal)
             .ToList();
 
-        // Rebuilding the list closes an open dropdown, so leave it alone when nothing changed.
-        if (Profiles.SequenceEqual(profiles))
-            return;
-
-        isRebuildingProfiles = true;
-        try
+        // Changed in place, so the chosen network never leaves the list. If it did, the ComboBox would drop its
+        // selection, and raising SelectedProfile wouldn't bring it back: the binding skips a value it already has.
+        for (int i = Profiles.Count - 1; i >= 0; i--)
         {
-            Profiles.Clear();
-            foreach (var profile in profiles)
-                Profiles.Add(profile);
-        }
-        finally
-        {
-            isRebuildingProfiles = false;
+            if (!profiles.Contains(Profiles[i]))
+                Profiles.RemoveAt(i);
         }
 
-        OnPropertyChanged(nameof(SelectedProfile));
+        // Both lists are in the same order, so whatever is missing goes in where the two first differ.
+        for (int i = 0; i < profiles.Count; i++)
+        {
+            if (i == Profiles.Count || Profiles[i] != profiles[i])
+                Profiles.Insert(i, profiles[i]);
+        }
     }
 
     private bool AdoptConnectedProfileIfNoneChosen()

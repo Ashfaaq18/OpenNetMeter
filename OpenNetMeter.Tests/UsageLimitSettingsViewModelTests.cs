@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using OpenNetMeter.Properties;
 using OpenNetMeter.ViewModels;
 
@@ -93,7 +94,7 @@ public class UsageLimitSettingsViewModelTests
     }
 
     [Fact]
-    public void ProfileList_KeepsAChosenNetworkThatHasNoHistory_AndSurvivesTheRebuild()
+    public void ProfileList_KeepsAChosenNetworkThatHasNoHistory()
     {
         settings.UsageLimitProfile = "Wi-Fi(Old)";
         var vm = Create();
@@ -105,6 +106,24 @@ public class UsageLimitSettingsViewModelTests
         Assert.Equal(["Ethernet", "Wi-Fi(Home)", "Wi-Fi(Old)"], vm.Profiles);
         Assert.Equal("Wi-Fi(Old)", vm.SelectedProfile);
         Assert.Equal(0, changes);
+    }
+
+    [Fact]
+    public void ProfileList_IsUpdatedInPlace_SoTheDropdownKeepsItsSelection()
+    {
+        settings.UsageLimitProfile = "Wi-Fi(Home)";
+        var vm = Create();
+        vm.ApplyProfiles(["Ethernet", "Wi-Fi(Cafe)"]);
+
+        // The ComboBox loses its selection for good if the selected item leaves the list, even for a moment.
+        vm.Profiles.CollectionChanged += (_, e) =>
+        {
+            Assert.NotEqual(NotifyCollectionChangedAction.Reset, e.Action);
+            Assert.Contains("Wi-Fi(Home)", vm.Profiles);
+        };
+        vm.ApplyProfiles(["Alpha", "wi-fi(home)", "Wi-Fi(Work)"]);
+
+        Assert.Equal(["Alpha", "Wi-Fi(Home)", "wi-fi(home)", "Wi-Fi(Work)"], vm.Profiles);
     }
 
     [Fact]
