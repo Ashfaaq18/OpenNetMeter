@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using OpenNetMeter.Localization;
 
 namespace OpenNetMeter.Tests;
@@ -77,6 +78,17 @@ public partial class TranslationTests
         Assert.Empty(English.Keys.Except(used));
     }
 
+    [Fact]
+    public void TheStorePackageDeclaresEveryLanguage()
+    {
+        var manifest = XDocument.Load(Path.Combine(AppFolder(), "..", "Installer", "Msix", "AppxManifest.template.xml"));
+        var declared = manifest.Descendants().Where(e => e.Name.LocalName == "Resource").Select(e => e.Attribute("Language")!.Value).ToList();
+
+        // The first one is the package's default.
+        Assert.Equal("en-us", declared[0]);
+        Assert.Equal(Localizer.Languages.Select(l => l.Code).Where(code => code != "en").Order(), declared.Skip(1).Order());
+    }
+
     private static Dictionary<string, string> Read(CultureInfo culture)
     {
         // tryParents: false, so a missing text isn't covered up by the English one.
@@ -90,9 +102,12 @@ public partial class TranslationTests
 
     private static IEnumerable<string> XamlFiles() => SourceFiles("*.axaml");
 
-    private static IEnumerable<string> SourceFiles(string pattern, [CallerFilePath] string thisFile = "")
+    private static string AppFolder([CallerFilePath] string thisFile = "") =>
+        Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "OpenNetMeter");
+
+    private static IEnumerable<string> SourceFiles(string pattern)
     {
-        var app = Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "OpenNetMeter");
+        var app = AppFolder();
         return Directory.EnumerateFiles(app, pattern, SearchOption.AllDirectories)
             .Where(f => !Path.GetRelativePath(app, f).StartsWith("obj") && !Path.GetRelativePath(app, f).StartsWith("bin"));
     }

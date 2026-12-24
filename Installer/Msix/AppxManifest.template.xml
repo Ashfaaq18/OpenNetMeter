@@ -18,8 +18,12 @@
       <uap10:Content Enforcement="on" />
     </uap10:PackageIntegrity>
   </Properties>
+  <!-- The app's languages (Localizer.Languages), the default first. -->
   <Resources>
     <Resource Language="en-us" />
+    <Resource Language="zh-Hans" />
+    <Resource Language="es" />
+    <Resource Language="de" />
   </Resources>
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
