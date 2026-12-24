@@ -585,8 +585,8 @@ namespace OpenNetMeter.Models
         {
             lock (stateLock)
             {
-                return !ByteArray.Compare(localIPv4, snapshot.IPv4) ||
-                       !ByteArray.Compare(localIPv6, snapshot.IPv6);
+                return !localIPv4.AsSpan().SequenceEqual(snapshot.IPv4) ||
+                       !localIPv6.AsSpan().SequenceEqual(snapshot.IPv6);
             }
         }
 
