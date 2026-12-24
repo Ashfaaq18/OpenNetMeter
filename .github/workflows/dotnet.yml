@@ -47,6 +47,13 @@ jobs:
         with:
           dotnet-version: "11.0.x"
 
+      # Before the slow build, so a version without a section in CHANGELOGS.md fails early.
+      - name: Get release notes from CHANGELOGS.md
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\scripts\get-release-notes.ps1 -OutputPath release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Could not get the release notes.' }
+
       - name: Build Avalonia MSI
         shell: pwsh
         run: |
@@ -74,6 +81,7 @@ jobs:
           name: OpenNetMeter (Draft Release)
           draft: true
           allowUpdates: true
+          bodyFile: release-notes.md
           artifacts: ${{ steps.find_msi.outputs.msi_path }}
 
       - name: Echo MSI path
