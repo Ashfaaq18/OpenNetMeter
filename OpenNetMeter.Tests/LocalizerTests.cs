@@ -25,7 +25,7 @@ public class LocalizerTests : IDisposable
     [InlineData("en", "de-DE", "en")]
     // Following the system.
     [InlineData("", "de-AT", "de")]
-    [InlineData("", "hi-IN", "hi")]
+    [InlineData("", "es-MX", "es")]
     [InlineData("", "zh-CN", "zh-Hans")]
     [InlineData("", "zh-SG", "zh-Hans")]
     [InlineData(null, "en-GB", "en")]
@@ -208,10 +208,10 @@ public class LocalizerTests : IDisposable
         var previous = SettingsManager.Current.Language;
         try
         {
-            SettingsManager.Current.Language = "hi";
+            SettingsManager.Current.Language = "es";
             SettingsManager.Save(path);
 
-            Assert.Equal("hi", JsonNode.Parse(File.ReadAllText(path))![nameof(AppSettings.Language)]!.GetValue<string>());
+            Assert.Equal("es", JsonNode.Parse(File.ReadAllText(path))![nameof(AppSettings.Language)]!.GetValue<string>());
         }
         finally
         {

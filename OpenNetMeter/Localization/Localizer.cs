@@ -28,7 +28,7 @@ internal static class Localizer
     [
         new(DefaultCode, "English"),
         new("zh-Hans", "简体中文", "Microsoft YaHei UI"),
-        new("hi", "हिन्दी", "Nirmala UI"),
+        new("es", "Español"),
         new("de", "Deutsch")
     ];
 

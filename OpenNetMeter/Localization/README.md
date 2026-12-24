@@ -4,7 +4,7 @@
 | --- | --- |
 | `Strings.resx` | English (the source, and the fallback for anything missing) |
 | `Strings.zh-Hans.resx` | Simplified Chinese |
-| `Strings.hi.resx` | Hindi |
+| `Strings.es.resx` | Spanish (neutral wording, for Spain and Latin America) |
 | `Strings.de.resx` | German |
 
 ## Improve a translation
