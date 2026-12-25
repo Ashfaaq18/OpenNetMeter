@@ -318,8 +318,7 @@ public class SummaryActivityTests
         var raised = Watch(row);
         row.SetUiActive(false);
 
-        row.ApplyTraffic(10, isReceive: true);
-        row.ApplyTraffic(4, isReceive: false);
+        row.ApplyTick(10, 4);
         row.ResetCurrent();
 
         Assert.Empty(raised);

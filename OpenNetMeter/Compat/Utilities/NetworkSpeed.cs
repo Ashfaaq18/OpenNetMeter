@@ -52,8 +52,8 @@ public static class NetworkSpeed
 
         if (magnitude == SpeedMagnitude.Auto)
         {
-            mag = value > 0 ? (int)Math.Log(value, 1024) : 0;
-            mag = Math.Clamp(mag, 0, 6);
+            // floor(log1024(value)) from the position of the top bit: exact, and never above 6 for a long.
+            mag = System.Numerics.BitOperations.Log2((ulong)Math.Max(value, 1)) / 10;
 
             adjustedSize = (decimal)value / (1L << (mag * 10));
             if (Math.Round(adjustedSize, 1) >= 1000 && mag < 6)

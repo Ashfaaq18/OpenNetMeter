@@ -807,12 +807,8 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
     private void ApplyProcessTick(Dictionary<string, PendingTraffic> pendingSnapshot)
     {
-        var touched = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
         foreach (var kvp in pendingSnapshot)
         {
-            touched.Add(kvp.Key);
-
             if (!processIndex.TryGetValue(kvp.Key, out var row))
             {
                 // Resolving a process icon can take a full process snapshot, so never do it on the flush tick:
@@ -835,7 +831,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
         foreach (var kvp in processIndex)
         {
-            if (!touched.Contains(kvp.Key))
+            if (!pendingSnapshot.ContainsKey(kvp.Key))
                 kvp.Value.ResetCurrent();
         }
 
@@ -1055,34 +1051,6 @@ public sealed class SummaryProcessRowViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CurrentUpload));
         OnPropertyChanged(nameof(TotalDownload));
         OnPropertyChanged(nameof(TotalUpload));
-    }
-
-    public void ApplyTraffic(long bytes, bool isReceive)
-    {
-        if (isReceive) // kept for compatibility with older call sites
-        {
-            currentDownloadBytes = bytes;
-            totalDownloadBytes += bytes;
-            if (!uiActive)
-                return;
-
-            OnPropertyChanged(nameof(CurrentDownloadBytes));
-            OnPropertyChanged(nameof(TotalDownloadBytes));
-            OnPropertyChanged(nameof(CurrentDownload));
-            OnPropertyChanged(nameof(TotalDownload));
-        }
-        else
-        {
-            currentUploadBytes = bytes;
-            totalUploadBytes += bytes;
-            if (!uiActive)
-                return;
-
-            OnPropertyChanged(nameof(CurrentUploadBytes));
-            OnPropertyChanged(nameof(TotalUploadBytes));
-            OnPropertyChanged(nameof(CurrentUpload));
-            OnPropertyChanged(nameof(TotalUpload));
-        }
     }
 
     private void OnPropertyChanged(string propertyName) =>

@@ -280,7 +280,8 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         SettingsManager.Current.MiniWidgetPosX = window.Position.X;
         SettingsManager.Current.MiniWidgetPosY = window.Position.Y;
         SettingsManager.Current.MiniWidgetPositionInitialized = true;
-        SettingsManager.Save();
+        // In the background: this runs for every pointer move of a drag, and the file write would hold each one up.
+        SettingsManager.SaveInBackground();
     }
 
     private static bool IsWindowInBounds(Window target)

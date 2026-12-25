@@ -131,27 +131,22 @@ public sealed class WindowsNetworkCaptureService : INetworkCaptureService
         if (process == null)
             return;
 
-        // Build the batch and clear both buffers while their locks are held, flipping the active
-        // write buffer, then release the locks before doing any expensive work
-        // (event dispatch, DB staging). Keeping the locks only for the copy
-        // and clear prevents the ETW capture thread from being blocked by slow
-        // UI or DB operations during sustained high-throughput traffic.
+        // Build the batch and clear the buffer while its lock is held, then release the lock before doing any
+        // expensive work (event dispatch, DB staging). Keeping the lock only for the copy and clear prevents
+        // the ETW capture thread from being blocked by slow UI or DB operations during sustained
+        // high-throughput traffic.
         List<ProcessTraffic> batch;
 
         lock (process.MyProcesses)
-        lock (process.MyProcessesBuffer)
         {
-            process.IsBufferTime = !process.IsBufferTime;
-
             try
             {
-                batch = BuildBatch(process.MyProcesses, process.MyProcessesBuffer);
+                batch = BuildBatch(process.MyProcesses);
             }
             finally
             {
-                // Whatever happens above, never leave a tick's traffic in the buffers: it would be counted again.
+                // Whatever happens above, never leave a tick's traffic in the buffer: it would be counted again.
                 process.MyProcesses.Clear();
-                process.MyProcessesBuffer.Clear();
             }
         }
 
@@ -166,24 +161,21 @@ public sealed class WindowsNetworkCaptureService : INetworkCaptureService
     }
 
     /// <summary>
-    /// One entry per process that moved data, summed across the buffers. Names that differ only by case are one
-    /// process (the UI keys them case-insensitively), so they are added together rather than copied into a
-    /// case-insensitive dictionary, which would throw on the duplicate.
+    /// One entry per process that moved data. Names that differ only by case are one process (the UI keys
+    /// them case-insensitively), so they are added together rather than copied into a case-insensitive
+    /// dictionary, which would throw on the duplicate.
     /// </summary>
-    internal static List<ProcessTraffic> BuildBatch(params Dictionary<string, MyProcess_Small?>[] sources)
+    internal static List<ProcessTraffic> BuildBatch(Dictionary<string, MyProcess_Small?> source)
     {
-        var merged = new Dictionary<string, (long Received, long Sent)>(StringComparer.OrdinalIgnoreCase);
+        var merged = new Dictionary<string, (long Received, long Sent)>(source.Count, StringComparer.OrdinalIgnoreCase);
 
-        foreach (var source in sources)
+        foreach (var (name, usage) in source)
         {
-            foreach (var (name, usage) in source)
-            {
-                if (usage == null || (usage.CurrentDataRecv <= 0 && usage.CurrentDataSend <= 0))
-                    continue;
+            if (usage == null || (usage.CurrentDataRecv <= 0 && usage.CurrentDataSend <= 0))
+                continue;
 
-                merged.TryGetValue(name, out var total);
-                merged[name] = (total.Received + usage.CurrentDataRecv, total.Sent + usage.CurrentDataSend);
-            }
+            merged.TryGetValue(name, out var total);
+            merged[name] = (total.Received + usage.CurrentDataRecv, total.Sent + usage.CurrentDataSend);
         }
 
         var batch = new List<ProcessTraffic>(merged.Count);

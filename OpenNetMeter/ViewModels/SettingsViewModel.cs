@@ -263,7 +263,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
                 return;
             miniWidgetTransparency = value;
             SettingsManager.Current.MiniWidgetTransparentSlider = (int)Math.Round(value);
-            SettingsManager.Save();
+            // In the background: the slider sets this for every step of a drag.
+            SettingsManager.SaveInBackground();
             miniWidgetService.RefreshAppearance(DarkMode, (int)Math.Round(value));
             OnPropertyChanged(nameof(MiniWidgetTransparency));
         }

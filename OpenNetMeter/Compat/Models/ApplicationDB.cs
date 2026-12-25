@@ -302,116 +302,6 @@ internal sealed class ApplicationDB : IDisposable
         }
     }
 
-    public List<List<object>> GetDataSum_ProcessDateTable(DateTime date1, DateTime date2)
-    {
-        lock (DbLock)
-        {
-            return GetMultipleCellData(
-                "SELECT p1.Name, SUM(pd1.DataReceived), SUM(pd1.DataSent) " +
-                "FROM ProcessDate pd1 " +
-                "JOIN Process p1 ON p1.ID = pd1.ProcessID " +
-                "WHERE DateID IN " +
-                "(SELECT ID FROM Date WHERE " +
-                "(Year * 10000 + Month * 100 + Day) " +
-                "BETWEEN " +
-                $"({date1.Year * 10000 + date1.Month * 100 + date1.Day}) " +
-                "AND " +
-                $"({date2.Year * 10000 + date2.Month * 100 + date2.Day})) " +
-                "AND AdapterID = @AdapterID " +
-                "GROUP BY ProcessID",
-                ("@AdapterID", GetID_AdapterTable_Internal(adapterName).ToString()));
-        }
-    }
-
-    public (long, long) GetDataSumBetweenDates(DateTime startDate, DateTime endDate)
-    {
-        DateTime fromDate = startDate.Date;
-        DateTime toDate = endDate.Date;
-
-        if (toDate < fromDate)
-        {
-            (fromDate, toDate) = (toDate, fromDate);
-        }
-
-        lock (DbLock)
-        {
-            var sum = GetMultipleCellData(
-                "SELECT SUM(DataReceived), SUM(DataSent) FROM ProcessDate " +
-                "WHERE DateID IN " +
-                "(SELECT ID FROM Date " +
-                "WHERE (Year * 10000 + Month * 100 + Day) " +
-                "BETWEEN " +
-                $"({fromDate.Year * 10000 + fromDate.Month * 100 + fromDate.Day}) " +
-                "AND " +
-                $"({toDate.Year * 10000 + toDate.Month * 100 + toDate.Day})) " +
-                "AND AdapterID = @AdapterID",
-                ("@AdapterID", GetID_AdapterTable_Internal(adapterName).ToString()));
-
-            if (sum.Count == 1 && sum[0].Count == 2)
-            {
-                long download = Convert.IsDBNull(sum[0][0]) ? 0 : Convert.ToInt64(sum[0][0]);
-                long upload = Convert.IsDBNull(sum[0][1]) ? 0 : Convert.ToInt64(sum[0][1]);
-                return (download, upload);
-            }
-        }
-
-        return (0, 0);
-    }
-
-    public (long, long) GetTodayDataSum_ProcessDateTable()
-    {
-        lock (DbLock)
-        {
-            var today = Today();
-            var sum = GetMultipleCellData(
-                "SELECT SUM(DataReceived), SUM(DataSent) FROM ProcessDate " +
-                "WHERE DateID IN " +
-                "(SELECT ID FROM Date " +
-                "WHERE (Year * 10000 + Month * 100 + Day) = (@Year * 10000 + @Month * 100 + @Day)) " +
-                "AND AdapterID = @AdapterID",
-                ("@Year", today.Year.ToString()),
-                ("@Month", today.Month.ToString()),
-                ("@Day", today.Day.ToString()),
-                ("@AdapterID", GetID_AdapterTable_Internal(adapterName).ToString()));
-
-            if (sum.Count == 1 && sum[0].Count == 2 &&
-                !Convert.IsDBNull(sum[0][0]) &&
-                !Convert.IsDBNull(sum[0][1]))
-            {
-                return (Convert.ToInt64(sum[0][0]), Convert.ToInt64(sum[0][1]));
-            }
-        }
-
-        return (0, 0);
-    }
-
-    public long GetID_AdapterTable(string adapter)
-    {
-        lock (DbLock)
-        {
-            return GetID_AdapterTable_Internal(adapter);
-        }
-    }
-
-    public List<string> GetAllAdapters()
-    {
-        var adapters = new List<string>();
-
-        lock (DbLock)
-        {
-            var rows = GetMultipleCellData("SELECT Name FROM Adapter ORDER BY Name");
-            foreach (var row in rows)
-            {
-                if (row.Count > 0 && !Convert.IsDBNull(row[0]))
-                {
-                    adapters.Add(Convert.ToString(row[0])!);
-                }
-            }
-        }
-
-        return adapters;
-    }
-
     public void Dispose()
     {
         if (disposed)
@@ -637,15 +527,6 @@ internal sealed class ApplicationDB : IDisposable
         return Convert.ToInt64(result ?? -1);
     }
 
-    private long GetID_AdapterTable_Internal(string adapter)
-    {
-        var result = GetSingleCellData(
-            "SELECT ID FROM Adapter WHERE Name = @Name",
-            ("@Name", adapter));
-
-        return Convert.ToInt64(result ?? -1);
-    }
-
     private static int RunNonQuery(string query, params (string Name, string Value)[] parameters)
     {
         var connection = sharedConnection;
@@ -676,40 +557,6 @@ internal sealed class ApplicationDB : IDisposable
             EventLogger.Error($"SQLite non-query failed. Query='{query}'", ex);
             return -1;
         }
-    }
-
-    private static List<List<object>> GetMultipleCellData(string query, params (string Name, string Value)[] parameters)
-    {
-        var result = new List<List<object>>();
-
-        try
-        {
-            using var command = Connection.CreateCommand();
-            command.CommandText = query;
-            foreach (var parameter in parameters)
-            {
-                command.Parameters.AddWithValue(parameter.Name, parameter.Value);
-            }
-
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                var row = new List<object>();
-                for (int i = 0; i < reader.FieldCount; i++)
-                {
-                    row.Add(reader.GetValue(i));
-                }
-
-                result.Add(row);
-            }
-        }
-        catch (Exception ex)
-        {
-            EventLogger.Error($"SQLite multi-cell read failed. Query='{query}'", ex);
-            return result;
-        }
-
-        return result;
     }
 
     private static object? GetSingleCellData(string query, params (string Name, string Value)[] parameters)
