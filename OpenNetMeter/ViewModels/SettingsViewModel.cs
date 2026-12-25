@@ -388,14 +388,14 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         get => EffectiveMiniWidgetUsageFromDate;
         set
         {
-            var today = DateTime.Today;
+            var today = AppClock.Today;
             var chosen = MiniWidgetUsageFrom.Clamp((value ?? today).Date, today, SettingsManager.Current.HistoryRetentionDays);
             SetMiniWidgetUsageFromStored(MiniWidgetUsageFrom.ToStored(chosen, today));
         }
     }
 
     public DateTime EffectiveMiniWidgetUsageFromDate =>
-        MiniWidgetUsageFrom.Resolve(miniWidgetUsageFromStored, DateTime.Today, SettingsManager.Current.HistoryRetentionDays);
+        MiniWidgetUsageFrom.Resolve(miniWidgetUsageFromStored, AppClock.Today, SettingsManager.Current.HistoryRetentionDays);
 
     public bool MiniWidgetUsageFromFollowsToday => MiniWidgetUsageFrom.IsFollowToday(miniWidgetUsageFromStored);
 
@@ -420,7 +420,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         if (MiniWidgetUsageFromFollowsToday)
             return;
 
-        SetMiniWidgetUsageFromStored(MiniWidgetUsageFrom.ToStored(EffectiveMiniWidgetUsageFromDate, DateTime.Today));
+        SetMiniWidgetUsageFromStored(MiniWidgetUsageFrom.ToStored(EffectiveMiniWidgetUsageFromDate, AppClock.Today));
     }
 
     public int SelectedNetworkTargetIndex
@@ -839,7 +839,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         {
             string? path = await fileSaveDialogService.PickSavePathAsync(
                 Strings.Settings_ExportData,
-                $"OpenNetMeter-usage-{DateTime.Today:yyyyMMdd}",
+                $"OpenNetMeter-usage-{AppClock.Today:yyyyMMdd}",
                 UsageExporter.FileTypes);
             if (string.IsNullOrWhiteSpace(path))
                 return;

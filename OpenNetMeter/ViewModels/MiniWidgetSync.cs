@@ -46,7 +46,7 @@ internal sealed class MiniWidgetSync : IDisposable
     public void Sync()
     {
         var fromDate = summary.WidgetUsageFromDate;
-        var fromToday = fromDate == DateTime.Today;
+        var fromToday = fromDate == AppClock.Today;
         var fromDateText = DisplayDateFormat.Date(fromDate);
         var menuHeader = fromToday ? Strings.Widget_UsageFromToday : Localizer.Format(Strings.Widget_UsageFromDate, fromDateText);
 

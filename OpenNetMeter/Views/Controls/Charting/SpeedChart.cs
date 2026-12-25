@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Media;
+using OpenNetMeter.Utilities;
 using OpenNetMeter.ViewModels;
 
 namespace OpenNetMeter.Views.Controls.Charting;
@@ -239,7 +240,7 @@ public sealed class SpeedChart : Control
 
     private void OnHistoryChanged(object? sender, EventArgs e)
     {
-        lastSampleTimestampMs = Environment.TickCount64;
+        lastSampleTimestampMs = AppClock.TickCount64;
         RecomputeTargets();
         RequestFrame();
     }
@@ -252,11 +253,11 @@ public sealed class SpeedChart : Control
 
     private void ResetAnimationState()
     {
-        lastSampleTimestampMs = Environment.TickCount64;
+        lastSampleTimestampMs = AppClock.TickCount64;
         RecomputeTargets();
         renderedMaxBytes = targetMaxBytes;
         maxAtTransitionStart = targetMaxBytes;
-        maxTransitionStartMs = Environment.TickCount64;
+        maxTransitionStartMs = AppClock.TickCount64;
     }
 
     private void RecomputeTargets()
@@ -272,7 +273,7 @@ public sealed class SpeedChart : Control
         {
             maxAtTransitionStart = renderedMaxBytes;
             targetMaxBytes = topBytes;
-            maxTransitionStartMs = Environment.TickCount64;
+            maxTransitionStartMs = AppClock.TickCount64;
 
             // The frame loop stops once nothing is moving, and a new scale doesn't always come with a new sample (the
             // speed format changing, for one), so the easing to it has to be able to start the loop again.
@@ -333,7 +334,7 @@ public sealed class SpeedChart : Control
         // Software rendering makes every redraw cost CPU, so the chart redraws at about 30 fps rather than on every
         // display refresh, and the loop stops once the slide and the max easing are over. The next sample, attaching,
         // showing/restoring the window or a new scale starts it again.
-        long now = Environment.TickCount64;
+        long now = AppClock.TickCount64;
         var decision = ChartFramePacer.Decide(now, lastSampleTimestampMs, maxTransitionStartMs, lastDrawMs, TickIntervalMs, MaxEaseDurationMs);
         if (decision.ShouldDraw)
         {
@@ -427,14 +428,14 @@ public sealed class SpeedChart : Control
 
     private double ComputeShiftPixels(double slot)
     {
-        long elapsedMs = Environment.TickCount64 - lastSampleTimestampMs;
+        long elapsedMs = AppClock.TickCount64 - lastSampleTimestampMs;
         double progress = Math.Clamp(elapsedMs / TickIntervalMs, 0.0, 1.0);
         return slot * (1 - Smoothstep(progress));
     }
 
     private void UpdateMaxEasing()
     {
-        long elapsedMs = Environment.TickCount64 - maxTransitionStartMs;
+        long elapsedMs = AppClock.TickCount64 - maxTransitionStartMs;
         double progress = Math.Clamp(elapsedMs / MaxEaseDurationMs, 0.0, 1.0);
         renderedMaxBytes = maxAtTransitionStart + (targetMaxBytes - maxAtTransitionStart) * Smoothstep(progress);
     }

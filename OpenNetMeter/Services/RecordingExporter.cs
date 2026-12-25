@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using OpenNetMeter.Localization;
 using OpenNetMeter.Models;
+using OpenNetMeter.Utilities;
 using OpenNetMeter.ViewModels;
 
 namespace OpenNetMeter.Services;
@@ -84,7 +85,7 @@ internal static class RecordingExporter
         [
             (Strings.Report_Started, HtmlReport.FormatDateTime(recording.StartedAt)),
             (Strings.Report_Ended, recording.StoppedAt is { } stoppedAt ? HtmlReport.FormatDateTime(stoppedAt) : Strings.Report_StillRunning),
-            (Strings.Report_Duration, TrafficRecording.FormatElapsed(recording.GetDuration(DateTime.Now))),
+            (Strings.Report_Duration, TrafficRecording.FormatElapsed(recording.GetDuration(AppClock.Now))),
             (Strings.Report_Adapters, recording.Adapters.Count > 0 ? string.Join(Strings.Format_ListSeparator, recording.Adapters) : Strings.Report_None),
             (HtmlReport.TotalDownloadLabel, ByteSizeFormatter.FormatBytes(recording.TotalDownload)),
             (HtmlReport.TotalUploadLabel, ByteSizeFormatter.FormatBytes(recording.TotalUpload))
@@ -127,5 +128,5 @@ internal static class RecordingExporter
 
     // GetDuration uses the stop time when there is one, so "now" only matters for a recording that is still running.
     private static long GetDurationSeconds(TrafficRecording recording) =>
-        (long)recording.GetDuration(DateTime.Now).TotalSeconds;
+        (long)recording.GetDuration(AppClock.Now).TotalSeconds;
 }

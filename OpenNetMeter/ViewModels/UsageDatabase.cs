@@ -13,6 +13,10 @@ internal static class UsageDatabase
 {
     public static string ResolveDatabasePath()
     {
+        // The screenshot tool's folder (see Global.DataDirectoryOverride); never set in the app.
+        if (Properties.Global.DataDirectoryOverride is { } overridden)
+            return Path.Combine(overridden, "OpenNetMeter.sqlite");
+
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var appFolder = Path.Combine(localAppData, "OpenNetMeter");
         return Path.Combine(appFolder, "OpenNetMeter.sqlite");

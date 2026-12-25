@@ -117,7 +117,7 @@ internal static class HtmlReport
 
     public static void WriteDocumentEnd(TextWriter w)
     {
-        w.WriteLine($"<footer>{Encode(Localizer.Format(Strings.Report_GeneratedOn, FormatDateTime(DateTime.Now)))}</footer>");
+        w.WriteLine($"<footer>{Encode(Localizer.Format(Strings.Report_GeneratedOn, FormatDateTime(AppClock.Now)))}</footer>");
         w.WriteLine("</main>");
         w.WriteLine("</body>");
         w.WriteLine("</html>");

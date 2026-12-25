@@ -60,7 +60,7 @@ public sealed class WeeklyUsageTrendViewModel : INotifyPropertyChanged
         weekUpload = 0;
         previousWeekTotal = 0;
 
-        ApplyDays(DateTime.Today, new Dictionary<int, (long download, long upload)>());
+        ApplyDays(AppClock.Today, new Dictionary<int, (long download, long upload)>());
         NotifyTotalsChanged();
     }
 
@@ -73,7 +73,7 @@ public sealed class WeeklyUsageTrendViewModel : INotifyPropertyChanged
     // The reader overload lets tests supply the totals.
     internal static WeeklyTrendData Read(string adapterName, Func<string, DateTime, DateTime, Dictionary<int, (long download, long upload)>> readDailyTotals)
     {
-        var today = DateTime.Today;
+        var today = AppClock.Today;
         return new WeeklyTrendData(today, readDailyTotals(adapterName, today.AddDays(-((DayCount * 2) - 1)), today));
     }
 

@@ -59,7 +59,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     // The adapter whose history the Usage From card, widget total and weekly trend show. Unlike
     // activeAdapterName it survives a disconnect, so those totals keep showing the last adapter's usage.
     private string usageAdapterName = string.Empty;
-    private DateTime lastSeenDay = DateTime.Today;
+    private DateTime lastSeenDay = AppClock.Today;
     private long currentSessionDownload;
     private long currentSessionUpload;
     // Summary page "Usage From" card.
@@ -68,7 +68,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
     private readonly UsageSinceTracker widgetUsage;
     private bool widgetUsageFollowsToday = true;
     // The date the widget total was last asked to count from (the tracker's own date follows once the read lands).
-    private DateTime widgetFromDate = DateTime.Today;
+    private DateTime widgetFromDate = AppClock.Today;
     private DateTimeOffset? sinceDate;
     // The database reads behind the Usage From card, the widget total and the weekly trend run on background tasks and
     // their results are applied on the UI thread (see StartUsageReads). Each card has a stamp that every request for it
@@ -105,7 +105,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
             fileSaveDialogService,
             fileRevealService,
             action => Dispatcher.UIThread.Post(action, DispatcherPriority.Default),
-            () => Environment.TickCount64,
+            () => AppClock.TickCount64,
             startFallbackTimer: true)
     {
     }
@@ -155,7 +155,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
         WeeklyTrend = new WeeklyUsageTrendViewModel();
 
-        sinceDate = DateTime.Today;
+        sinceDate = AppClock.Today;
         this.networkCaptureService.TrafficBatchObserved += OnTrafficBatch;
 
         if (startFallbackTimer)
@@ -238,13 +238,13 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
     public DateTime DateMin =>
         HistoryRetention.GetCutoff(DateMax, Properties.SettingsManager.Current.HistoryRetentionDays) ?? DateTime.MinValue;
-    public DateTime DateMax => DateTime.Today;
+    public DateTime DateMax => AppClock.Today;
 
     public bool IsRecording => recording is { IsRunning: true };
     public bool IsNotRecording => !IsRecording;
     public bool HasLastRecording => lastRecordingResults != null;
     public string RecordingElapsedText => recording is { } running
-        ? TrafficRecording.FormatElapsed(running.GetDuration(DateTime.Now))
+        ? TrafficRecording.FormatElapsed(running.GetDuration(AppClock.Now))
         : TrafficRecording.FormatElapsed(TimeSpan.Zero);
     public string RecordingDownloadText => ByteSizeFormatter.FormatBytes(recording?.TotalDownload ?? 0);
     public string RecordingUploadText => ByteSizeFormatter.FormatBytes(recording?.TotalUpload ?? 0);
@@ -436,7 +436,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
         // A recording keeps running across disconnects and adapter switches, so it is deliberately
         // not touched by ClearOnDisconnect; it only ends when the user presses Stop.
-        recording = new TrafficRecording(DateTime.Now);
+        recording = new TrafficRecording(AppClock.Now);
         recording.NoteAdapter(activeAdapterName);
         NotifyRecordingChanged();
     }
@@ -446,7 +446,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         if (recording is not { IsRunning: true } stopping)
             return;
 
-        stopping.Stop(DateTime.Now);
+        stopping.Stop(AppClock.Now);
         lastRecordingResults = new RecordingResultsViewModel(stopping, processIconService, externalLinkService, fileSaveDialogService, fileRevealService);
         recording = null;
         IsRecordingResultsOpen = true;
@@ -555,7 +555,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         }
 
         // Date bounds follow the calendar, so tell listeners when the day rolls over (any widget mode).
-        var today = DateTime.Today;
+        var today = AppClock.Today;
         if (today != lastSeenDay)
         {
             lastSeenDay = today;
@@ -571,7 +571,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
         // A widget following "today" starts over at midnight (the new baseline lands when its read finishes); a fixed
         // date keeps accumulating.
-        if (widgetUsageFollowsToday && widgetUsage.FromDate != DateTime.Today && !widgetReadPending)
+        if (widgetUsageFollowsToday && widgetUsage.FromDate != AppClock.Today && !widgetReadPending)
             StartUsageReads(UsageReads.Widget);
         widgetUsage.Advance(currentSessionDownload, currentSessionUpload);
 
@@ -677,7 +677,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         if (which.HasFlag(UsageReads.SinceDateCard))
         {
             var stamp = ++sinceReadStamp;
-            var fromDate = (sinceDate ?? DateTimeOffset.Now.Date).Date;
+            var fromDate = (sinceDate ?? AppClock.Today).Date;
             reads.Add(RunRead(inline, () =>
             {
                 var totals = sinceDateUsage.ReadTotals(adapter, fromDate);
@@ -688,7 +688,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
         if (which.HasFlag(UsageReads.Widget))
         {
             var stamp = ++widgetReadStamp;
-            var fromDate = widgetUsageFollowsToday ? DateTime.Today : widgetFromDate;
+            var fromDate = widgetUsageFollowsToday ? AppClock.Today : widgetFromDate;
             widgetReadPending = true;
             reads.Add(RunRead(inline, () =>
             {
@@ -797,7 +797,7 @@ public sealed class SummaryViewModel : INotifyPropertyChanged, IDisposable
 
     private DateTimeOffset NormalizeSinceDate(DateTimeOffset? value)
     {
-        var candidate = (value ?? DateTimeOffset.Now.Date).Date;
+        var candidate = (value ?? AppClock.Today).Date;
         if (candidate > DateMax)
             candidate = DateMax;
         if (candidate < DateMin)

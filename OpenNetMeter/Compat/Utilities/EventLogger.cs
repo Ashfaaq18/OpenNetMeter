@@ -27,6 +27,12 @@ public static class EventLogger
     private static readonly object writeQueueLock = new();
     private static volatile BackgroundWriteQueue<LogEntry>? writeQueue;
 
+    /// <summary>
+    /// When set, entries (level, message) go here and not to the Windows Event Log. Only the screenshot tool sets it,
+    /// so its runs don't show up among the installed app's entries. The app never sets it.
+    /// </summary>
+    internal static Action<string, string>? Redirect { get; set; }
+
     public static void Info(string message, int eventId = 1000, short category = 0)
     {
         WriteEntrySafe(message, LogLevel.Information, eventId, category);
@@ -97,6 +103,12 @@ public static class EventLogger
     {
         string safeMessage = Truncate(message);
         Debug.WriteLine(safeMessage);
+
+        if (Redirect is { } redirect)
+        {
+            redirect(level.ToString(), safeMessage);
+            return;
+        }
 
         if (!OperatingSystem.IsWindows())
             return;

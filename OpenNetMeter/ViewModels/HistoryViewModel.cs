@@ -495,7 +495,7 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
             rows.Add(new ProcessUsage(processName, download, upload));
         }
 
-        return new FilterResult(profile, rows, DateTime.Now);
+        return new FilterResult(profile, rows, AppClock.Now);
     }
 
     private void ApplyFilterResult(FilterResult filter)
@@ -532,8 +532,8 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
     private void ResetDateRange()
     {
-        DateStart = DateTimeOffset.Now.Date.AddDays(-7);
-        DateEnd = DateTimeOffset.Now.Date;
+        DateStart = AppClock.Today.AddDays(-7);
+        DateEnd = AppClock.Today;
     }
 
     private void SetLastFiltered(string? profile, DateTime? at)
@@ -590,8 +590,8 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
 
     private (DateTime Start, DateTime End) GetSelectedRange()
     {
-        var start = (DateStart ?? DateTimeOffset.Now.Date).Date;
-        var end = (DateEnd ?? DateTimeOffset.Now.Date).Date;
+        var start = (DateStart ?? AppClock.Today).Date;
+        var end = (DateEnd ?? AppClock.Today).Date;
         return end < start ? (end, start) : (start, end);
     }
 

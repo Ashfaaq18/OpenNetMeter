@@ -71,7 +71,7 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         usageLimitMonitor = new UsageLimitMonitor(
             Summary,
             (profile, from, to) => UsageSinceTracker.TryReadDbTotals(UsageDatabase.ResolveDatabasePath(), profile, from, to),
-            () => DateTime.Today,
+            () => AppClock.Today,
             action => Dispatcher.UIThread.Post(action),
             LoadUsageLimitAlertRecord(),
             SaveUsageLimitAlertRecord);
@@ -200,6 +200,12 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
             OnPropertyChanged(nameof(IsUsageLimitReached));
         }
     }
+
+    /// <summary>
+    /// Completes once the usage limit's latest read of the stored usage has been handed to the UI thread. Lets the
+    /// screenshot tool wait for the background part.
+    /// </summary>
+    internal Task PendingUsageLimitRead => usageLimitMonitor.PendingRead;
 
     /// <summary>A usage limit notification is due. Raised on the UI thread.</summary>
     public event Action<UsageLimitAlert>? UsageLimitAlertRaised;

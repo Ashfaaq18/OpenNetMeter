@@ -27,7 +27,7 @@ internal sealed class UsageSinceTracker
         this.readTotals = readTotals;
     }
 
-    public DateTime FromDate { get; private set; } = DateTime.Today;
+    public DateTime FromDate { get; private set; } = AppClock.Today;
     public long Download { get; private set; }
     public long Upload { get; private set; }
 
@@ -45,7 +45,7 @@ internal sealed class UsageSinceTracker
     public (long download, long upload) ReadTotals(string adapterName, DateTime fromDate) =>
         string.IsNullOrWhiteSpace(adapterName)
             ? (0, 0)
-            : readTotals(adapterName, fromDate.Date, DateTime.Today);
+            : readTotals(adapterName, fromDate.Date, AppClock.Today);
 
     /// <summary>
     /// Applies totals returned by <see cref="ReadTotals"/> (nothing is read here). The session counters must be the ones from the moment that
