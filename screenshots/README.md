@@ -18,7 +18,7 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 | --- | --- | --- | --- |
 | `raw` | Every scene, twice the on-screen size | the folders below | no |
 | `site` | The website's images and `screenshots.json` (sizes and marker positions) | `-PublishSite` | no |
-| `github` | The README's images | [README.md](../README.md) | yes |
+| `github` | The README's images | [README.md](../README.md), from the release they picture (see [README images](#readme-images)) | from that release |
 | `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art | uploaded by hand in Partner Center | no |
 | `social` | `website-card.png` (1200 x 630) and `github-preview.png` (1280 x 640) | uploaded by hand | no |
 
@@ -35,12 +35,38 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 
 ## Release checklist
 
+The images show the app as it is in the source, so they must not reach the README, the website or the Store before that version is released: readers would take them for the version they can install.
+
 1. Run the script. Look over `Resources\screenshots\index.html`.
-2. Commit `Resources\screenshots\github` with the release if `git status` shows changes there.
+2. Commit `Resources\screenshots\github` with the release (never before it) if `git status` shows changes there, and make sure the README shows them (see [README images](#readme-images)).
 3. Website: run the script with `-PublishSite`, then review, commit and deploy the website repository as usual. If the release added a control that the feature tour should explain, see [Markers](#markers-pins).
 4. Microsoft Store: in Partner Center, replace the listing's screenshots with `store\01-...png` onward, in that order. Only English is made for now.
 5. GitHub social preview (repository Settings, Social preview): upload `social\github-preview.png` when it has changed.
 6. If the tray menu, the widget inside the real taskbar or the notification changed, redo the [hand-made images](#hand-made-images).
+
+## README images
+
+The README does not show the images yet, and they are not in git: they picture 0.17.0, which is not released. Until then `git status` lists `Resources/screenshots/` as untracked; leave it uncommitted. With the release, commit `Resources\screenshots\github` and put this under `## Usage/Examples` in [README.md](../README.md), above the link to the feature tour:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Resources/screenshots/github/summary-dark.png">
+  <img src="Resources/screenshots/github/summary-light.png" width="800" alt="The Summary tab: session and weekly usage, per-app usage, and a live speed chart">
+</picture>
+
+| History | Usage limit |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="Resources/screenshots/github/history-dark.png"><img src="Resources/screenshots/github/history-light.png" width="400" alt="The History tab: per-app usage for a date range"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="Resources/screenshots/github/usage-limit-dark.png"><img src="Resources/screenshots/github/usage-limit-light.png" width="400" alt="The usage limit settings, with the early warning showing"></picture> |
+
+The mini widget in the taskbar:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Resources/screenshots/github/taskbar-widget-dark.png">
+  <img src="Resources/screenshots/github/taskbar-widget-light.png" width="201" alt="The mini widget in the taskbar, showing download and upload speed and totals">
+</picture>
+```
+
+Once the README shows them, replace this section's first paragraph with one line saying so, and keep the images current with each release.
 
 ## Adding or changing an image
 
