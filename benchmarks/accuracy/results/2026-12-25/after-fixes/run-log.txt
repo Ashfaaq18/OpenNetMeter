@@ -1,0 +1,34 @@
+[21:12:50] Monitoring Realtek 8922AE WiFi 7 PCI-E NIC (Wireless80211); the app tracks 1 of the adapter's 1 IPv4 addresses (private) and 3 of its 3 IPv6 addresses (1 of them link-local)
+[21:12:52] 9 windows of at least 60 s each
+[21:12:52] note: Private (LAN) DNS server answering: True; router serving HTTP on port 80: True; router answering DNS on its IPv6 link-local address: True; public IPv6 reachable: False
+[21:12:52] note: This network has no working public IPv6, so traffic to the internet over IPv6 could not be measured.
+[21:13:00] --- idle-start: No generated traffic; whatever the machine does on its own
+[21:14:00]     window 21:13:00-21:14:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 19,700/68,682  NIC 113,526/85,520
+[21:14:00] --- udp-dns-private: 1000 DNS queries to the LAN's DNS server (a private address)
+[21:14:08]     dns-private: ok=True 4.7s tcp 0/0 udp 45,000/29,000 body 0/0 (recv/sent) 1000 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered 
+[21:15:00]     window 21:14:00-21:15:00  app-count 45,000/29,000  kernel 45,000/29,000  ONM 45,000/29,000  ONM-all 61,296/42,880  NIC 208,869/98,591
+[21:15:00] --- udp-dns-ipv6-last-address: 500 DNS queries to the router over IPv6, sent from the last of the adapter's 2 non-link-local IPv6 addresses
+[21:15:10]     dns-v6-last: ok=False 6.6s tcp 0/0 udp 0/145 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter's addresses socket, 5 unanswered IOException: no DNS query was answered
+[21:16:00]     window 21:15:00-21:16:00  app-count 0/145  kernel 0/145  ONM 0/145  ONM-all 204,641/62,182  NIC 308,662/87,771
+[21:16:00] --- udp-dns-ipv6-other-address: 500 DNS queries to the router over IPv6, sent from another of the adapter's IPv6 addresses
+[21:16:10]     dns-v6-other: ok=False 6.6s tcp 0/0 udp 0/145 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter's addresses socket, 5 unanswered IOException: no DNS query was answered
+[21:17:00]     window 21:16:00-21:17:00  app-count 0/145  kernel 0/145  ONM 0/145  ONM-all 22,120/27,023  NIC 110,288/40,159
+[21:17:00] --- udp-dns-ipv6-link-local: 500 DNS queries to the router's IPv6 link-local address
+[21:17:06]     dns-v6-link-local: ok=True 3.1s tcp 0/0 udp 22,500/14,500 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, connected socket, 0 unanswered 
+[21:18:00]     window 21:17:00-21:18:00  app-count 22,500/14,500  kernel 22,500/14,500  ONM 22,500/14,500  ONM-all 35,824/25,965  NIC 154,121/71,146
+[21:18:00] --- short-lived-processes: 20 runs of curl.exe, each downloading 1,000,000 bytes over HTTPS and exiting
+[21:18:10]     curl: ok=True 6.5s body 20,000,000 20 curl.exe processes, 0.32 s each on average, 0 failed 
+[21:19:00]     window 21:18:00-21:19:00  app-count 0/0  kernel 20,151,711/14,160  ONM 20,151,711/14,160  ONM-all 20,165,341/28,268  NIC 20,355,034/101,973
+[21:19:00] --- setting-public-only: "Monitor these networks" = Public: a 5,000,000-byte internet download plus DNS queries to the LAN's server
+[21:19:04]     http-down-public: ok=True 0.5s tcp 5,001,294/134 udp 0/0 body 5,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[21:19:07]     dns-private: ok=True 3.3s tcp 0/0 udp 13,455/8,700 body 0/0 (recv/sent) 300 DNS A queries for example.com to a private IPv4 server, connected socket, 1 unanswered 
+[21:20:00]     window 21:19:00-21:20:00  app-count 5,014,749/8,834  kernel 5,014,749/8,834  ONM 5,001,294/134  ONM-all 5,001,987/348  NIC 5,148,099/65,307
+[21:20:00] --- setting-private-only: "Monitor these networks" = Private: the same two loads
+[21:20:04]     http-down-public: ok=True 0.5s tcp 5,001,294/134 udp 0/0 body 5,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[21:20:06]     dns-private: ok=True 2.5s tcp 0/0 udp 13,500/8,700 body 0/0 (recv/sent) 300 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered 
+[21:21:00]     window 21:20:00-21:21:00  app-count 5,014,794/8,834  kernel 5,014,794/8,834  ONM 13,500/8,700  ONM-all 19,479/19,463  NIC 5,217,883/63,551
+[21:21:00] --- idle-end: No generated traffic
+[21:22:00]     window 21:21:00-21:22:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 13,589/14,577  NIC 115,118/27,346
+[21:22:00] After stop: handed to the UI 25,567,713/616,783, in the database 25,567,713/616,783; events lost app=0 raw=0
+[21:22:01] Waiting for Windows' data usage of the last windows to settle (200 s after each)
+[21:25:20] Done

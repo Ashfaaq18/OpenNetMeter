@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Measures how accurately the app counts traffic: it runs the app's real capture pipeline next to known-size
+       transfers, a raw kernel trace, the adapter's counters and Windows' own data-usage figures.
+       See benchmarks\accuracy\README.md. Needs administrator rights (ETW kernel session). Not shipped with the app. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Same as the app, which this references. -->
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>OpenNetMeter.AccuracyBenchmark</RootNamespace>
+    <!-- Run it from an elevated shell; it must not inherit the app's manifest. -->
+    <ApplicationManifest></ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep in step with the version in OpenNetMeter\OpenNetMeter.csproj. -->
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\OpenNetMeter\OpenNetMeter.csproj" />
+  </ItemGroup>
+
+</Project>

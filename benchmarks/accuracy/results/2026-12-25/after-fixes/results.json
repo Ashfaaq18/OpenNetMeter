@@ -1,0 +1,2003 @@
+{
+  "Tool": "OpenNetMeter.AccuracyBenchmark",
+  "AppVersion": "0.17.0",
+  "StartedAt": "2026-12-25T21:12:50.0405172+04:00",
+  "FinishedAt": "2026-12-25T21:25:20.0750792+04:00",
+  "Os": "Microsoft Windows 10.0.26200",
+  "Adapter": "Realtek 8922AE WiFi 7 PCI-E NIC (Wireless80211)",
+  "TrackedAddresses": "the app tracks 1 of the adapter\u0027s 1 IPv4 addresses (private) and 3 of its 3 IPv6 addresses (1 of them link-local)",
+  "BulkBytes": 25000000,
+  "AlignSeconds": 60,
+  "Notes": [
+    "Private (LAN) DNS server answering: True; router serving HTTP on port 80: True; router answering DNS on its IPv6 link-local address: True; public IPv6 reachable: False",
+    "This network has no working public IPv6, so traffic to the internet over IPv6 could not be measured."
+  ],
+  "Scenarios": [
+    {
+      "Name": "idle-start",
+      "Description": "No generated traffic; whatever the machine does on its own",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:13:00+04:00",
+      "End": "2026-12-25T21:14:00+04:00",
+      "Loads": [],
+      "BenchPids": [],
+      "AppTransport": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "AppTransportExact": false,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBenchKept": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBenchRows": [],
+      "KernelBenchNames": {},
+      "OnmBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "OnmDbBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "OnmTotal": {
+        "Received": 19700,
+        "Sent": 68682
+      },
+      "OnmDbTotal": {
+        "Received": 19700,
+        "Sent": 68682
+      },
+      "OnmSystemRow": {
+        "Received": 2250,
+        "Sent": 7065
+      },
+      "KernelAll": {
+        "Received": 70272,
+        "Sent": 68682
+      },
+      "KernelAllKept": {
+        "Received": 19700,
+        "Sent": 68682
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 0,
+          "Sent": 680,
+          "ReceiveEvents": 0,
+          "SendEvents": 4
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 3094,
+          "Sent": 3042,
+          "ReceiveEvents": 26,
+          "SendEvents": 26
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 8285,
+          "Sent": 7217,
+          "ReceiveEvents": 64,
+          "SendEvents": 48
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 8321,
+          "Sent": 57743,
+          "ReceiveEvents": 13,
+          "SendEvents": 10
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 25720,
+          "Sent": 0,
+          "ReceiveEvents": 108,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 24852,
+          "Sent": 0,
+          "ReceiveEvents": 104,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 113526,
+        "BytesSent": 85520,
+        "UnicastPacketsReceived": 239,
+        "UnicastPacketsSent": 301,
+        "NonUnicastPacketsReceived": 1065,
+        "NonUnicastPacketsSent": 7
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 185,
+        "TcpSegmentsSent": 119,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 269,
+        "UdpDatagramsSent": 48
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:18:00.2998196+04:00",
+        "Error": null,
+        "Received": 409318,
+        "Sent": 843166,
+        "AttributedReceived": 30369,
+        "AttributedSent": 86909,
+        "Apps": [
+          {
+            "App": "System",
+            "Received": 4450,
+            "Sent": 8985
+          },
+          {
+            "App": "(no name)",
+            "Received": 679,
+            "Sent": 332
+          },
+          {
+            "App": "(other)",
+            "Received": 25240,
+            "Sent": 77592
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 136998,
+        "Sent": 91693
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "udp-dns-private",
+      "Description": "1000 DNS queries to the LAN\u0027s DNS server (a private address)",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:14:00+04:00",
+      "End": "2026-12-25T21:15:00+04:00",
+      "Loads": [
+        {
+          "Kind": "dns",
+          "Label": "dns-private",
+          "Ok": true,
+          "Error": null,
+          "Pid": 4012,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 29000,
+          "UdpReceived": 45000,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 1000,
+          "Failures": 0,
+          "Notes": "1000 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered",
+          "Seconds": 4.6906022
+        }
+      ],
+      "BenchPids": [
+        4012
+      ],
+      "AppTransport": {
+        "Received": 45000,
+        "Sent": 29000
+      },
+      "AppTransportExact": true,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 45000,
+        "Sent": 29000
+      },
+      "KernelBenchKept": {
+        "Received": 45000,
+        "Sent": 29000
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 45000,
+          "Sent": 29000,
+          "ReceiveEvents": 1000,
+          "SendEvents": 1000
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 45000,
+          "Sent": 29000
+        }
+      },
+      "OnmBench": {
+        "Received": 45000,
+        "Sent": 29000
+      },
+      "OnmDbBench": {
+        "Received": 45000,
+        "Sent": 29000
+      },
+      "OnmTotal": {
+        "Received": 61296,
+        "Sent": 42880
+      },
+      "OnmDbTotal": {
+        "Received": 60933,
+        "Sent": 42303
+      },
+      "OnmSystemRow": {
+        "Received": 2300,
+        "Sent": 7222
+      },
+      "KernelAll": {
+        "Received": 106968,
+        "Sent": 42880
+      },
+      "KernelAllKept": {
+        "Received": 61296,
+        "Sent": 42880
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 47924,
+          "Sent": 36408,
+          "ReceiveEvents": 1049,
+          "SendEvents": 1049
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 9156,
+          "Sent": 3324,
+          "ReceiveEvents": 14,
+          "SendEvents": 9
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 23608,
+          "Sent": 0,
+          "ReceiveEvents": 100,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 22064,
+          "Sent": 0,
+          "ReceiveEvents": 92,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 208869,
+        "BytesSent": 98591,
+        "UnicastPacketsReceived": 1182,
+        "UnicastPacketsSent": 1267,
+        "NonUnicastPacketsReceived": 1078,
+        "NonUnicastPacketsSent": 7
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 141,
+        "TcpSegmentsSent": 76,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 1309,
+        "UdpDatagramsSent": 1053
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:19:00.2900427+04:00",
+        "Error": null,
+        "Received": 386547,
+        "Sent": 213307,
+        "AttributedReceived": 133184,
+        "AttributedSent": 116890,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 105000,
+            "Sent": 89000
+          },
+          {
+            "App": "System",
+            "Received": 4880,
+            "Sent": 10070
+          },
+          {
+            "App": "(no name)",
+            "Received": 888,
+            "Sent": 439
+          },
+          {
+            "App": "(other)",
+            "Received": 22416,
+            "Sent": 17381
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 249549,
+        "Sent": 121614
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "udp-dns-ipv6-last-address",
+      "Description": "500 DNS queries to the router over IPv6, sent from the last of the adapter\u0027s 2 non-link-local IPv6 addresses",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:15:00+04:00",
+      "End": "2026-12-25T21:16:00+04:00",
+      "Loads": [
+        {
+          "Kind": "dns",
+          "Label": "dns-v6-last",
+          "Ok": false,
+          "Error": "IOException: no DNS query was answered",
+          "Pid": 8084,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 145,
+          "UdpReceived": 0,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": false,
+          "LoopbackOnly": false,
+          "Requests": 5,
+          "Failures": 5,
+          "Notes": "500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter\u0027s addresses socket, 5 unanswered",
+          "Seconds": 6.6078843
+        }
+      ],
+      "BenchPids": [
+        8084
+      ],
+      "AppTransport": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "AppTransportExact": false,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "KernelBenchKept": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 0,
+          "Sent": 145,
+          "ReceiveEvents": 0,
+          "SendEvents": 5
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 0,
+          "Sent": 145
+        }
+      },
+      "OnmBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "OnmDbBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "OnmTotal": {
+        "Received": 204641,
+        "Sent": 62182
+      },
+      "OnmDbTotal": {
+        "Received": 204979,
+        "Sent": 62759
+      },
+      "OnmSystemRow": {
+        "Received": 2400,
+        "Sent": 7536
+      },
+      "KernelAll": {
+        "Received": 240541,
+        "Sent": 62182
+      },
+      "KernelAllKept": {
+        "Received": 204641,
+        "Sent": 62182
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 0,
+          "Sent": 680,
+          "ReceiveEvents": 0,
+          "SendEvents": 4
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2618,
+          "Sent": 2574,
+          "ReceiveEvents": 22,
+          "SendEvents": 22
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 10804,
+          "Sent": 8384,
+          "ReceiveEvents": 83,
+          "SendEvents": 67
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 0,
+          "Sent": 145,
+          "ReceiveEvents": 0,
+          "SendEvents": 5
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 191219,
+          "Sent": 50399,
+          "ReceiveEvents": 75,
+          "SendEvents": 47
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 19160,
+          "Sent": 0,
+          "ReceiveEvents": 84,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 16740,
+          "Sent": 0,
+          "ReceiveEvents": 72,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 308662,
+        "BytesSent": 87771,
+        "UnicastPacketsReceived": 344,
+        "UnicastPacketsSent": 400,
+        "NonUnicastPacketsReceived": 1056,
+        "NonUnicastPacketsSent": 7
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 266,
+        "TcpSegmentsSent": 222,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 270,
+        "UdpDatagramsSent": 76
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:20:00.2804647+04:00",
+        "Error": null,
+        "Received": 583171,
+        "Sent": 217088,
+        "AttributedReceived": 221667,
+        "AttributedSent": 89114,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 0,
+            "Sent": 545
+          },
+          {
+            "App": "System",
+            "Received": 5100,
+            "Sent": 10504
+          },
+          {
+            "App": "(no name)",
+            "Received": 1485,
+            "Sent": 746
+          },
+          {
+            "App": "(other)",
+            "Received": 215082,
+            "Sent": 77319
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 333622,
+        "Sent": 95474
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "udp-dns-ipv6-other-address",
+      "Description": "500 DNS queries to the router over IPv6, sent from another of the adapter\u0027s IPv6 addresses",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:16:00+04:00",
+      "End": "2026-12-25T21:17:00+04:00",
+      "Loads": [
+        {
+          "Kind": "dns",
+          "Label": "dns-v6-other",
+          "Ok": false,
+          "Error": "IOException: no DNS query was answered",
+          "Pid": 31280,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 145,
+          "UdpReceived": 0,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": false,
+          "LoopbackOnly": false,
+          "Requests": 5,
+          "Failures": 5,
+          "Notes": "500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter\u0027s addresses socket, 5 unanswered",
+          "Seconds": 6.6190953
+        }
+      ],
+      "BenchPids": [
+        31280
+      ],
+      "AppTransport": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "AppTransportExact": false,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "KernelBenchKept": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 0,
+          "Sent": 145,
+          "ReceiveEvents": 0,
+          "SendEvents": 5
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 0,
+          "Sent": 145
+        }
+      },
+      "OnmBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "OnmDbBench": {
+        "Received": 0,
+        "Sent": 145
+      },
+      "OnmTotal": {
+        "Received": 22120,
+        "Sent": 27023
+      },
+      "OnmDbTotal": {
+        "Received": 22120,
+        "Sent": 26994
+      },
+      "OnmSystemRow": {
+        "Received": 2050,
+        "Sent": 6437
+      },
+      "KernelAll": {
+        "Received": 53704,
+        "Sent": 27023
+      },
+      "KernelAllKept": {
+        "Received": 22120,
+        "Sent": 27023
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 3081,
+          "Sent": 6723,
+          "ReceiveEvents": 46,
+          "SendEvents": 46
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 0,
+          "Sent": 145,
+          "ReceiveEvents": 0,
+          "SendEvents": 5
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 14823,
+          "Sent": 17007,
+          "ReceiveEvents": 14,
+          "SendEvents": 14
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 90,
+          "Sent": 90,
+          "ReceiveEvents": 2,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 16400,
+          "Sent": 0,
+          "ReceiveEvents": 72,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 15184,
+          "Sent": 0,
+          "ReceiveEvents": 64,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 110288,
+        "BytesSent": 40159,
+        "UnicastPacketsReceived": 170,
+        "UnicastPacketsSent": 252,
+        "NonUnicastPacketsReceived": 1042,
+        "NonUnicastPacketsSent": 5
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 135,
+        "TcpSegmentsSent": 91,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 228,
+        "UdpDatagramsSent": 54
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:21:00.2805977+04:00",
+        "Error": null,
+        "Received": 465966,
+        "Sent": 140476,
+        "AttributedReceived": 32950,
+        "AttributedSent": 40674,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 0,
+            "Sent": 545
+          },
+          {
+            "App": "System",
+            "Received": 4340,
+            "Sent": 8680
+          },
+          {
+            "App": "(no name)",
+            "Received": 1331,
+            "Sent": 586
+          },
+          {
+            "App": "(other)",
+            "Received": 27279,
+            "Sent": 30863
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 132344,
+        "Sent": 45002
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "udp-dns-ipv6-link-local",
+      "Description": "500 DNS queries to the router\u0027s IPv6 link-local address",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:17:00+04:00",
+      "End": "2026-12-25T21:18:00+04:00",
+      "Loads": [
+        {
+          "Kind": "dns",
+          "Label": "dns-v6-link-local",
+          "Ok": true,
+          "Error": null,
+          "Pid": 14500,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 14500,
+          "UdpReceived": 22500,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 500,
+          "Failures": 0,
+          "Notes": "500 DNS A queries for example.com to a private IPv6 server, connected socket, 0 unanswered",
+          "Seconds": 3.0778591
+        }
+      ],
+      "BenchPids": [
+        14500
+      ],
+      "AppTransport": {
+        "Received": 22500,
+        "Sent": 14500
+      },
+      "AppTransportExact": true,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 22500,
+        "Sent": 14500
+      },
+      "KernelBenchKept": {
+        "Received": 22500,
+        "Sent": 14500
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 22500,
+          "Sent": 14500,
+          "ReceiveEvents": 500,
+          "SendEvents": 500
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 22500,
+          "Sent": 14500
+        }
+      },
+      "OnmBench": {
+        "Received": 22500,
+        "Sent": 14500
+      },
+      "OnmDbBench": {
+        "Received": 22500,
+        "Sent": 14500
+      },
+      "OnmTotal": {
+        "Received": 35824,
+        "Sent": 25965
+      },
+      "OnmDbTotal": {
+        "Received": 35849,
+        "Sent": 25994
+      },
+      "OnmSystemRow": {
+        "Received": 2350,
+        "Sent": 7379
+      },
+      "KernelAll": {
+        "Received": 63156,
+        "Sent": 25965
+      },
+      "KernelAllKept": {
+        "Received": 35824,
+        "Sent": 25965
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 850,
+          "ReceiveEvents": 8,
+          "SendEvents": 6
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 7970,
+          "Sent": 7431,
+          "ReceiveEvents": 64,
+          "SendEvents": 48
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:private",
+          "Received": 22500,
+          "Sent": 14500,
+          "ReceiveEvents": 500,
+          "SendEvents": 500
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 1138,
+          "Sent": 206,
+          "ReceiveEvents": 11,
+          "SendEvents": 4
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 14796,
+          "Sent": 0,
+          "ReceiveEvents": 64,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 12536,
+          "Sent": 0,
+          "ReceiveEvents": 48,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 154121,
+        "BytesSent": 71146,
+        "UnicastPacketsReceived": 690,
+        "UnicastPacketsSent": 766,
+        "NonUnicastPacketsReceived": 1132,
+        "NonUnicastPacketsSent": 10
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 130,
+        "TcpSegmentsSent": 77,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 719,
+        "UdpDatagramsSent": 559
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:22:00.2622052+04:00",
+        "Error": null,
+        "Received": 319117,
+        "Sent": 129876,
+        "AttributedReceived": 81566,
+        "AttributedSent": 79014,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 62500,
+            "Sent": 54500
+          },
+          {
+            "App": "System",
+            "Received": 5268,
+            "Sent": 10938
+          },
+          {
+            "App": "(no name)",
+            "Received": 144,
+            "Sent": 112
+          },
+          {
+            "App": "(other)",
+            "Received": 13654,
+            "Sent": 13464
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 186773,
+        "Sent": 84874
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "short-lived-processes",
+      "Description": "20 runs of curl.exe, each downloading 1,000,000 bytes over HTTPS and exiting",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:18:00+04:00",
+      "End": "2026-12-25T21:19:00+04:00",
+      "Loads": [
+        {
+          "Kind": "curl",
+          "Label": "curl",
+          "Ok": true,
+          "Error": null,
+          "Pid": 0,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 0,
+          "UdpReceived": 0,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 20000000,
+          "BodyUp": 0,
+          "TransportExact": false,
+          "LoopbackOnly": false,
+          "Requests": 20,
+          "Failures": 0,
+          "Notes": "20 curl.exe processes, 0.32 s each on average, 0 failed",
+          "Seconds": 6.4600303
+        }
+      ],
+      "BenchPids": [
+        26904,
+        29228,
+        30180,
+        20188,
+        22796,
+        23196,
+        4344,
+        7024,
+        28880,
+        16504,
+        30828,
+        29844,
+        28068,
+        31060,
+        16780,
+        5012,
+        8160,
+        27732,
+        23628,
+        12244
+      ],
+      "AppTransport": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "AppTransportExact": false,
+      "AppBody": {
+        "Received": 20000000,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 20151711,
+        "Sent": 14160
+      },
+      "KernelBenchKept": {
+        "Received": 20151711,
+        "Sent": 14160
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 20151711,
+          "Sent": 14160,
+          "ReceiveEvents": 1020,
+          "SendEvents": 80
+        }
+      ],
+      "KernelBenchNames": {
+        "curl": {
+          "Received": 20151711,
+          "Sent": 13680
+        },
+        "": {
+          "Received": 0,
+          "Sent": 480
+        }
+      },
+      "OnmBench": {
+        "Received": 20151711,
+        "Sent": 14160
+      },
+      "OnmDbBench": {
+        "Received": 20151711,
+        "Sent": 14160
+      },
+      "OnmTotal": {
+        "Received": 20165341,
+        "Sent": 28268
+      },
+      "OnmDbTotal": {
+        "Received": 20165316,
+        "Sent": 28239
+      },
+      "OnmSystemRow": {
+        "Received": 2750,
+        "Sent": 8635
+      },
+      "KernelAll": {
+        "Received": 20208613,
+        "Sent": 28268
+      },
+      "KernelAllKept": {
+        "Received": 20165341,
+        "Sent": 28268
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 3319,
+          "Sent": 8825,
+          "ReceiveEvents": 59,
+          "SendEvents": 59
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 20159166,
+          "Sent": 16635,
+          "ReceiveEvents": 1032,
+          "SendEvents": 91
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 135,
+          "Sent": 135,
+          "ReceiveEvents": 3,
+          "SendEvents": 3
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 21376,
+          "Sent": 0,
+          "ReceiveEvents": 104,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 21896,
+          "Sent": 0,
+          "ReceiveEvents": 96,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 20355034,
+        "BytesSent": 101973,
+        "UnicastPacketsReceived": 1874,
+        "UnicastPacketsSent": 1380,
+        "NonUnicastPacketsReceived": 1099,
+        "NonUnicastPacketsSent": 4
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 1827,
+        "TcpSegmentsSent": 1193,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 259,
+        "UdpDatagramsSent": 58
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:22:20.0122058+04:00",
+        "Error": null,
+        "Received": 20595001,
+        "Sent": 212017,
+        "AttributedReceived": 20302224,
+        "AttributedSent": 120807,
+        "Apps": [
+          {
+            "App": "curl.exe",
+            "Received": 20276696,
+            "Sent": 92964
+          },
+          {
+            "App": "System",
+            "Received": 5700,
+            "Sent": 11806
+          },
+          {
+            "App": "(no name)",
+            "Received": 893,
+            "Sent": 503
+          },
+          {
+            "App": "(other)",
+            "Received": 18935,
+            "Sent": 15534
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 20408228,
+        "Sent": 127143
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "setting-public-only",
+      "Description": "\u0022Monitor these networks\u0022 = Public: a 5,000,000-byte internet download plus DNS queries to the LAN\u0027s server",
+      "NetworkType": 1,
+      "Start": "2026-12-25T21:19:00+04:00",
+      "End": "2026-12-25T21:20:00+04:00",
+      "Loads": [
+        {
+          "Kind": "http",
+          "Label": "http-down-public",
+          "Ok": true,
+          "Error": null,
+          "Pid": 29468,
+          "TcpSent": 134,
+          "TcpReceived": 5001294,
+          "UdpSent": 0,
+          "UdpReceived": 0,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 5000000,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 1,
+          "Failures": 0,
+          "Notes": "http GET x1, IPv4 socket, last status 200",
+          "Seconds": 0.5252906
+        },
+        {
+          "Kind": "dns",
+          "Label": "dns-private",
+          "Ok": true,
+          "Error": null,
+          "Pid": 16392,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 8700,
+          "UdpReceived": 13455,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 300,
+          "Failures": 1,
+          "Notes": "300 DNS A queries for example.com to a private IPv4 server, connected socket, 1 unanswered",
+          "Seconds": 3.3241903
+        }
+      ],
+      "BenchPids": [
+        29468,
+        16392
+      ],
+      "AppTransport": {
+        "Received": 5014749,
+        "Sent": 8834
+      },
+      "AppTransportExact": true,
+      "AppBody": {
+        "Received": 5000000,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 5014749,
+        "Sent": 8834
+      },
+      "KernelBenchKept": {
+        "Received": 5001294,
+        "Sent": 134
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 13455,
+          "Sent": 8700,
+          "ReceiveEvents": 299,
+          "SendEvents": 300
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 5001294,
+          "Sent": 134,
+          "ReceiveEvents": 145,
+          "SendEvents": 1
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 5014749,
+          "Sent": 8834
+        }
+      },
+      "OnmBench": {
+        "Received": 5001294,
+        "Sent": 134
+      },
+      "OnmDbBench": {
+        "Received": 5001294,
+        "Sent": 134
+      },
+      "OnmTotal": {
+        "Received": 5001987,
+        "Sent": 348
+      },
+      "OnmDbTotal": {
+        "Received": 5002012,
+        "Sent": 377
+      },
+      "OnmSystemRow": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelAll": {
+        "Received": 5059400,
+        "Sent": 19993
+      },
+      "KernelAllKept": {
+        "Received": 5001987,
+        "Sent": 348
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 850,
+          "ReceiveEvents": 8,
+          "SendEvents": 6
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "counted:multicast-as-private",
+          "Received": 680,
+          "Sent": 170,
+          "ReceiveEvents": 8,
+          "SendEvents": 2
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 21325,
+          "Sent": 15817,
+          "ReceiveEvents": 361,
+          "SendEvents": 346
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 5001987,
+          "Sent": 348,
+          "ReceiveEvents": 153,
+          "SendEvents": 5
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 16824,
+          "Sent": 0,
+          "ReceiveEvents": 76,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 15048,
+          "Sent": 0,
+          "ReceiveEvents": 64,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 5148099,
+        "BytesSent": 65307,
+        "UnicastPacketsReceived": 871,
+        "UnicastPacketsSent": 918,
+        "NonUnicastPacketsReceived": 1001,
+        "NonUnicastPacketsSent": 10
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 515,
+        "TcpSegmentsSent": 450,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 554,
+        "UdpDatagramsSent": 355
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:23:20.0065919+04:00",
+        "Error": null,
+        "Received": 25590487,
+        "Sent": 209082,
+        "AttributedReceived": 5079384,
+        "AttributedSent": 76475,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 5063113,
+            "Sent": 54710
+          },
+          {
+            "App": "System",
+            "Received": 4880,
+            "Sent": 10070
+          },
+          {
+            "App": "(no name)",
+            "Received": 144,
+            "Sent": 112
+          },
+          {
+            "App": "(other)",
+            "Received": 11247,
+            "Sent": 11583
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 5182259,
+        "Sent": 81939
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "setting-private-only",
+      "Description": "\u0022Monitor these networks\u0022 = Private: the same two loads",
+      "NetworkType": 0,
+      "Start": "2026-12-25T21:20:00+04:00",
+      "End": "2026-12-25T21:21:00+04:00",
+      "Loads": [
+        {
+          "Kind": "http",
+          "Label": "http-down-public",
+          "Ok": true,
+          "Error": null,
+          "Pid": 28844,
+          "TcpSent": 134,
+          "TcpReceived": 5001294,
+          "UdpSent": 0,
+          "UdpReceived": 0,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 5000000,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 1,
+          "Failures": 0,
+          "Notes": "http GET x1, IPv4 socket, last status 200",
+          "Seconds": 0.4674874
+        },
+        {
+          "Kind": "dns",
+          "Label": "dns-private",
+          "Ok": true,
+          "Error": null,
+          "Pid": 18164,
+          "TcpSent": 0,
+          "TcpReceived": 0,
+          "UdpSent": 8700,
+          "UdpReceived": 13500,
+          "IcmpSent": 0,
+          "IcmpReceived": 0,
+          "BodyDown": 0,
+          "BodyUp": 0,
+          "TransportExact": true,
+          "LoopbackOnly": false,
+          "Requests": 300,
+          "Failures": 0,
+          "Notes": "300 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered",
+          "Seconds": 2.4524765
+        }
+      ],
+      "BenchPids": [
+        28844,
+        18164
+      ],
+      "AppTransport": {
+        "Received": 5014794,
+        "Sent": 8834
+      },
+      "AppTransportExact": true,
+      "AppBody": {
+        "Received": 5000000,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 5014794,
+        "Sent": 8834
+      },
+      "KernelBenchKept": {
+        "Received": 13500,
+        "Sent": 8700
+      },
+      "KernelBenchRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 13500,
+          "Sent": 8700,
+          "ReceiveEvents": 300,
+          "SendEvents": 300
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 5001294,
+          "Sent": 134,
+          "ReceiveEvents": 70,
+          "SendEvents": 1
+        }
+      ],
+      "KernelBenchNames": {
+        "OpenNetMeter.AccuracyBenchmark": {
+          "Received": 5014794,
+          "Sent": 8834
+        }
+      },
+      "OnmBench": {
+        "Received": 13500,
+        "Sent": 8700
+      },
+      "OnmDbBench": {
+        "Received": 13500,
+        "Sent": 8700
+      },
+      "OnmTotal": {
+        "Received": 19479,
+        "Sent": 19463
+      },
+      "OnmDbTotal": {
+        "Received": 19479,
+        "Sent": 19463
+      },
+      "OnmSystemRow": {
+        "Received": 2450,
+        "Sent": 7693
+      },
+      "KernelAll": {
+        "Received": 5146569,
+        "Sent": 29304
+      },
+      "KernelAllKept": {
+        "Received": 19654,
+        "Sent": 20062
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2856,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 16798,
+          "Sent": 17254,
+          "ReceiveEvents": 359,
+          "SendEvents": 359
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 5091711,
+          "Sent": 9242,
+          "ReceiveEvents": 98,
+          "SendEvents": 14
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 15916,
+          "Sent": 0,
+          "ReceiveEvents": 68,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 19288,
+          "Sent": 0,
+          "ReceiveEvents": 80,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 5217883,
+        "BytesSent": 63551,
+        "UnicastPacketsReceived": 671,
+        "UnicastPacketsSent": 691,
+        "NonUnicastPacketsReceived": 1012,
+        "NonUnicastPacketsSent": 3
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 319,
+        "TcpSegmentsSent": 202,
+        "TcpSegmentsResent": 2,
+        "UdpDatagramsReceived": 502,
+        "UdpDatagramsSent": 358
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:24:20.002057+04:00",
+        "Error": null,
+        "Received": 10430436,
+        "Sent": 158126,
+        "AttributedReceived": 5155768,
+        "AttributedSent": 71323,
+        "Apps": [
+          {
+            "App": "OpenNetMeter.AccuracyBenchmark.exe",
+            "Received": 5045330,
+            "Sent": 34262
+          },
+          {
+            "App": "System",
+            "Received": 5480,
+            "Sent": 11372
+          },
+          {
+            "App": "(no name)",
+            "Received": 378,
+            "Sent": 302
+          },
+          {
+            "App": "(other)",
+            "Received": 104580,
+            "Sent": 25387
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 5248177,
+        "Sent": 76187
+      },
+      "WindowsRequery": null
+    },
+    {
+      "Name": "idle-end",
+      "Description": "No generated traffic",
+      "NetworkType": 2,
+      "Start": "2026-12-25T21:21:00+04:00",
+      "End": "2026-12-25T21:22:00+04:00",
+      "Loads": [],
+      "BenchPids": [],
+      "AppTransport": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "AppTransportExact": false,
+      "AppBody": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBenchKept": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "KernelBenchRows": [],
+      "KernelBenchNames": {},
+      "OnmBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "OnmDbBench": {
+        "Received": 0,
+        "Sent": 0
+      },
+      "OnmTotal": {
+        "Received": 13589,
+        "Sent": 14577
+      },
+      "OnmDbTotal": {
+        "Received": 13589,
+        "Sent": 14577
+      },
+      "OnmSystemRow": {
+        "Received": 2400,
+        "Sent": 7536
+      },
+      "KernelAll": {
+        "Received": 110749,
+        "Sent": 14577
+      },
+      "KernelAllKept": {
+        "Received": 13589,
+        "Sent": 14577
+      },
+      "KernelAllRows": [
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:multicast-as-private",
+          "Received": 0,
+          "Sent": 680,
+          "ReceiveEvents": 0,
+          "SendEvents": 4
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 2816,
+          "Sent": 2808,
+          "ReceiveEvents": 24,
+          "SendEvents": 24
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "counted:private",
+          "Received": 8134,
+          "Sent": 7658,
+          "ReceiveEvents": 67,
+          "SendEvents": 51
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "counted:public",
+          "Received": 2639,
+          "Sent": 3431,
+          "ReceiveEvents": 8,
+          "SendEvents": 7
+        },
+        {
+          "Protocol": "TCP",
+          "IpVersion": 4,
+          "Category": "skipped:loopback",
+          "Received": 45,
+          "Sent": 45,
+          "ReceiveEvents": 1,
+          "SendEvents": 1
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 4,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 48436,
+          "Sent": 0,
+          "ReceiveEvents": 220,
+          "SendEvents": 0
+        },
+        {
+          "Protocol": "UDP",
+          "IpVersion": 6,
+          "Category": "skipped:multicast-or-broadcast-received",
+          "Received": 48724,
+          "Sent": 0,
+          "ReceiveEvents": 212,
+          "SendEvents": 0
+        }
+      ],
+      "Nic": {
+        "BytesReceived": 115118,
+        "BytesSent": 27346,
+        "UnicastPacketsReceived": 182,
+        "UnicastPacketsSent": 250,
+        "NonUnicastPacketsReceived": 1072,
+        "NonUnicastPacketsSent": 7
+      },
+      "Stack": {
+        "TcpSegmentsReceived": 121,
+        "TcpSegmentsSent": 72,
+        "TcpSegmentsResent": 0,
+        "UdpDatagramsReceived": 479,
+        "UdpDatagramsSent": 55
+      },
+      "Windows": {
+        "QueriedAt": "2026-12-25T21:25:20.0024699+04:00",
+        "Error": null,
+        "Received": 5385867,
+        "Sent": 108195,
+        "AttributedReceived": 19872,
+        "AttributedSent": 26924,
+        "Apps": [
+          {
+            "App": "System",
+            "Received": 5040,
+            "Sent": 10504
+          },
+          {
+            "App": "(no name)",
+            "Received": 378,
+            "Sent": 302
+          },
+          {
+            "App": "(other)",
+            "Received": 14454,
+            "Sent": 16118
+          }
+        ]
+      },
+      "WindowsConnection": {
+        "Received": 137690,
+        "Sent": 32008
+      },
+      "WindowsRequery": null
+    }
+  ],
+  "FinalUiTotal": {
+    "Received": 25567713,
+    "Sent": 616783
+  },
+  "FinalDbTotal": {
+    "Received": 25567713,
+    "Sent": 616783
+  },
+  "Batches": 551,
+  "EventsLostApp": 0,
+  "EventsLostRaw": 0,
+  "WindowsPerMinute": [
+    {
+      "Received": 272320,
+      "Sent": 751473
+    },
+    {
+      "Received": 136998,
+      "Sent": 91693
+    },
+    {
+      "Received": 249549,
+      "Sent": 121614
+    },
+    {
+      "Received": 333622,
+      "Sent": 95474
+    },
+    {
+      "Received": 132344,
+      "Sent": 45002
+    },
+    {
+      "Received": 186773,
+      "Sent": 84874
+    },
+    {
+      "Received": 20408228,
+      "Sent": 127143
+    },
+    {
+      "Received": 5182259,
+      "Sent": 81939
+    },
+    {
+      "Received": 5248177,
+      "Sent": 76187
+    },
+    {
+      "Received": 137690,
+      "Sent": 32008
+    }
+  ],
+  "WindowsPerMinuteStart": "2026-12-25T21:13:00+04:00"
+}

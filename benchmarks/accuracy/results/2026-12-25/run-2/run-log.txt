@@ -1,0 +1,85 @@
+[02:27:33] Monitoring Realtek 8922AE WiFi 7 PCI-E NIC (Wireless80211); the app tracks the adapter's private IPv4 address and tracks the temporary (privacy) one of the adapter's 2 non-link-local IPv6 addresses
+[02:27:34] 26 windows of at least 60 s each
+[02:27:34] note: Private (LAN) DNS server answering: True; router serving HTTP on port 80: True; router answering DNS on its IPv6 link-local address: True; public IPv6 reachable: False
+[02:27:34] note: This network has no working public IPv6, so traffic to the internet over IPv6 could not be measured.
+[02:28:00] --- idle-start: No generated traffic; whatever the machine does on its own
+[02:29:00]     window 02:28:00-02:29:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 100,535/179,006  NIC 191,096/202,151
+[02:29:01] --- tcp-http-download-1: Plain HTTP download of 25,000,000 bytes over IPv4
+[02:29:04]     http-down: ok=True 0.5s tcp 25,001,497/135 udp 0/0 body 25,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[02:30:00]     window 02:29:00-02:30:00  app-count 25,001,497/135  kernel 25,001,497/135  ONM 25,001,497/135  ONM-all 25,052,248/3,809,801  NIC 25,319,596/4,163,061
+[02:30:00] --- tcp-https-download-1: HTTPS download of 25,000,000 bytes over IPv4
+[02:30:04]     https-down: ok=True 0.6s tcp 25,040,457/684 udp 0/0 body 25,000,000/0 (recv/sent) https GET x1, IPv4 socket, last status 200 
+[02:31:00]     window 02:30:00-02:31:00  app-count 25,040,457/684  kernel 25,040,457/684  ONM 25,040,457/684  ONM-all 25,108,047/24,829  NIC 25,404,171/262,412
+[02:31:00] --- tcp-http-upload-1: Plain HTTP upload of 25,000,000 bytes over IPv4
+[02:31:04]     http-up: ok=True 0.7s tcp 1,089/25,000,185 udp 0/0 body 0/25,000,000 (recv/sent) http POST x1, IPv4 socket, last status 200 
+[02:32:00]     window 02:31:00-02:32:00  app-count 1,089/25,000,185  kernel 1,089/25,000,185  ONM 1,089/25,000,185  ONM-all 30,220/25,058,812  NIC 223,604/26,174,889
+[02:32:00] --- tcp-https-upload-1: HTTPS upload of 25,000,000 bytes over IPv4
+[02:32:04]     https-up: ok=True 0.8s tcp 4,541/25,034,306 udp 0/0 body 0/25,000,000 (recv/sent) https POST x1, IPv4 socket, last status 200 
+[02:33:00]     window 02:32:00-02:33:00  app-count 4,541/25,034,306  kernel 4,541/25,034,306  ONM 4,541/25,034,306  ONM-all 370,851/25,182,556  NIC 543,833/26,188,634
+[02:33:00] --- udp-http3-download-1: HTTP/3 (QUIC over UDP) download of 25,000,000 bytes
+[02:33:05]     h3-down: ok=True 1.1s tcp 0/0 udp 0/0 body 25,000,000/0 (recv/sent) HTTP/3.0 status 206 
+[02:34:00]     window 02:33:00-02:34:00  app-count 0/0  kernel 25,537,335/144,275  ONM 25,537,335/144,275  ONM-all 25,571,088/176,625  NIC 26,324,911/293,808
+[02:34:00] --- tcp-http-download-2: Plain HTTP download of 25,000,000 bytes over IPv4
+[02:34:04]     http-down: ok=True 0.6s tcp 25,001,500/135 udp 0/0 body 25,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[02:35:00]     window 02:34:00-02:35:00  app-count 25,001,500/135  kernel 25,001,500/135  ONM 25,001,500/135  ONM-all 25,023,113/33,831  NIC 25,239,890/187,386
+[02:35:00] --- tcp-https-download-2: HTTPS download of 25,000,000 bytes over IPv4
+[02:35:04]     https-down: ok=True 0.7s tcp 25,040,635/684 udp 0/0 body 25,000,000/0 (recv/sent) https GET x1, IPv4 socket, last status 200 
+[02:36:00]     window 02:35:00-02:36:00  app-count 25,040,635/684  kernel 25,040,635/684  ONM 25,040,635/684  ONM-all 25,087,762/468,522  NIC 25,385,163/734,564
+[02:36:00] --- tcp-http-upload-2: Plain HTTP upload of 25,000,000 bytes over IPv4
+[02:36:04]     http-up: ok=True 0.7s tcp 1,083/25,000,185 udp 0/0 body 0/25,000,000 (recv/sent) http POST x1, IPv4 socket, last status 200 
+[02:37:00]     window 02:36:00-02:37:00  app-count 1,083/25,000,185  kernel 1,083/25,000,185  ONM 1,083/25,000,185  ONM-all 79,353/25,059,139  NIC 307,809/26,214,166
+[02:37:00] --- tcp-https-upload-2: HTTPS upload of 25,000,000 bytes over IPv4
+[02:37:05]     https-up: ok=True 0.9s tcp 4,542/25,034,306 udp 0/0 body 0/25,000,000 (recv/sent) https POST x1, IPv4 socket, last status 200 
+[02:38:00]     window 02:37:00-02:38:00  app-count 4,542/25,034,306  kernel 4,542/25,034,306  ONM 4,542/25,034,306  ONM-all 124,540/25,060,411  NIC 369,775/26,053,010
+[02:38:00] --- udp-http3-download-2: HTTP/3 (QUIC over UDP) download of 25,000,000 bytes
+[02:38:05]     h3-down: ok=True 1.2s tcp 0/0 udp 0/0 body 25,000,000/0 (recv/sent) HTTP/3.0 status 206 
+[02:39:00]     window 02:38:00-02:39:00  app-count 0/0  kernel 25,537,010/146,520  ONM 25,537,010/146,520  ONM-all 25,670,454/251,305  NIC 26,513,745/400,801
+[02:39:00] --- tcp-dual-mode-socket-download: Plain HTTP download of 25,000,000 bytes over IPv4 through a dual-mode IPv6 socket (the .NET default)
+[02:39:04]     http-down-dual: ok=True 0.5s tcp 25,001,514/135 udp 0/0 body 25,000,000/0 (recv/sent) http GET x1, dual-mode IPv6 socket to an IPv4 address, last status 200 
+[02:40:00]     window 02:39:00-02:40:00  app-count 25,001,514/135  kernel 25,001,514/135  ONM 25,001,514/135  ONM-all 31,820,984/98,813  NIC 32,158,008/375,943
+[02:40:00] --- tcp-many-short-connections: 150 HTTPS requests for a tiny page, a new connection each (handshake-heavy)
+[02:40:17]     https-many: ok=True 13.2s tcp 295,083/138,795 udp 0/0 body 34,175/0 (recv/sent) https GET x150, IPv4 socket, last status 200 
+[02:41:00]     window 02:40:00-02:41:00  app-count 295,083/138,795  kernel 295,083/138,795  ONM 295,083/138,795  ONM-all 36,835,158/316,202  NIC 39,191,944/1,091,732
+[02:41:00] --- udp-dns-public-connected: 1000 DNS queries to 1.1.1.1 from a connected UDP socket
+[02:41:24]     dns-public: ok=True 19.9s tcp 0/0 udp 61,000/29,000 body 0/0 (recv/sent) 1000 DNS A queries for example.com to a public IPv4 server, connected socket, 0 unanswered 
+[02:42:00]     window 02:41:00-02:42:00  app-count 61,000/29,000  kernel 61,000/29,000  ONM 61,000/29,000  ONM-all 235,779,731/107,767  NIC 238,365,974/2,474,377
+[02:42:00] --- udp-dns-public-unconnected: 1000 DNS queries to 1.1.1.1 from an unconnected (wildcard-bound) UDP socket
+[02:42:18]     dns-public-unconnected: ok=True 14.5s tcp 0/0 udp 61,000/29,000 body 0/0 (recv/sent) 1000 DNS A queries for example.com to a public IPv4 server, unconnected (wildcard-bound) socket, 0 unanswered 
+[02:43:00]     window 02:42:00-02:43:00  app-count 61,000/29,000  kernel 61,000/29,000  ONM 61,000/29,000  ONM-all 77,766,840/106,615  NIC 80,945,009/1,930,532
+[02:43:00] --- udp-dns-private: 1000 DNS queries to the LAN's DNS server (a private address)
+[02:43:07]     dns-private: ok=True 3.5s tcp 0/0 udp 45,016/29,000 body 0/0 (recv/sent) 1000 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered 
+[02:44:00]     window 02:43:00-02:44:00  app-count 45,016/29,000  kernel 45,016/29,000  ONM 45,016/29,000  ONM-all 27,112,934/176,276  NIC 26,115,962/846,934
+[02:44:00] --- tcp-http-private: 100 plain HTTP requests to the router (a private address)
+[02:44:04]     http-private: ok=True 0.8s tcp 168,200/10,500 udp 0/0 body 131,000/0 (recv/sent) http GET x100, IPv4 socket, last status 200 
+[02:45:00]     window 02:44:00-02:45:00  app-count 168,200/10,500  kernel 168,200/10,500  ONM 168,200/10,500  ONM-all 54,416,807/155,649  NIC 55,553,061/1,092,805
+[02:45:00] --- udp-dns-ipv6-tracked-address: 500 DNS queries to the router over IPv6, sent from the adapter's IPv6 address that the app tracks
+[02:45:10]     dns-v6-tracked: ok=False 6.6s tcp 0/0 udp 0/145 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter's addresses socket, 5 unanswered IOException: no DNS query was answered
+[02:46:00]     window 02:45:00-02:46:00  app-count 0/145  kernel 0/145  ONM 0/145  ONM-all 413,204,579/687,109  NIC 417,740,125/3,498,150
+[02:46:00] --- udp-dns-ipv6-other-address: 500 DNS queries to the router over IPv6, sent from another of the adapter's IPv6 addresses
+[02:46:10]     dns-v6-other: ok=False 6.6s tcp 0/0 udp 0/145 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, unconnected, bound to one of the adapter's addresses socket, 5 unanswered IOException: no DNS query was answered
+[02:47:00]     window 02:46:00-02:47:00  app-count 0/145  kernel 0/145  ONM 0/0  ONM-all 84,252,720/87,081  NIC 87,492,069/2,035,479
+[02:47:00] --- udp-dns-ipv6-link-local: 500 DNS queries to the router's IPv6 link-local address
+[02:47:06]     dns-v6-link-local: ok=True 2.5s tcp 0/0 udp 22,500/14,500 body 0/0 (recv/sent) 500 DNS A queries for example.com to a private IPv6 server, connected socket, 0 unanswered 
+[02:48:00]     window 02:47:00-02:48:00  app-count 22,500/14,500  kernel 22,500/14,500  ONM 0/0  ONM-all 83,664,901/74,596  NIC 84,590,731/2,018,474
+[02:48:00] --- loopback-tcp: 50,000,000 bytes over TCP to 127.0.0.1 (never leaves the machine)
+[02:48:04]     loopback: ok=True 0.1s tcp 50,000,000/50,000,000 udp 0/0 body 0/0 (recv/sent) one TCP connection to 127.0.0.1, both ends in this process 
+[02:49:00]     window 02:48:00-02:49:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 82,681,533/80,393  NIC 85,722,993/1,980,023
+[02:49:00] --- icmp-ping: 150 ICMP echo requests of 1,000 bytes to 1.1.1.1 (neither TCP nor UDP)
+[02:49:13]     icmp: ok=True 9.0s tcp 0/0 udp 0/0 body 0/0 (recv/sent) 150 echo requests with 1000 payload bytes each, 0 without a reply 
+[02:50:00]     window 02:49:00-02:50:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 95,363,505/65,899  NIC 96,639,885/2,252,283
+[02:50:00] --- short-lived-processes: 20 runs of curl.exe, each downloading 1,000,000 bytes over HTTPS and exiting
+[02:50:07]     curl: ok=True 3.7s body 20,000,000 20 curl.exe processes, 0.18 s each on average, 0 failed 
+[02:51:00]     window 02:50:00-02:51:00  app-count 0/0  kernel 20,151,948/14,160  ONM 20,151,948/13,680  ONM-all 105,099,858/69,224  NIC 108,324,201/2,046,539
+[02:51:00] --- setting-public-only: "Monitor these networks" = Public: a 5,000,000-byte internet download plus DNS queries to the LAN's server
+[02:51:04]     http-down-public: ok=True 0.2s tcp 5,001,296/134 udp 0/0 body 5,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[02:51:06]     dns-private: ok=True 2.1s tcp 0/0 udp 13,516/8,700 body 0/0 (recv/sent) 300 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered 
+[02:52:00]     window 02:51:00-02:52:00  app-count 5,014,812/8,834  kernel 5,014,812/8,834  ONM 5,001,296/134  ONM-all 90,219,139/59,848  NIC 91,495,496/2,060,977
+[02:52:00] --- setting-private-only: "Monitor these networks" = Private: the same two loads
+[02:52:04]     http-down-public: ok=True 0.2s tcp 5,001,292/134 udp 0/0 body 5,000,000/0 (recv/sent) http GET x1, IPv4 socket, last status 200 
+[02:52:06]     dns-private: ok=True 2.1s tcp 0/0 udp 13,500/8,700 body 0/0 (recv/sent) 300 DNS A queries for example.com to a private IPv4 server, connected socket, 0 unanswered 
+[02:53:00]     window 02:52:00-02:53:00  app-count 5,014,792/8,834  kernel 5,014,792/8,834  ONM 13,500/8,700  ONM-all 19,423/16,315  NIC 88,513,661/2,055,043
+[02:53:00] --- idle-end: No generated traffic
+[02:54:00]     window 02:53:00-02:54:00  app-count 0/0  kernel 0/0  ONM 0/0  ONM-all 83,653,289/56,795  NIC 87,100,359/2,001,030
+[02:54:01] After stop: handed to the UI 1,658,132,705/107,553,932, in the database 1,658,132,705/107,553,932; events lost app=0 raw=0
+[02:54:01] Waiting 200 s for Windows' data usage to settle
+[02:57:22] Done
