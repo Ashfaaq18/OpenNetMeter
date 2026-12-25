@@ -1,0 +1,156 @@
+# Product screenshots
+
+Every product image of OpenNetMeter (website, README, Microsoft Store, social cards) is made by one command from one file:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1
+```
+
+It draws the app's real views off screen, over demo data, as [shots.json](shots.json) describes. No window opens, no administrator rights are needed, and your own settings and usage data are not read or written. A run takes about a minute. Running it again without changing anything rewrites no file, so `git status` shows only real changes.
+
+To hand this job to someone (or to an AI agent), give them this file. It is the whole procedure.
+
+## What comes out
+
+Everything goes to `Resources\screenshots`. Open `index.html` there to see every image on one page, with the website's numbered markers drawn on them.
+
+| Folder | What it holds | Used by | In git |
+| --- | --- | --- | --- |
+| `raw` | Every scene, twice the on-screen size | the folders below | no |
+| `site` | The website's images and `screenshots.json` (sizes and marker positions) | `-PublishSite` | no |
+| `github` | The README's images | [README.md](../README.md) | yes |
+| `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art | uploaded by hand in Partner Center | no |
+| `social` | `website-card.png` (1200 x 630) and `github-preview.png` (1280 x 640) | uploaded by hand | no |
+
+## Script options
+
+| Option | What it does |
+| --- | --- |
+| `-Only summary,history` | Capture just those scenes, and the compositions that show them. |
+| `-PublishSite` | After a successful full run, copy `site` into the website repository. It commits nothing. |
+| `-SitePath <folder>` | The website repository, when it is not `..\OpenNetMeter-Site`. |
+| `-Describe` | Also print what each captured scene shows that a pin can point at. |
+| `-List` | Print the scenes and compositions, and stop. |
+| `-Open` | Open `index.html` when done. |
+
+## Release checklist
+
+1. Run the script. Look over `Resources\screenshots\index.html`.
+2. Commit `Resources\screenshots\github` with the release if `git status` shows changes there.
+3. Website: run the script with `-PublishSite`, then review, commit and deploy the website repository as usual. If the release added a control that the feature tour should explain, see [Markers](#markers-pins).
+4. Microsoft Store: in Partner Center, replace the listing's screenshots with `store\01-...png` onward, in that order. Only English is made for now.
+5. GitHub social preview (repository Settings, Social preview): upload `social\github-preview.png` when it has changed.
+6. If the tray menu, the widget inside the real taskbar or the notification changed, redo the [hand-made images](#hand-made-images).
+
+## Adding or changing an image
+
+Edit [shots.json](shots.json) and run the script. Comments and trailing commas are allowed in the file. A misspelled field stops the run with a message instead of being ignored.
+
+### A scene
+
+A scene is one state of the app, captured in one or both themes as `raw\<id>-<theme>.png`.
+
+```jsonc
+{
+  "id": "history",                       // also the file name
+  "title": "History tab, the last 30 days by download",
+  "themes": ["light", "dark"],
+  "for": ["site", "github"],             // copy it to these folders too; leave out for raw only
+  "state": { "tab": "history", "historyDays": 30, "sort": "Download" }
+}
+```
+
+| Scene field | Meaning |
+| --- | --- |
+| `view` | `main` (the main window, the default), `widget` (the floating mini widget), `taskbarWidget` (the mini widget as drawn in the taskbar, on a taskbar-coloured strip), `htmlReport` (the exported report, drawn by Edge), `manual` (a hand-made image). |
+| `themes` | `light`, `dark` or both. |
+| `for` | `site` and/or `github`. |
+| `scale` | Pixels per on-screen pixel for this scene, when the manifest's `scale` (2) is not enough. The Store's taskbar image uses 5. |
+| `pins` | The website's numbered markers; see below. |
+| `file` | For a `manual` view: the image, relative to this folder. `{theme}` stands for light or dark. |
+
+| `state` field | Meaning |
+| --- | --- |
+| `tab` | `summary`, `history` or `settings`. |
+| `size` | Window size `[width, height]` in on-screen pixels. The app's minimum is 800 x 580. For an HTML report it is the page size. |
+| `connected` | `false` shows the app with no network. |
+| `ticks` | Seconds of live traffic played before the capture (50 unless given). |
+| `recording`, `recordingSeconds` | `running`, `results` (the results dialog is open) or `last` (the "Last result" link shows), and how long it has been recording. |
+| `search` | Text typed in the tab's "Find process" box. |
+| `sort`, `sortDescending` | Column to sort by. Summary: `Name`, `CurrentDownload`, `CurrentUpload`, `TotalDownload`, `TotalUpload`. History: `Process`, `Download`, `Upload`. |
+| `about`, `confirmDelete` | The About dialog, or the "delete all data" confirmation, is open. |
+| `historyDays`, `historyProfile` | History and HTML report: how many days back, and which network. |
+| `scroll`, `fit` | Settings: how far down the page is scrolled (0 to 1), or `fit: true` to make the window as tall as the whole page. |
+| `settings` | Any of the app's settings that differ from a fresh install, by their names in [AppSettings.cs](../OpenNetMeter/Compat/Properties/AppSettings.cs), for example `{ "UsageLimitEnabled": true, "UsageLimitAmount": 60 }`. |
+| `vertical`, `taskbarThickness`, `margin` | Taskbar widget: a left or right taskbar, its thickness, and how much taskbar shows around the widget. |
+
+The manifest's own fields: `now` (the moment the demo world is frozen at; changing it changes every image), `culture` (date and number formats), `scale`, `adapter` (the demo network's name) and `logo`.
+
+### Markers (pins)
+
+The website's feature tour draws numbered markers on its images. Their text is in the website (`app\features\page.tsx`, the `...Legend` lists); where they sit comes from here, so they follow the controls when the layout changes.
+
+```jsonc
+"pins": [
+  { "n": 1, "on": "text:Summary" },                                   // just left of that text
+  { "n": 3, "on": "text:Connected*", "at": [1, 0.5], "offset": [18, 0] },  // just right of it
+  { "n": 12, "on": "type:SpeedChart", "at": [0.4, 0.12], "offset": [0, 0] },
+  { "n": 5, "x": 88.5, "y": 38.7 }                                     // a fixed place, in percent
+]
+```
+
+- `on` names the control: `text:` (what it shows; `Connected*`, `*Stop` and `*of*` match a start, an end and a part, for texts that hold data), `name:` (its `x:Name`) or `type:` (its class). When several match, `#2` at the end picks the second in reading order.
+- `at` is where on the control, as fractions of its width and height (`[0, 0.5]` unless given). `offset` moves from there in on-screen pixels (`[-18, 0]` unless given).
+- Run the script with `-Only <scene> -Describe` to list everything a scene shows that `on` can name.
+- An HTML report or a hand-made image has no controls, so its pins are fixed `x` and `y`.
+- A pin whose control is gone stops the run and says which one.
+
+To explain a new control on the website: add a pin with the next number here, add the legend entry with the same number in the website's `page.tsx`, and run with `-PublishSite`.
+
+### A composition
+
+A composition puts captured images on the brand background with a headline. Its `id` is also its file: `store/01-summary` becomes `store\01-summary.png`.
+
+```jsonc
+{
+  "id": "store/01-summary", "size": [1920, 1080], "layout": "side", "shots": ["summary-light"],
+  "headline": "See what is using your internet",
+  "text": "Live download and upload speed, and how much data each app has used, updated every second."
+}
+```
+
+`layout` is `side` (text left, one image right), `stack` (text on top, images under it) or `logo` (logo and name, for Store art). `shots` are raw images as `<scene id>-<theme>`. An image is never drawn larger than its own pixels; when a small scene should fill the picture, give that scene a larger `scale`.
+
+The Store accepts PNG screenshots of at least 1366 x 768 and shows them in the order uploaded. The poster (720 x 1080) and box art (1080 x 1080) are optional Store logos; the logo's largest drawing is 256 pixels, which is why they are not made at the larger sizes the Store also accepts.
+
+### Hand-made images
+
+Three things are drawn by Windows, not by the app, so the tool cannot render them: the tray menu, the mini widget inside the real taskbar, and the usage-limit notification. They are captured by hand and kept in `screenshots\manual`, and from there they go through the same pipeline as the rest.
+
+1. Capture a tight region with Win+Shift+S. Crop out the clock, other tray icons and pinned apps.
+2. Save it as `screenshots\manual\<id>-<theme>.png`.
+3. Add a scene with `"view": "manual"` and `"file": "manual/<id>-{theme}.png"` (see `tray-menu` in shots.json).
+
+`tray-menu-light.png` there is the image the website already used.
+
+## The demo data
+
+Process names, daily amounts and the live traffic are in [DemoData.cs](../tools/OpenNetMeter.Screenshots/DemoData.cs). They are generated from a fixed seed, so they are the same on every run and every PC. Process icons are neutral letter tiles, not the real apps' logos, so the images carry nobody's trademark.
+
+## When code is needed
+
+Most changes are a manifest edit. These need a developer or an agent in [tools\OpenNetMeter.Screenshots](../tools/OpenNetMeter.Screenshots):
+
+- A scene needs a state the `state` fields cannot express (a new dialog, a new tab). Add a field to `SceneState` in `Manifest.cs` and act on it in `SceneRunner.cs`; it is usually under ten lines.
+- Different demo processes or traffic: `DemoData.cs`.
+- A new composition layout: `Composer.cs`.
+- A new destination folder: `Manifest.Destinations` and `Outputs.cs`.
+
+The tool reaches into the app through a few internal hooks that exist only for it: `AppClock` (frozen time), `Global.DataDirectoryOverride` (a throwaway data folder) and `EventLogger.Redirect`. When the app's startup or view models change shape, the tool may stop compiling; the script then fails at its build step.
+
+## Troubleshooting
+
+- **A scene FAILED.** The message names the scene. A pin that matches nothing is the usual cause after a UI change: run `-Only <scene> -Describe` and fix its `on`.
+- **The HTML report scene fails.** It needs Microsoft Edge or Chrome. Set the `ONM_SCREENSHOT_BROWSER` environment variable to the browser's path when it is not found. A browser update can change this one image by a few pixels.
+- **Every image changed.** `now`, `scale` or the demo data changed, or the fonts differ: the images are made on Windows with Segoe UI.
+- **"app error" lines at the end.** The app logged an error while a scene played. The run counts as failed so that a broken screen is not published.

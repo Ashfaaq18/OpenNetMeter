@@ -1,0 +1,290 @@
+{
+  // The product screenshots. Run scripts\capture-screenshots.ps1 to make them; README.md in this folder explains
+  // every field. Add a feature's screenshot by adding a scene here.
+  "culture": "en-US",
+  "now": "2026-12-10T19:42:00",
+  "scale": 2,
+  "adapter": "Wi-Fi(Maple-5G)",
+
+  // "for" says where a scene's images go besides raw: "site" (opennetmeter.com) and "github" (the README).
+  // "pins" are the numbered markers of the website's feature tour; its text for each number is in the site's
+  // app/features/page.tsx.
+  "scenes": [
+    {
+      "id": "summary",
+      "title": "Summary tab with a recording running",
+      "themes": ["light", "dark"],
+      "for": ["site", "github"],
+      "state": { "tab": "summary", "recording": "running" },
+      "pins": [
+        { "n": 1, "on": "text:Summary" },
+        { "n": 2, "on": "text:About" },
+        { "n": 3, "on": "text:Connected*", "at": [1, 0.5], "offset": [18, 0] },
+        { "n": 4, "on": "text:Current Session", "at": [1, 0.5], "offset": [18, 0] },
+        { "n": 5, "on": "text:Usage From", "at": [1, 0.5], "offset": [18, 0] },
+        { "n": 6, "on": "text:Weekly Trend", "at": [1, 0.5], "offset": [18, 0] },
+        { "n": 7, "on": "text:W", "at": [0.5, 0], "offset": [0, -34] },
+        { "n": 8, "on": "text:Active Processes", "at": [1, 0.5], "offset": [18, 0] },
+        { "n": 9, "on": "text:*Stop", "at": [1, 0], "offset": [10, -8] },
+        { "n": 10, "on": "type:SortIndicatorControl#2", "at": [0.5, 0], "offset": [0, -14] },
+        { "n": 11, "on": "text:Name", "at": [0, 1], "offset": [-12, 20] },
+        { "n": 12, "on": "type:SpeedChart", "at": [0.4, 0.12], "offset": [0, 0] }
+      ]
+    },
+    {
+      "id": "summary-search",
+      "title": "Summary tab, finding a process",
+      "themes": ["light"],
+      "state": { "tab": "summary", "search": "co" }
+    },
+    {
+      "id": "recording",
+      "title": "Results of a stopped recording",
+      "themes": ["light", "dark"],
+      "for": ["site"],
+      "state": { "tab": "summary", "recording": "results", "recordingSeconds": 34 },
+      "pins": [
+        { "n": 1, "on": "text:*→*" },
+        { "n": 2, "on": "text:↓*" },
+        { "n": 3, "on": "text:Process" },
+        { "n": 4, "on": "text:Export", "offset": [-40, 0] },
+        { "n": 5, "on": "text:Last result", "at": [0.5, 1], "offset": [0, 14] }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "History tab, the last 30 days by download",
+      "themes": ["light", "dark"],
+      "for": ["site", "github"],
+      "state": { "tab": "history", "historyDays": 30, "sort": "Download" },
+      "pins": [
+        { "n": 1, "on": "text:Usage of" },
+        { "n": 2, "on": "text:From" },
+        { "n": 3, "on": "text:Filter", "at": [0, 0], "offset": [-20, -12] },
+        { "n": 4, "on": "text:Export", "at": [1, 0], "offset": [20, -12] },
+        { "n": 5, "on": "text:Last filtered" },
+        { "n": 6, "on": "text:Data Received" },
+        { "n": 7, "on": "text:Total", "offset": [60, 0] }
+      ]
+    },
+    {
+      "id": "history-search",
+      "title": "History tab, finding a process",
+      "themes": ["light"],
+      "state": { "tab": "history", "search": "s" }
+    },
+    {
+      "id": "html-report",
+      "title": "HTML report exported from History",
+      "view": "htmlReport",
+      "themes": ["light", "dark"],
+      "for": ["site"],
+      "state": { "historyDays": 30, "size": [1000, 860] },
+      // A browser draws this image, so the markers are fixed places (percent of width and height).
+      "pins": [
+        { "n": 1, "x": 18.4, "y": 14.5 },
+        { "n": 2, "x": 60.2, "y": 14.5 },
+        { "n": 3, "x": 11.3, "y": 28.1 },
+        { "n": 4, "x": 10.5, "y": 42.6 },
+        { "n": 5, "x": 88.5, "y": 38.7 }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings tab, the whole page, with a floating mini widget",
+      "themes": ["light", "dark"],
+      "for": ["site"],
+      "state": { "tab": "settings", "size": [800, 760], "fit": true, "settings": { "MiniWidgetPlacement": 0 } },
+      "pins": [
+        { "n": 1, "on": "text:Start on Windows startup" },
+        { "n": 2, "on": "text:Minimize to tray on start" },
+        { "n": 3, "on": "text:Dark mode" },
+        { "n": 4, "on": "text:Show mini widget" },
+        { "n": 5, "on": "text:Transparency" },
+        { "n": 6, "on": "text:Widget total" },
+        { "n": 7, "on": "text:Network adapter" },
+        { "n": 8, "on": "text:Networks to monitor" },
+        { "n": 9, "on": "text:Speed format" },
+        { "n": 10, "on": "text:History retention" },
+        { "n": 11, "on": "text:Export usage data" },
+        { "n": 12, "on": "text:Delete usage history" },
+        { "n": 13, "on": "text:Check for updates", "offset": [-56, 0] }
+      ]
+    },
+    {
+      "id": "settings-taskbar",
+      "title": "Settings tab as a fresh install shows it (mini widget in the taskbar)",
+      "themes": ["light"],
+      "state": { "tab": "settings", "size": [800, 760] }
+    },
+    {
+      "id": "usage-limit",
+      "title": "Usage limit settings, with the early warning showing",
+      "themes": ["light", "dark"],
+      "for": ["github"],
+      "state": {
+        "tab": "settings", "size": [800, 760], "scroll": 1,
+        "settings": {
+          "UsageLimitEnabled": true, "UsageLimitProfile": "Wi-Fi(Maple-5G)",
+          "UsageLimitAmount": 60, "UsageLimitUnit": 1, "UsageLimitPeriod": 1, "UsageLimitResetDay": 1,
+          "UsageLimitWarningEnabled": true, "UsageLimitWarningPercent": 80
+        }
+      }
+    },
+    {
+      "id": "usage-limit-reached",
+      "title": "Summary tab once the usage limit is reached",
+      "themes": ["light"],
+      "state": {
+        "tab": "summary",
+        "settings": {
+          "UsageLimitEnabled": true, "UsageLimitProfile": "Wi-Fi(Maple-5G)",
+          "UsageLimitAmount": 50, "UsageLimitUnit": 1, "UsageLimitPeriod": 1, "UsageLimitResetDay": 1
+        }
+      }
+    },
+    {
+      "id": "about",
+      "title": "About dialog",
+      "themes": ["light"],
+      "state": { "tab": "summary", "about": true }
+    },
+    {
+      "id": "widget",
+      "title": "Mini widget, floating",
+      "view": "widget",
+      "themes": ["light", "dark"],
+      "for": ["site"],
+      "state": { "settings": { "MiniWidgetPlacement": 0 } },
+      "pins": [
+        { "n": 1, "on": "text:↓", "at": [0.5, 0], "offset": [0, 0] },
+        { "n": 2, "on": "text:↑", "at": [0.5, 0], "offset": [0, 0] },
+        { "n": 3, "on": "text:Total:#1", "at": [0.5, 0.7], "offset": [0, 0] },
+        { "n": 4, "on": "type:ToggleButton", "at": [0.5, 1], "offset": [0, 8] }
+      ]
+    },
+    {
+      "id": "widget-usage-from",
+      "title": "Mini widget counting usage since a date",
+      "view": "widget",
+      "themes": ["light"],
+      "state": { "settings": { "MiniWidgetPlacement": 0, "MiniWidgetTotalMode": 1, "MiniWidgetUsageFromDate": "2026-12-01" } }
+    },
+    {
+      "id": "widget-limit-warning",
+      "title": "Mini widget with the usage limit's early warning (amber border)",
+      "view": "widget",
+      "themes": ["dark"],
+      "state": {
+        "settings": {
+          "MiniWidgetPlacement": 0,
+          "UsageLimitEnabled": true, "UsageLimitProfile": "Wi-Fi(Maple-5G)",
+          "UsageLimitAmount": 60, "UsageLimitUnit": 1, "UsageLimitPeriod": 1, "UsageLimitResetDay": 1,
+          "UsageLimitWarningEnabled": true, "UsageLimitWarningPercent": 80
+        }
+      }
+    },
+    {
+      "id": "taskbar-widget",
+      "title": "Mini widget in the taskbar",
+      "view": "taskbarWidget",
+      "themes": ["dark", "light"],
+      "for": ["github"],
+      "state": { "margin": 24 }
+    },
+    {
+      "id": "taskbar-widget-speeds",
+      "title": "Mini widget in the taskbar, speeds only",
+      "view": "taskbarWidget",
+      "themes": ["dark"],
+      "state": { "margin": 24, "settings": { "MiniWidgetTaskbarTotals": false } }
+    },
+    {
+      "id": "taskbar-widget-vertical",
+      "title": "Mini widget in a vertical taskbar",
+      "view": "taskbarWidget",
+      "themes": ["dark"],
+      "state": { "margin": 24, "vertical": true, "taskbarThickness": 62 }
+    },
+    {
+      "id": "taskbar-widget-large",
+      "title": "Mini widget in the taskbar, captured large for the Store image",
+      "view": "taskbarWidget",
+      "themes": ["dark", "light"],
+      "scale": 5,
+      "state": { "margin": 60 }
+    },
+    {
+      // Windows draws the tray menu, so this one is made by hand; see "Hand-made images" in README.md.
+      "id": "tray-menu",
+      "title": "Tray icon and its right-click menu",
+      "view": "manual",
+      "file": "manual/tray-menu-{theme}.png",
+      "themes": ["light"],
+      "for": ["site"],
+      "pins": [
+        { "n": 1, "x": 7, "y": 93 },
+        { "n": 2, "x": 8, "y": 12 },
+        { "n": 3, "x": 8, "y": 30 },
+        { "n": 4, "x": 8, "y": 56 }
+      ]
+    }
+  ],
+
+  // Images put together from the ones above. The id is also the file: store/01-summary.png. English only for now.
+  // Store screenshots are 1920 x 1080 (the Store wants at least 1366 x 768); it shows them in this order.
+  "compositions": [
+    {
+      "id": "store/01-summary", "size": [1920, 1080], "layout": "side", "shots": ["summary-light"],
+      "headline": "See what is using your internet",
+      "text": "Live download and upload speed, and how much data each app has used, updated every second."
+    },
+    {
+      "id": "store/02-history", "size": [1920, 1080], "layout": "side", "shots": ["history-light"],
+      "headline": "Look back over any period",
+      "text": "Per-app totals for any date range and network. Keep 60 days, a year, or everything."
+    },
+    {
+      "id": "store/03-recording", "size": [1920, 1080], "layout": "side", "shots": ["recording-light"],
+      "headline": "Record a download, a game or a call",
+      "text": "Press Record, then Stop, and see exactly what each app used in between."
+    },
+    {
+      "id": "store/04-usage-limit", "size": [1920, 1080], "layout": "side", "shots": ["usage-limit-light"],
+      "headline": "Set a data limit",
+      "text": "A daily or monthly limit for a network, with a notification when you reach it and an optional early warning."
+    },
+    {
+      "id": "store/05-taskbar-widget", "size": [1920, 1080], "layout": "stack",
+      "shots": ["taskbar-widget-large-dark", "taskbar-widget-large-light"],
+      "headline": "Live speeds in your taskbar",
+      "text": "The mini widget sits inside the taskbar on any screen edge, or floats anywhere as a small window."
+    },
+    {
+      "id": "store/06-report", "size": [1920, 1080], "layout": "side", "shots": ["html-report-light"],
+      "headline": "Export and share",
+      "text": "Save your usage as CSV, JSON, or a single offline HTML report."
+    },
+    {
+      "id": "store/07-dark-mode", "size": [1920, 1080], "layout": "side", "shots": ["summary-dark"],
+      "headline": "Light and dark",
+      "text": "Switch the whole app between light and dark in Settings."
+    },
+
+    // Store art (Partner Center, Store listing, "Store logos"): 9:16 poster art and 1:1 box art.
+    { "id": "store/art/poster-720x1080", "size": [720, 1080], "layout": "logo", "headline": "Network and data usage monitor" },
+    { "id": "store/art/box-1080x1080", "size": [1080, 1080], "layout": "logo", "headline": "Network and data usage monitor" },
+
+    // The card shown when a link is shared: 1200 x 630 for the website, 1280 x 640 for GitHub's social preview.
+    {
+      "id": "social/website-card", "size": [1200, 630], "layout": "side", "shots": ["summary-light"],
+      "headline": "Network and data usage monitor for Windows",
+      "text": "Free and open source."
+    },
+    {
+      "id": "social/github-preview", "size": [1280, 640], "layout": "side", "shots": ["summary-light"],
+      "headline": "Network and data usage monitor for Windows",
+      "text": "Free and open source."
+    }
+  ]
+}
