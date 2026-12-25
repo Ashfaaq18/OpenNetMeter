@@ -16,6 +16,8 @@ compare link, so leave those out here.
 
 ### Fixes
 - OpenNetMeter no longer closes by itself three days after you sign in when it starts with Windows. Existing installs are repaired automatically the next time the app starts, thanks to @twzchi
+- Traffic is now counted on every address of your network adapter. Before, OpenNetMeter recognised one IPv4 and one IPv6 address per adapter, so traffic that used another one was missed. This matters mostly on IPv6 networks, where an adapter has several addresses
+- Device discovery on your local network (multicast and broadcast traffic) now counts as Private, not Public, under "Monitor these networks"
 
 ### Improvements
 - Summary's Active Processes list is now ordered by live speed, so whatever is using the network right now is at the top. Clicking a column header still sorts by that column, thanks to @twzchi

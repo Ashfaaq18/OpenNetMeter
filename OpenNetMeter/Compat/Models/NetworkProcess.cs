@@ -24,10 +24,6 @@ namespace OpenNetMeter.Models
         private const int OneSec = 1000;
         private const int DebounceDelayMs = 300; // Delay before processing network change events
 
-        // Default IP values indicating "not connected"
-        private static readonly byte[] DefaultIPv4 = { 0, 0, 0, 0 };
-        private static readonly byte[] DefaultIPv6 = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-
         //---------- Network State ------------//
 
         /// <summary>
@@ -37,16 +33,15 @@ namespace OpenNetMeter.Models
         private sealed record NetworkSnapshot(
             string AdapterName,  // Display name, includes SSID for Wi-Fi
             string AdapterId,    // GUID for the adapter
-            byte[] IPv4,         // Assigned IPv4 address bytes
-            byte[] IPv6          // Assigned IPv6 address bytes
+            LocalAddresses Addresses // Every address of the adapter (the packet filter)
         );
 
-        // Lock for thread-safe access to local IP addresses
+        // Guards the adapter's identity (id, name and addresses), which changes as one
         private readonly object stateLock = new object();
 
-        // Currently assigned local IP addresses (used for packet filtering)
-        private byte[] localIPv4 = DefaultIPv4;
-        private byte[] localIPv6 = DefaultIPv6;
+        // The tracked adapter's addresses (used for packet filtering). Immutable and replaced as a whole, so the
+        // capture thread reads it without taking stateLock.
+        private volatile LocalAddresses localAddresses = LocalAddresses.None;
 
         // Serialises the one-second speed tick (which raises the traffic batch) against an adapter switch, so a
         // tick can never stage the new adapter's traffic into the old adapter's database buffer, or the other way
@@ -265,18 +260,14 @@ namespace OpenNetMeter.Models
 
             Debug.WriteLine($"{info.Adapter.Name} is up, IP: {(info.IPv4 != null ? new IPAddress(info.IPv4) : new IPAddress(info.IPv6!))}");
 
-            return new NetworkSnapshot(
-                name,
-                info.Adapter.Id,
-                info.IPv4 ?? DefaultIPv4,
-                info.IPv6 ?? DefaultIPv6
-            );
+            return new NetworkSnapshot(name, info.Adapter.Id, info.Addresses);
         }
 
         /// <summary>
-        /// An Up, non-loopback adapter together with the addresses collected from it.
+        /// An Up, non-loopback adapter together with the addresses collected from it: the usable IPv4 and IPv6
+        /// address that say it is connected (and key its SSID), and all of its addresses for the packet filter.
         /// </summary>
-        private sealed record UpAdapter(AdapterCandidate Candidate, NetworkInterface Adapter, byte[]? IPv4, byte[]? IPv6);
+        private sealed record UpAdapter(AdapterCandidate Candidate, NetworkInterface Adapter, byte[]? IPv4, byte[]? IPv6, LocalAddresses Addresses);
 
         /// <summary>
         /// Lists adapters that are Up and not Loopback, with their usable IPv4/IPv6 addresses.
@@ -302,6 +293,10 @@ namespace OpenNetMeter.Models
                     byte[]? ipv4 = null;
                     byte[]? ipv6 = null;
 
+                    // Every address goes into the packet filter: traffic from any of them crosses this adapter.
+                    // Only some of them say that the adapter is connected.
+                    var all = new List<(IPAddress Address, IPAddress? Mask)>();
+
                     // Extract assigned IP addresses
                     foreach (var unicast in props.UnicastAddresses)
                     {
@@ -309,15 +304,19 @@ namespace OpenNetMeter.Models
 
                         if (addr.AddressFamily == AddressFamily.InterNetwork)
                         {
+                            all.Add((addr, unicast.IPv4Mask));
+
                             // Skip unspecified and APIPA (169.254.x.x) addresses
                             var bytes = addr.GetAddressBytes();
                             if (NetworkAdapterSelector.IsUsableIPv4(bytes))
                                 ipv4 = bytes;
                         }
-                        else if (addr.AddressFamily == AddressFamily.InterNetworkV6
-                                 && !addr.IsIPv6LinkLocal) // Skip link-local (fe80::) addresses
+                        else if (addr.AddressFamily == AddressFamily.InterNetworkV6)
                         {
-                            ipv6 = addr.GetAddressBytes();
+                            all.Add((addr, null));
+
+                            if (!addr.IsIPv6LinkLocal) // Skip link-local (fe80::) addresses
+                                ipv6 = addr.GetAddressBytes();
                         }
                     }
 
@@ -328,7 +327,7 @@ namespace OpenNetMeter.Models
                         HasGateway: props.GatewayAddresses.Count > 0,
                         HasAddress: ipv4 != null || ipv6 != null);
 
-                    result.Add(new UpAdapter(candidate, adapter, ipv4, ipv6));
+                    result.Add(new UpAdapter(candidate, adapter, ipv4, ipv6, LocalAddresses.From(all)));
                 }
                 catch (Exception ex)
                 {
@@ -583,11 +582,7 @@ namespace OpenNetMeter.Models
 
         private bool HasSnapshotAddressChanged(NetworkSnapshot snapshot)
         {
-            lock (stateLock)
-            {
-                return !localIPv4.AsSpan().SequenceEqual(snapshot.IPv4) ||
-                       !localIPv6.AsSpan().SequenceEqual(snapshot.IPv6);
-            }
+            return !localAddresses.Equals(snapshot.Addresses);
         }
 
         /// <summary>
@@ -600,8 +595,7 @@ namespace OpenNetMeter.Models
             // One critical section: the packet filter and the adapter's identity change together.
             lock (stateLock)
             {
-                localIPv4 = snapshot.IPv4;
-                localIPv6 = snapshot.IPv6;
+                localAddresses = snapshot.Addresses;
                 currentAdapterId = snapshot.AdapterId;
                 AdapterName = snapshot.AdapterName;
             }
@@ -1314,7 +1308,7 @@ namespace OpenNetMeter.Models
 
         /// <summary>
         /// Processes a single network packet captured by ETW.
-        /// Filters packets to only count those involving our local IP,
+        /// Filters packets to only count those involving one of the adapter's addresses,
         /// then records to the appropriate buffer based on direction.
         /// </summary>
         /// <param name="src">Source IP address</param>
@@ -1324,18 +1318,14 @@ namespace OpenNetMeter.Models
         /// <param name="isRecv">True for download, false for upload</param>
         private void ProcessPacket(IPAddress src, IPAddress dest, int size, string processName, bool isRecv)
         {
-            // Get current local IP for this address family
-            byte[] localIp;
-            lock (stateLock)
-            {
-                localIp = src.AddressFamily == AddressFamily.InterNetwork ? localIPv4 : localIPv6;
-            }
+            // One read: the set is immutable, so both lookups and the filter below see the same adapter.
+            var local = localAddresses;
 
-            // Compare source/destination against the local IP without allocating
+            // Compare source/destination against the adapter's addresses without allocating
             // byte arrays for every packet. During sustained high-throughput
             // copies this significantly reduces GC pressure.
-            bool isSrc = MatchesLocalIp(src, localIp);
-            bool isDest = MatchesLocalIp(dest, localIp);
+            bool isSrc = local.Contains(src);
+            bool isDest = local.Contains(dest);
 
             // XOR: exactly one should match (either we sent it or received it)
             // If both match (loopback) or neither match (other adapter), skip
@@ -1343,7 +1333,7 @@ namespace OpenNetMeter.Models
                 return;
 
             // Apply network type filter (private/public/both)
-            if (!ShouldProcessByNetworkType(isSrc, src, dest))
+            if (!ShouldProcessByNetworkType(isSrc, src, dest, local))
                 return;
 
             // Record the packet to appropriate counter and buffer
@@ -1359,16 +1349,17 @@ namespace OpenNetMeter.Models
         /// <param name="isLocalSrc">True if local IP is the source (upload), false if destination (download)</param>
         /// <param name="src">Source IP</param>
         /// <param name="dest">Destination IP</param>
+        /// <param name="local">The adapter's addresses the packet was matched against</param>
         /// <returns>True if packet should be counted</returns>
-        private bool ShouldProcessByNetworkType(bool isLocalSrc, IPAddress src, IPAddress dest)
+        private static bool ShouldProcessByNetworkType(bool isLocalSrc, IPAddress src, IPAddress dest, LocalAddresses local)
         {
             // Remote IP is the one that isn't ours
             var remoteIp = isLocalSrc ? dest : src;
 
             return SettingsManager.Current.NetworkType switch
             {
-                0 => IsPrivateIP(remoteIp),   // Private only (LAN traffic)
-                1 => !IsPrivateIP(remoteIp),  // Public only (internet traffic)
+                0 => IsPrivateIP(remoteIp, local),   // Private only (LAN traffic)
+                1 => !IsPrivateIP(remoteIp, local),  // Public only (internet traffic)
                 2 => true,                     // Both
                 _ => false
             };
@@ -1423,27 +1414,18 @@ namespace OpenNetMeter.Models
         //---------- IP Classification ------------//
 
         /// <summary>
-        /// Compares an IP address to the cached local IP bytes without allocating
-        /// a new byte array. Uses a stack-allocated span as temporary storage.
-        /// </summary>
-        private static bool MatchesLocalIp(IPAddress ip, byte[] localIpBytes)
-        {
-            Span<byte> temp = stackalloc byte[16];
-            if (!ip.TryWriteBytes(temp.Slice(0, localIpBytes.Length), out _))
-                return false;
-
-            return temp.Slice(0, localIpBytes.Length).SequenceEqual(localIpBytes.AsSpan());
-        }
-
-        /// <summary>
-        /// Determines if an IP address is in a private (non-routable) range.
+        /// Determines if the other end of a packet is on the local network rather than the internet.
         /// Used for filtering traffic by network type (LAN vs internet).
         /// 
-        /// Private ranges:
+        /// Local:
         /// - IPv4: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16
         /// - IPv6: Link-local (fe80::), site-local, unique-local (fc00::/7)
+        /// - Multicast and broadcast (device discovery and the like): it is sent to the local network, whatever
+        ///   the address looks like
         /// </summary>
-        private bool IsPrivateIP(IPAddress ip)
+        /// <param name="ip">The address that isn't ours</param>
+        /// <param name="local">The adapter's addresses, which know its subnets' broadcast addresses</param>
+        internal static bool IsPrivateIP(IPAddress ip, LocalAddresses local)
         {
             // Handle IPv4-mapped IPv6 addresses (::ffff:x.x.x.x)
             if (ip.IsIPv4MappedToIPv6)
@@ -1459,7 +1441,9 @@ namespace OpenNetMeter.Models
                 return bytes[0] == 10 ||                                        // 10.0.0.0/8 (Class A)
                        (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) || // 172.16.0.0/12 (Class B)
                        (bytes[0] == 192 && bytes[1] == 168) ||                  // 192.168.0.0/16 (Class C)
-                       (bytes[0] == 169 && bytes[1] == 254);                    // 169.254.0.0/16 (link-local/APIPA)
+                       (bytes[0] == 169 && bytes[1] == 254) ||                  // 169.254.0.0/16 (link-local/APIPA)
+                       (bytes[0] >= 224 && bytes[0] <= 239) ||                  // 224.0.0.0/4 (multicast)
+                       local.IsBroadcast(ip);                                   // 255.255.255.255 or the subnet's own
             }
 
             if (ip.AddressFamily == AddressFamily.InterNetworkV6)
@@ -1468,7 +1452,8 @@ namespace OpenNetMeter.Models
 #if NET6_0_OR_GREATER
                        ip.IsIPv6UniqueLocal ||   // fc00::/7 (only available in .NET 6+)
 #endif
-                       ip.IsIPv6SiteLocal;       // fec0::/10 (deprecated but still checked)
+                       ip.IsIPv6SiteLocal ||     // fec0::/10 (deprecated but still checked)
+                       ip.IsIPv6Multicast;       // ff00::/8
             }
 
             return false;

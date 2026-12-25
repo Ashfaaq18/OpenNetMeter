@@ -9,11 +9,20 @@ namespace OpenNetMeter.Models
     // Test-only helpers kept internal to avoid exposing implementation details publicly.
     public partial class NetworkProcess
     {
+        // All-zero bytes mean "no address of that version", as an adapter without one has.
         internal void TestSetLocalIPs(byte[] ipv4, byte[] ipv6)
         {
-            localIPv4 = ipv4;
-            localIPv6 = ipv6;
+            localAddresses = LocalAddresses.From(new IPAddress(ipv4), new IPAddress(ipv6));
         }
+
+        // An adapter with several addresses, or with a known subnet (see LocalAddresses.From).
+        internal void TestSetLocalAddresses(LocalAddresses addresses)
+        {
+            localAddresses = addresses;
+        }
+
+        // The addresses packets are matched against right now.
+        internal LocalAddresses TestLocalAddresses => localAddresses;
 
         internal void TestSetNetworkOnline(string isNetworkOnline, string adapterId = "")
         {
@@ -56,13 +65,13 @@ namespace OpenNetMeter.Models
         // Makes the process track an adapter the way HandleNetworkChange does after finding one.
         internal void TestApplySnapshot(string adapterName, string adapterId, byte[] ipv4, byte[] ipv6)
         {
-            ApplySnapshot(new NetworkSnapshot(adapterName, adapterId, ipv4, ipv6));
+            ApplySnapshot(new NetworkSnapshot(adapterName, adapterId, LocalAddresses.From(new IPAddress(ipv4), new IPAddress(ipv6))));
         }
 
         // The "different adapter" branch of HandleNetworkChange, with the snapshot supplied instead of read from the system.
         internal void TestSwitchAdapter(string adapterName, string adapterId, byte[] ipv4, byte[] ipv6)
         {
-            SwitchAdapter(new NetworkSnapshot(adapterName, adapterId, ipv4, ipv6));
+            SwitchAdapter(new NetworkSnapshot(adapterName, adapterId, LocalAddresses.From(new IPAddress(ipv4), new IPAddress(ipv6))));
         }
 
         // One run of the one-second speed tick, including the capture health check.
