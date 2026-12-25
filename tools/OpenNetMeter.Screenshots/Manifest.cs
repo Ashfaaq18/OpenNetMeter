@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace OpenNetMeter.Screenshots;
 
-/// <summary>screenshots/shots.json: what to capture. See screenshots/README.md for every field.</summary>
+/// <summary>tools/OpenNetMeter.Screenshots/shots.json: what to capture. See tools/OpenNetMeter.Screenshots/README.md for every field.</summary>
 internal sealed class Manifest
 {
     /// <summary>Windows region used for dates and numbers (the app's texts are English).</summary>
@@ -19,7 +19,7 @@ internal sealed class Manifest
     public string Adapter { get; set; } = DemoData.WifiAdapter;
 
     /// <summary>The logo the compositions show, relative to the manifest. Its 256 pixels are the largest there is.</summary>
-    public string Logo { get; set; } = "../Installer/Msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png";
+    public string Logo { get; set; } = "../../Installer/Msix/Assets/Square44x44Logo.targetsize-256_altform-unplated.png";
 
     public List<Scene> Scenes { get; set; } = [];
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Renders the app's real views off screen, with demo data, into the product screenshots.
-       Run it through scripts\capture-screenshots.ps1; see screenshots\README.md. Not shipped with the app. -->
+       Run it through tools\OpenNetMeter.Screenshots\capture-screenshots.ps1; see README.md in this folder. Not shipped with the app. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <!-- Same as the app, which this references. -->

@@ -80,7 +80,7 @@ internal sealed class SceneRunner(Manifest manifest, string manifestDirectory, A
     {
         var source = Path.GetFullPath(Path.Combine(manifestDirectory, scene.File!.Replace("{theme}", theme)));
         if (!File.Exists(source))
-            throw new FileNotFoundException($"Scene \"{scene.Id}\" is a hand-made image, and {source} doesn't exist. See \"Hand-made images\" in screenshots/README.md.");
+            throw new FileNotFoundException($"Scene \"{scene.Id}\" is a hand-made image, and {source} doesn't exist. See \"Hand-made images\" in tools/OpenNetMeter.Screenshots/README.md.");
 
         PixelSize size;
         using (var bitmap = new Bitmap(source))

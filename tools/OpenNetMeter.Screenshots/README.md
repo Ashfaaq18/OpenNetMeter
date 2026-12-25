@@ -3,12 +3,12 @@
 Every product image of OpenNetMeter (website, README, Microsoft Store, social cards) is made by one command from one file:
 
 ```
-powershell -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1
+powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1
 ```
 
 It draws the app's real views off screen, over demo data, as [shots.json](shots.json) describes. No window opens, no administrator rights are needed, and your own settings and usage data are not read or written. A run takes about a minute. Running it again without changing anything rewrites no file, so `git status` shows only real changes.
 
-To hand this job to someone (or to an AI agent), give them this file. It is the whole procedure.
+To hand this job to someone (or to an AI agent), give them this file. It is the whole procedure, and everything it names is in this folder: the script, `shots.json`, the hand-made images in `manual`, and the tool's code.
 
 ## What comes out
 
@@ -18,7 +18,7 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 | --- | --- | --- | --- |
 | `raw` | Every scene, twice the on-screen size | the folders below | no |
 | `site` | The website's images and `screenshots.json` (sizes and marker positions) | `-PublishSite` | no |
-| `github` | The README's images | [README.md](../README.md), from the release they picture (see [README images](#readme-images)) | from that release |
+| `github` | The README's images | [README.md](../../README.md), from the release they picture (see [README images](#readme-images)) | from that release |
 | `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art | uploaded by hand in Partner Center | no |
 | `social` | `website-card.png` (1200 x 630) and `github-preview.png` (1280 x 640) | uploaded by hand | no |
 
@@ -46,7 +46,7 @@ The images show the app as it is in the source, so they must not reach the READM
 
 ## README images
 
-The README does not show the images yet, and they are not in git: they picture 0.17.0, which is not released. Until then `git status` lists `Resources/screenshots/` as untracked; leave it uncommitted. With the release, commit `Resources\screenshots\github` and put this under `## Usage/Examples` in [README.md](../README.md), above the link to the feature tour:
+The README does not show the images yet, and they are not in git: they picture 0.17.0, which is not released. Until then `git status` lists `Resources/screenshots/` as untracked; leave it uncommitted. With the release, commit `Resources\screenshots\github` and put this under `## Usage/Examples` in [README.md](../../README.md), above the link to the feature tour:
 
 ```html
 <picture>
@@ -107,7 +107,7 @@ A scene is one state of the app, captured in one or both themes as `raw\<id>-<th
 | `about`, `confirmDelete` | The About dialog, or the "delete all data" confirmation, is open. |
 | `historyDays`, `historyProfile` | History and HTML report: how many days back, and which network. |
 | `scroll`, `fit` | Settings: how far down the page is scrolled (0 to 1), or `fit: true` to make the window as tall as the whole page. |
-| `settings` | Any of the app's settings that differ from a fresh install, by their names in [AppSettings.cs](../OpenNetMeter/Compat/Properties/AppSettings.cs), for example `{ "UsageLimitEnabled": true, "UsageLimitAmount": 60 }`. |
+| `settings` | Any of the app's settings that differ from a fresh install, by their names in [AppSettings.cs](../../OpenNetMeter/Compat/Properties/AppSettings.cs), for example `{ "UsageLimitEnabled": true, "UsageLimitAmount": 60 }`. |
 | `vertical`, `taskbarThickness`, `margin` | Taskbar widget: a left or right taskbar, its thickness, and how much taskbar shows around the widget. |
 
 The manifest's own fields: `now` (the moment the demo world is frozen at; changing it changes every image), `culture` (date and number formats), `scale`, `adapter` (the demo network's name) and `logo`.
@@ -151,21 +151,21 @@ The Store accepts PNG screenshots of at least 1366 x 768 and shows them in the o
 
 ### Hand-made images
 
-Three things are drawn by Windows, not by the app, so the tool cannot render them: the tray menu, the mini widget inside the real taskbar, and the usage-limit notification. They are captured by hand and kept in `screenshots\manual`, and from there they go through the same pipeline as the rest.
+Three things are drawn by Windows, not by the app, so the tool cannot render them: the tray menu, the mini widget inside the real taskbar, and the usage-limit notification. They are captured by hand and kept in [manual](manual), and from there they go through the same pipeline as the rest.
 
 1. Capture a tight region with Win+Shift+S. Crop out the clock, other tray icons and pinned apps.
-2. Save it as `screenshots\manual\<id>-<theme>.png`.
+2. Save it as `tools\OpenNetMeter.Screenshots\manual\<id>-<theme>.png`.
 3. Add a scene with `"view": "manual"` and `"file": "manual/<id>-{theme}.png"` (see `tray-menu` in shots.json).
 
 `tray-menu-light.png` there is the image the website already used.
 
 ## The demo data
 
-Process names, daily amounts and the live traffic are in [DemoData.cs](../tools/OpenNetMeter.Screenshots/DemoData.cs). They are generated from a fixed seed, so they are the same on every run and every PC. Process icons are neutral letter tiles, not the real apps' logos, so the images carry nobody's trademark.
+Process names, daily amounts and the live traffic are in [DemoData.cs](DemoData.cs). They are generated from a fixed seed, so they are the same on every run and every PC. Process icons are neutral letter tiles, not the real apps' logos, so the images carry nobody's trademark.
 
 ## When code is needed
 
-Most changes are a manifest edit. These need a developer or an agent in [tools\OpenNetMeter.Screenshots](../tools/OpenNetMeter.Screenshots):
+Most changes are a manifest edit. These need a developer or an agent in this folder:
 
 - A scene needs a state the `state` fields cannot express (a new dialog, a new tab). Add a field to `SceneState` in `Manifest.cs` and act on it in `SceneRunner.cs`; it is usually under ten lines.
 - Different demo processes or traffic: `DemoData.cs`.

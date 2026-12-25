@@ -12,7 +12,7 @@ namespace OpenNetMeter.Screenshots;
 /// <summary>
 /// Renders the product screenshots: the app's real views, off screen, over demo data. No window appears, nothing
 /// of the user's own data or settings is read or written, and administrator rights are not needed.
-/// Usage: see scripts/capture-screenshots.ps1 and screenshots/README.md.
+/// Usage: see tools/OpenNetMeter.Screenshots/capture-screenshots.ps1 and tools/OpenNetMeter.Screenshots/README.md.
 /// </summary>
 internal static class Program
 {
@@ -20,7 +20,7 @@ internal static class Program
         """
         OpenNetMeter.Screenshots [--manifest <shots.json>] [--out <folder>] [--only <id>[,<id>...]] [--describe] [--list]
 
-          --manifest  The scene list. Default: screenshots/shots.json in the repository.
+          --manifest  The scene list. Default: tools/OpenNetMeter.Screenshots/shots.json in the repository.
           --out       Where the images go. Default: Resources/screenshots in the repository.
           --only      Capture just these scenes (ids from the manifest), and the compositions that show them.
           --describe  Also print what each captured scene shows that a pin can point at.
@@ -65,7 +65,7 @@ internal static class Program
         }
 
         var root = FindRepositoryRoot();
-        manifestPath ??= Path.Combine(root, "screenshots", "shots.json");
+        manifestPath ??= Path.Combine(root, "tools", "OpenNetMeter.Screenshots", "shots.json");
         outDirectory = Path.GetFullPath(outDirectory ?? Path.Combine(root, "Resources", "screenshots"));
         var manifest = Manifest.Load(manifestPath);
 

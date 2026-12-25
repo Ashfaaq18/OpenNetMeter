@@ -49,7 +49,7 @@ internal static class ContactSheet
 
             """);
         html.Append(CultureInfo.InvariantCulture,
-            $"<p class=\"note\">Made by <code>scripts\\capture-screenshots.ps1</code> from <code>screenshots\\shots.json</code>, with demo data frozen at {manifest.Now:yyyy-MM-dd HH:mm}. Captured images are shown at their size on screen; the files are {manifest.Scale:0.##} times that. A checked background is transparency. Orange numbers are the markers the website draws.</p>\n");
+            $"<p class=\"note\">Made by <code>tools\\OpenNetMeter.Screenshots\\capture-screenshots.ps1</code> from <code>shots.json</code> beside it, with demo data frozen at {manifest.Now:yyyy-MM-dd HH:mm}. Captured images are shown at their size on screen; the files are {manifest.Scale:0.##} times that. A checked background is transparency. Orange numbers are the markers the website draws.</p>\n");
 
         foreach (var scene in shots.GroupBy(s => s.SceneId))
         {

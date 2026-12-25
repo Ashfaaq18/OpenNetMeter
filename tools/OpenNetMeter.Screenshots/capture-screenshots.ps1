@@ -3,10 +3,10 @@
 Makes the product screenshots: for the website, the README, the Microsoft Store and social cards.
 
 .DESCRIPTION
-Builds and runs tools\OpenNetMeter.Screenshots, which draws the app's real views off screen over demo data, as
-screenshots\shots.json describes. No window opens, no administrator rights are needed, and your own settings and
+Builds and runs the tool in this folder, which draws the app's real views off screen over demo data, as
+shots.json here describes. No window opens, no administrator rights are needed, and your own settings and
 usage data are not touched. Everything lands in Resources\screenshots; open index.html there to look it over.
-The full guide is screenshots\README.md.
+The full guide is README.md in this folder.
 
 .PARAMETER Only
 Capture just these scenes (ids from shots.json) and the compositions that show them.
@@ -30,14 +30,14 @@ Open index.html (every image on one page) when done.
 Where the images go. Default: Resources\screenshots.
 
 .EXAMPLE
-powershell -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1
+powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1
 Everything.
 
 .EXAMPLE
-powershell -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1 -Only summary,history -Open
+powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1 -Only summary,history -Open
 
 .EXAMPLE
-powershell -ExecutionPolicy Bypass -File scripts\capture-screenshots.ps1 -PublishSite
+powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1 -PublishSite
 #>
 param(
     [string[]]$Only,
@@ -54,8 +54,9 @@ param(
 # Compatible with Windows PowerShell 5.1.
 $ErrorActionPreference = "Stop"
 
-$repoRoot = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $repoRoot "tools\OpenNetMeter.Screenshots\OpenNetMeter.Screenshots.csproj"
+# This script sits beside the tool, in tools\OpenNetMeter.Screenshots.
+$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$project = Join-Path $PSScriptRoot "OpenNetMeter.Screenshots.csproj"
 if (-not $OutputPath) { $OutputPath = Join-Path $repoRoot "Resources\screenshots" }
 if (-not $SitePath) { $SitePath = Join-Path (Split-Path -Parent $repoRoot) "OpenNetMeter-Site" }
 

@@ -1,5 +1,5 @@
 {
-  // The product screenshots. Run scripts\capture-screenshots.ps1 to make them; README.md in this folder explains
+  // The product screenshots. Run capture-screenshots.ps1 in this folder to make them; README.md here explains
   // every field. Add a feature's screenshot by adding a scene here.
   "culture": "en-US",
   "now": "2026-12-10T19:42:00",
