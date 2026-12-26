@@ -11,6 +11,9 @@
     <ApplicationIcon>..\Resources\AppIcon.ico</ApplicationIcon>
     <!-- Compiled bindings: checked at build time and no reflection at run time (which cost startup). -->
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Not marked for CET shadow stacks (the default since .NET 9). With the mark, .NET exits at startup ("Your
+         Windows doesn't fully support CET") on a CET-capable CPU whose Windows 10 lacks an update from 2023. -->
+    <CETCompat>false</CETCompat>
   </PropertyGroup>
 
   <PropertyGroup Condition="!$(RuntimeIdentifier.StartsWith('linux'))">
