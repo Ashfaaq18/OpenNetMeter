@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using OpenNetMeter.Localization;
 using OpenNetMeter.Services;
@@ -32,10 +33,13 @@ public partial class MainWindow : Window
     // doesn't (the event might be once per window), ShowForUser does what it would have done.
     private bool openedWhilePreWarming;
     private MainWindowPreWarm? preWarm;
+    // The minimum size the layout was made for. MinWidth and MinHeight go below it on a screen that can't hold it.
+    private readonly Size designedMinSize;
 
     public MainWindow()
     {
         InitializeComponent();
+        designedMinSize = new Size(MinWidth, MinHeight);
 
         resizeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         relocationTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
@@ -105,10 +109,13 @@ public partial class MainWindow : Window
             Width = Math.Max(MinWidth, SettingsManager.Current.WinWidth);
             Height = Math.Max(MinHeight, SettingsManager.Current.WinHeight);
             Position = new PixelPoint(SettingsManager.Current.WinPosX, SettingsManager.Current.WinPosY);
+            FitToScreen();
             return;
         }
 
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        // Avalonia centres the window when it shows it, so only its size is fitted here.
+        FitToScreen(sizeOnly: true);
     }
 
     /// <summary>
@@ -253,6 +260,9 @@ public partial class MainWindow : Window
         openedWhilePreWarming = false;
         hasBeenShown = true;
 
+        // Every open, not just the first: the screen may have changed while the window sat in the tray.
+        FitToScreen();
+
         if (!SettingsManager.Current.MainWindowPositionInitialized)
         {
             SaveWindowGeometry();
@@ -271,7 +281,9 @@ public partial class MainWindow : Window
 
     private void MainWindow_PositionChanged(object? sender, PixelPointEventArgs e)
     {
-        if (isWarmingUp || WindowState != WindowState.Normal)
+        // Not before the user has seen the window: until then its position is only being prepared (restored, fitted
+        // to the screen), and saving it would also end the first run, which centres the window and places the widget.
+        if (isWarmingUp || !hasBeenShown || WindowState != WindowState.Normal)
             return;
 
         RestartTimer(relocationTimer);
@@ -279,7 +291,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_SizeChanged(object? sender, SizeChangedEventArgs e)
     {
-        if (isWarmingUp || WindowState != WindowState.Normal)
+        if (isWarmingUp || !hasBeenShown || WindowState != WindowState.Normal)
             return;
 
         RestartTimer(resizeTimer);
@@ -314,17 +326,51 @@ public partial class MainWindow : Window
 
     private void CenterOnPrimaryScreen()
     {
-        var screen = Screens?.Primary ?? Screens?.All[0];
-        if (screen == null)
+        var screen = Screens?.Primary ?? Screens?.All.FirstOrDefault();
+        if (screen != null)
+            PlaceOn(screen, center: true);
+    }
+
+    /// <summary>
+    /// Makes the window no larger than its screen's working area and brings its title bar onto the screen. Without
+    /// this, a screen shorter than the window's minimum height (1366x768 at 150% scaling, say) gets the window
+    /// centred with its title bar above the top edge, where it can't be reached to drag the window back.
+    /// </summary>
+    private void FitToScreen(bool sizeOnly = false)
+    {
+        try
+        {
+            var screen = Screens?.ScreenFromWindow(this) ?? Screens?.ScreenFromPoint(Position) ?? Screens?.Primary;
+            if (screen != null)
+                PlaceOn(screen, center: false, sizeOnly);
+        }
+        catch (Exception ex)
+        {
+            EventLogger.Error("Failed to fit the main window to its screen", ex);
+        }
+    }
+
+    private void PlaceOn(Screen screen, bool center, bool sizeOnly = false)
+    {
+        var scaling = screen.Scaling;
+        var area = screen.WorkingArea;
+        if (scaling <= 0 || area.Width <= 0 || area.Height <= 0)
             return;
 
-        var width = Math.Max((int)MinWidth, (int)Math.Round(Bounds.Width > 0 ? Bounds.Width : Width));
-        var height = Math.Max((int)MinHeight, (int)Math.Round(Bounds.Height > 0 ? Bounds.Height : Height));
-        var area = screen.WorkingArea;
+        var min = WindowFit.MinSize(designedMinSize, area.Size, scaling);
+        MinWidth = min.Width;
+        MinHeight = min.Height;
 
-        Position = new PixelPoint(
-            area.X + Math.Max(0, (area.Width - width) / 2),
-            area.Y + Math.Max(0, (area.Height - height) / 2));
+        var size = PixelSize.FromSize(
+            new Size(Bounds.Width > 0 ? Bounds.Width : Width, Bounds.Height > 0 ? Bounds.Height : Height), scaling);
+        var placed = center ? WindowFit.Center(size, area) : WindowFit.Fit(new PixelRect(Position, size), area);
+
+        if (placed.Width != size.Width)
+            Width = placed.Width / scaling;
+        if (placed.Height != size.Height)
+            Height = placed.Height / scaling;
+        if (!sizeOnly && placed.Position != Position)
+            Position = placed.Position;
     }
 
     private static void RestartTimer(DispatcherTimer timer)

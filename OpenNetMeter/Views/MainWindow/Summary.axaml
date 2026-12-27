@@ -19,7 +19,11 @@
   </UserControl.Styles>
 
   <Grid Margin="12,8" RowDefinitions="*,110" ColumnDefinitions="180,12,*">
-    <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="Auto,10,Auto,10,Auto">
+    <!-- Scrolls on a screen too short for the three cards (see MainWindow.FitToScreen). A scroll area clips its
+         content, so it reaches out into the margins around the column, and the cards keep their shadows. -->
+    <ScrollViewer Grid.Row="0" Grid.Column="0" Margin="-12,-8,-12,0"
+                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid Margin="12,8,12,12" RowDefinitions="Auto,10,Auto,10,Auto">
       <Border Grid.Row="0" Padding="8" CornerRadius="12"
               Background="{DynamicResource BrushSurfacePanel}" BoxShadow="{DynamicResource ShadowStrong}">
         <StackPanel Spacing="4">
@@ -139,6 +143,7 @@
         </StackPanel>
       </Border>
     </Grid>
+    </ScrollViewer>
 
     <Border Grid.Row="0" Grid.Column="2" CornerRadius="12"
             Background="{DynamicResource BrushSurfacePanel}"
