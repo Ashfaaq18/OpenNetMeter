@@ -10,9 +10,20 @@ internal sealed class Program
     /// <summary>Held for the process lifetime; null only before Main runs.</summary>
     internal static SingleInstanceGuard? InstanceGuard { get; private set; }
 
+    // A normal exit takes a second or two (it stops the capture and saves). The installer closes by force after this.
+    private static readonly TimeSpan ExitRequestTimeout = TimeSpan.FromSeconds(10);
+
     [STAThread]
     public static void Main(string[] args)
     {
+        // The installer's request to close every running copy before it removes the app (see ExitRequest).
+        if (args.Any(a => string.Equals(a, "/Exit", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (OperatingSystem.IsWindows())
+                ExitRequest.SendAndWait(ExitRequestTimeout);
+            return;
+        }
+
         // A launch at sign-in (/StartMinimized) shouldn't pop up an already running copy;
         // any other launch (shortcut, Start menu) brings it to the front.
         bool startMinimized = args.Any(a => string.Equals(a, "/StartMinimized", StringComparison.OrdinalIgnoreCase));

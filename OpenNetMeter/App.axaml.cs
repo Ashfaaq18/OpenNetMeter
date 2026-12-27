@@ -94,9 +94,12 @@ public partial class App : Application
                 ? new WindowsTrayNotificationService()
                 : new PlaceholderTrayNotificationService();
 
+            ExitRequest? exitRequest = null;
+
             desktop.Exit += (_, _) =>
             {
                 EventLogger.Info("Application exiting");
+                exitRequest?.Dispose();
                 trayService.Dispose();
                 trayNotificationService.Dispose();
                 miniWidgetService.Dispose();
@@ -144,6 +147,17 @@ public partial class App : Application
             miniWidgetService = OperatingSystem.IsWindows()
                 ? new WindowsMiniWidgetService(miniWidgetViewModel, EnsureMainWindow)
                 : new PlaceholderMiniWidgetService();
+
+            // The installer asks a running copy to exit like the tray menu's Exit does, before it removes the app.
+            if (OperatingSystem.IsWindows())
+            {
+                exitRequest = ExitRequest.Listen(() => Dispatcher.UIThread.Post(() =>
+                {
+                    EventLogger.Info("Exit requested by the installer");
+                    mainWindow?.PrepareForExit();
+                    desktop.Shutdown();
+                }));
+            }
 
             // Built before the widget is shown (it has no synchronous I/O) because the widget's text comes from it.
             var viewModel = new MainWindowViewModel(windowService, networkCaptureService, processIconService, externalLinkService, miniWidgetViewModel, miniWidgetService, startupRegistrationService, themeService, fileSaveDialogService, fileRevealService);

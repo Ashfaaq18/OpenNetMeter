@@ -21,6 +21,18 @@
               DllEntry="WixShellExec"
               Impersonate="yes" />
 
+		<!-- Asks the running app to exit the way its tray menu does, so it saves its last usage and a widget in the
+		     Windows 10 taskbar gives the taskbar its space back; killing it (CloseRunningApp) does neither. Only on
+		     removal: the installed exe is then this version, which knows /Exit. An older exe would take /Exit for an
+		     ordinary launch and never return. The exe unpacks its native libraries to the temp folder of whoever
+		     runs it (SYSTEM here), so that folder is removed again. -->
+		<CustomAction Id="RequestAppExit"
+              Directory="System64Folder"
+              Execute="deferred"
+              Impersonate="no"
+              Return="ignore"
+              ExeCommand='cmd.exe /c "start "" /wait "[InstallFolder]$(ProductName).exe" /Exit &amp; rmdir /S /Q "%TEMP%\.net\$(ProductName)""' />
+
 		<CustomAction Id="CloseRunningApp"
               Directory="System64Folder"
               Execute="deferred"
@@ -51,8 +63,11 @@
 					  ExeCommand='cmd.exe /c "schtasks /Delete /TN "\OpenNetMeter\OpenNetMeterLogon" /F &amp; schtasks /Delete /TN "\OpenNetMeter" /F"' />
 
 		<InstallExecuteSequence>
-			<Custom Action="CloseRunningApp"
+			<Custom Action="RequestAppExit"
 					After="InstallInitialize"
+					Condition="REMOVE=&quot;ALL&quot;" />
+			<Custom Action="CloseRunningApp"
+					After="RequestAppExit"
 					Condition="WIX_UPGRADE_DETECTED OR REMOVE=&quot;ALL&quot;" />
 			<Custom Action="DeleteOpenNetMeterTask"
 					Before="RemoveFiles"
