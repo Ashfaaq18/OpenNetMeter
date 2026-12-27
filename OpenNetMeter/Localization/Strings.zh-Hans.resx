@@ -311,6 +311,9 @@
   <data name="Settings_WidgetPositionHint" xml:space="preserve">
     <value>显示在任务栏中，或作为可随意拖动的窗口</value>
   </data>
+  <data name="Settings_WidgetPositionNoRoom" xml:space="preserve">
+    <value>任务栏目前空间不足，悬浮窗暂时保持悬浮。有空间后会自动移入任务栏。</value>
+  </data>
   <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
     <value>任务栏</value>
   </data>
@@ -577,6 +580,12 @@
   </data>
   <data name="Widget_MakeFloating" xml:space="preserve">
     <value>改为悬浮</value>
+  </data>
+  <data name="Widget_TaskbarNoRoom" xml:space="preserve">
+    <value>任务栏空间不足</value>
+  </data>
+  <data name="Widget_KeepFloating" xml:space="preserve">
+    <value>保持悬浮</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>本次会话</value>

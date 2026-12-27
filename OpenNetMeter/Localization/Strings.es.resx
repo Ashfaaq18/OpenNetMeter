@@ -311,6 +311,9 @@
   <data name="Settings_WidgetPositionHint" xml:space="preserve">
     <value>En la barra de tareas o en una ventana que puedes arrastrar a cualquier sitio</value>
   </data>
+  <data name="Settings_WidgetPositionNoRoom" xml:space="preserve">
+    <value>Ahora no hay espacio en la barra de tareas, así que el widget flota. Pasará a ella por sí solo cuando haya espacio.</value>
+  </data>
   <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
     <value>Barra de tareas</value>
   </data>
@@ -577,6 +580,12 @@
   </data>
   <data name="Widget_MakeFloating" xml:space="preserve">
     <value>Hacer flotante</value>
+  </data>
+  <data name="Widget_TaskbarNoRoom" xml:space="preserve">
+    <value>No hay espacio en la barra de tareas</value>
+  </data>
+  <data name="Widget_KeepFloating" xml:space="preserve">
+    <value>Mantener flotante</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Sesión actual</value>

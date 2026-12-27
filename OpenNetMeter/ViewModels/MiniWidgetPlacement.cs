@@ -16,4 +16,11 @@ internal static class MiniWidgetPlacement
     public const int AutomaticOffset = -1;
 
     public static int Normalize(int placement) => placement == Taskbar ? Taskbar : Floating;
+
+    /// <summary>
+    /// The placement the widget menu's item chooses. A widget that is set to the taskbar but floats for lack of room
+    /// there is offered <see cref="Floating"/>: <see cref="Taskbar"/> is what it already has, and would change nothing.
+    /// </summary>
+    public static int NextFromMenu(bool inTaskbar, bool waitingForTaskbar) =>
+        inTaskbar || waitingForTaskbar ? Floating : Taskbar;
 }

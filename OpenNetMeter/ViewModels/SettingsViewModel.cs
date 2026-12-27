@@ -107,6 +107,13 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
         // The saved theme is applied before any window exists (see App), so only changes are applied here.
         this.miniWidgetService.VisibilityChanged += SyncMiniWidgetVisibility;
+        this.miniWidgetViewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(MiniWidgetViewModel.IsWaitingForTaskbar))
+                return;
+            OnPropertyChanged(nameof(IsMiniWidgetWaitingForTaskbar));
+            OnPropertyChanged(nameof(ShowsFloatingWidgetOptions));
+        };
         this.miniWidgetService.RefreshAppearance(darkMode, (int)Math.Round(miniWidgetTransparency));
 
         // Show Automatic (and any saved pinned adapter) right away. Enumerating adapters reads the WLAN event log,
@@ -286,8 +293,15 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(MiniWidgetPlacement));
             OnPropertyChanged(nameof(IsMiniWidgetInTaskbar));
             OnPropertyChanged(nameof(IsMiniWidgetFloating));
+            OnPropertyChanged(nameof(ShowsFloatingWidgetOptions));
         }
     }
+
+    /// <summary>The widget is set to the taskbar but floats until the taskbar has room for it.</summary>
+    public bool IsMiniWidgetWaitingForTaskbar => miniWidgetViewModel.IsWaitingForTaskbar;
+
+    /// <summary>The options that only a floating widget has, which it also needs while it floats for lack of room.</summary>
+    public bool ShowsFloatingWidgetOptions => IsMiniWidgetFloating || IsMiniWidgetWaitingForTaskbar;
 
     public bool IsMiniWidgetInTaskbar
     {

@@ -28,4 +28,14 @@ public class MiniWidgetTaskbarTests
     {
         Assert.Equal(expected, MiniWidgetPlacement.Normalize(stored));
     }
+
+    [Theory]
+    [InlineData(false, false, MiniWidgetPlacement.Taskbar)]
+    [InlineData(true, false, MiniWidgetPlacement.Floating)]
+    // Set to the taskbar but floating for lack of room: choosing the taskbar again would do nothing.
+    [InlineData(false, true, MiniWidgetPlacement.Floating)]
+    public void NextFromMenu_NeverChoosesThePlacementTheWidgetAlreadyHas(bool inTaskbar, bool waitingForTaskbar, int expected)
+    {
+        Assert.Equal(expected, MiniWidgetPlacement.NextFromMenu(inTaskbar, waitingForTaskbar));
+    }
 }

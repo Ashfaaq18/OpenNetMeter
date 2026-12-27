@@ -34,6 +34,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     private bool darkMode;
     private ICommand togglePinnedCommand;
     private bool isInTaskbar;
+    private bool isWaitingForTaskbar;
     private bool isTaskbarVertical;
     private bool showTaskbarTotals;
     private Action<bool> selectTaskbarPlacement = _ => { };
@@ -146,12 +147,17 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     /// <summary>The widget is in the taskbar, not floating.</summary>
     public bool IsInTaskbar => isInTaskbar;
 
-    public void SetInTaskbar(bool value)
+    /// <summary>The widget is set to the taskbar but floats, because the taskbar has no room for it right now.</summary>
+    public bool IsWaitingForTaskbar => isWaitingForTaskbar;
+
+    public void SetPlacement(bool inTaskbar, bool waitingForTaskbar)
     {
-        if (isInTaskbar == value)
+        if (isInTaskbar == inTaskbar && isWaitingForTaskbar == waitingForTaskbar)
             return;
-        isInTaskbar = value;
+        isInTaskbar = inTaskbar;
+        isWaitingForTaskbar = waitingForTaskbar;
         OnPropertyChanged(nameof(IsInTaskbar));
+        OnPropertyChanged(nameof(IsWaitingForTaskbar));
         OnPropertyChanged(nameof(PlacementMenuHeader));
     }
 
@@ -182,7 +188,11 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     }
 
     public string OpenMenuHeader => Strings.Widget_Open;
-    public string PlacementMenuHeader => isInTaskbar ? Strings.Widget_MakeFloating : Strings.Widget_MoveToTaskbar;
+    public string PlacementMenuHeader =>
+        isInTaskbar ? Strings.Widget_MakeFloating
+        : isWaitingForTaskbar ? Strings.Widget_KeepFloating
+        : Strings.Widget_MoveToTaskbar;
+    public string TaskbarNoRoomMenuHeader => Strings.Widget_TaskbarNoRoom;
     public string HideMenuHeader => Strings.Widget_Hide;
     public string SessionMenuHeader => Strings.Widget_CurrentSession;
     public string ChooseDateMenuHeader => Strings.Widget_ChooseDate;
@@ -304,7 +314,8 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
     public MiniWidgetViewModel()
     {
         togglePinnedCommand = new RelayCommand(() => IsPinned = !IsPinned);
-        TogglePlacementCommand = new RelayCommand(() => selectTaskbarPlacement(!isInTaskbar));
+        TogglePlacementCommand = new RelayCommand(() => selectTaskbarPlacement(
+            MiniWidgetPlacement.NextFromMenu(isInTaskbar, isWaitingForTaskbar) == MiniWidgetPlacement.Taskbar));
         isPinned = SettingsManager.Current.MiniWidgetPinned;
         showTaskbarTotals = SettingsManager.Current.MiniWidgetTaskbarTotals;
         RefreshBackground(SettingsManager.Current.DarkMode, SettingsManager.Current.MiniWidgetTransparentSlider);
@@ -326,7 +337,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(ChooseUsageFromDateCommand));
     }
 
-    /// <summary>Wires the context menu's "Move to taskbar" / "Make floating" to the owner that persists the choice.</summary>
+    /// <summary>Wires the context menu's "Move to taskbar" / "Make floating" / "Keep floating" to the owner that persists the choice.</summary>
     public void SetPlacementAction(Action<bool> selectTaskbarPlacement)
     {
         this.selectTaskbarPlacement = selectTaskbarPlacement;
@@ -353,6 +364,7 @@ public sealed class MiniWidgetViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(OpenMenuHeader));
         OnPropertyChanged(nameof(HideMenuHeader));
         OnPropertyChanged(nameof(PlacementMenuHeader));
+        OnPropertyChanged(nameof(TaskbarNoRoomMenuHeader));
         OnPropertyChanged(nameof(SessionMenuHeader));
         OnPropertyChanged(nameof(ChooseDateMenuHeader));
     }

@@ -355,6 +355,10 @@ Do you still want to continue?</value>
   <data name="Settings_WidgetPositionHint" xml:space="preserve">
     <value>In the taskbar, or a window you can drag anywhere</value>
   </data>
+  <data name="Settings_WidgetPositionNoRoom" xml:space="preserve">
+    <value>The taskbar has no room right now, so the widget floats. It moves in by itself when there is room.</value>
+    <comment>Shown under Position while the widget is set to the taskbar but the taskbar is too full to hold it.</comment>
+  </data>
   <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
     <value>Taskbar</value>
     <comment>Option: the mini widget sits inside the Windows taskbar. Short.</comment>
@@ -650,6 +654,14 @@ Do you still want to continue?</value>
   <data name="Widget_MakeFloating" xml:space="preserve">
     <value>Make floating</value>
     <comment>Menu item on the taskbar widget: turn it back into a floating window.</comment>
+  </data>
+  <data name="Widget_TaskbarNoRoom" xml:space="preserve">
+    <value>No room in the taskbar</value>
+    <comment>Greyed-out line in the floating widget's menu: the widget is set to the taskbar, but floats because the taskbar is too full. Short.</comment>
+  </data>
+  <data name="Widget_KeepFloating" xml:space="preserve">
+    <value>Keep floating</value>
+    <comment>Menu item below "No room in the taskbar": stop waiting for room and stay a floating window.</comment>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Current session</value>

@@ -97,6 +97,10 @@
                   Command="{Binding OpenMainWindowCommand}"/>
         <MenuItem Header="{Binding HideMenuHeader}"
                   Command="{Binding HideWidgetCommand}"/>
+        <!-- Why a widget that is set to the taskbar floats; the item below then reads "Keep floating". -->
+        <MenuItem Header="{Binding TaskbarNoRoomMenuHeader}"
+                  IsEnabled="False"
+                  IsVisible="{Binding IsWaitingForTaskbar}"/>
         <MenuItem Header="{Binding PlacementMenuHeader}"
                   Command="{Binding TogglePlacementCommand}"/>
         <Separator/>

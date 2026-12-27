@@ -147,6 +147,9 @@
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
                   <TextBlock Text="{DynamicResource Str.Settings_WidgetPosition}" Classes="settingTitle"/>
                   <TextBlock Text="{DynamicResource Str.Settings_WidgetPositionHint}" Classes="settingHint"/>
+                  <TextBlock Text="{DynamicResource Str.Settings_WidgetPositionNoRoom}" Classes="settingHint"
+                             Foreground="{DynamicResource BrushWarning}"
+                             IsVisible="{Binding IsMiniWidgetWaitingForTaskbar}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                   <RadioButton GroupName="WidgetPosition" Classes="pill"
@@ -161,7 +164,7 @@
               </Grid>
               <!-- Only the floating widget has a background to see through, and only it can be in a full-screen
                    app's way: in the taskbar the widget goes wherever the taskbar goes. -->
-              <StackPanel IsVisible="{Binding IsMiniWidgetFloating}">
+              <StackPanel IsVisible="{Binding ShowsFloatingWidgetOptions}">
                 <Border Classes="rowDivider"/>
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                   <StackPanel Grid.Column="0" VerticalAlignment="Center">

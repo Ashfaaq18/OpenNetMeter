@@ -114,7 +114,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         }
 
         // Not WantsTaskbar: showing it in the taskbar may just have failed.
-        viewModel.SetInTaskbar(IsInTaskbar);
+        viewModel.SetPlacement(IsInTaskbar, waitingForTaskbar: WantsTaskbar && !taskbarHost.HasRoom);
     }
 
     private void ShowFloating(bool activate)

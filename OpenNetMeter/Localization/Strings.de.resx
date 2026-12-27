@@ -311,6 +311,9 @@ Möchten Sie trotzdem fortfahren?</value>
   <data name="Settings_WidgetPositionHint" xml:space="preserve">
     <value>In der Taskleiste oder als Fenster, das sich überallhin ziehen lässt</value>
   </data>
+  <data name="Settings_WidgetPositionNoRoom" xml:space="preserve">
+    <value>Die Taskleiste hat gerade keinen Platz, deshalb schwebt das Widget. Sobald Platz ist, wechselt es von selbst hinein.</value>
+  </data>
   <data name="Settings_WidgetPositionTaskbar" xml:space="preserve">
     <value>Taskleiste</value>
   </data>
@@ -577,6 +580,12 @@ Möchten Sie trotzdem fortfahren?</value>
   </data>
   <data name="Widget_MakeFloating" xml:space="preserve">
     <value>Schwebend anzeigen</value>
+  </data>
+  <data name="Widget_TaskbarNoRoom" xml:space="preserve">
+    <value>Kein Platz in der Taskleiste</value>
+  </data>
+  <data name="Widget_KeepFloating" xml:space="preserve">
+    <value>Schwebend lassen</value>
   </data>
   <data name="Widget_CurrentSession" xml:space="preserve">
     <value>Aktuelle Sitzung</value>
