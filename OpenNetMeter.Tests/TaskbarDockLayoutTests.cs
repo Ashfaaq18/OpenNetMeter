@@ -204,4 +204,39 @@ public class TaskbarDockLayoutTests
         Assert.Equal(0, dock.TaskList.Width);
         Assert.Equal(40, dock.TaskList.Height);
     }
+
+    [Theory]
+    // 1366 pixels wide at 100%: the task list keeps 324 of its 465 pixels.
+    [InlineData(465, 139, true)]
+    // The same screen at 150%: the task list is 234 pixels long and the widget 204.
+    [InlineData(234, 204, false)]
+    // Exactly the minimum is left: 336 - (140 + the gap of 4) = 192.
+    [InlineData(336, 140, true)]
+    [InlineData(335, 140, false)]
+    public void HasRoomOnClassic_Horizontal_KeepsAMinimumOfTheTaskList(int taskListWidth, int widgetWidth, bool expected)
+    {
+        var hasRoom = TaskbarDockLayout.HasRoomOnClassic(
+            vertical: false,
+            taskList: new PixelRect(488, 0, taskListWidth, 40),
+            widget: new PixelSize(widgetWidth, 40),
+            gap: Gap,
+            minTaskList: 192);
+
+        Assert.Equal(expected, hasRoom);
+    }
+
+    [Theory]
+    [InlineData(326, 106, true)]
+    [InlineData(250, 106, false)]
+    public void HasRoomOnClassic_Vertical_MeasuresAlongTheTaskbar(int taskListHeight, int widgetHeight, bool expected)
+    {
+        var hasRoom = TaskbarDockLayout.HasRoomOnClassic(
+            vertical: true,
+            taskList: new PixelRect(0, 160, 62, taskListHeight),
+            widget: new PixelSize(62, widgetHeight),
+            gap: Gap,
+            minTaskList: 192);
+
+        Assert.Equal(expected, hasRoom);
+    }
 }

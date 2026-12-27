@@ -76,6 +76,19 @@ internal static class TaskbarDockLayout
         }
     }
 
+    /// <summary>
+    /// Whether a classic task list can give up the widget's length and still be at least
+    /// <paramref name="minTaskList"/> long. Without that, the widget would leave no room for the taskbar's own
+    /// buttons on a small or crowded taskbar.
+    /// </summary>
+    /// <param name="taskList">The task list at the length the taskbar gave it, before any of it is taken.</param>
+    public static bool HasRoomOnClassic(bool vertical, PixelRect taskList, PixelSize widget, int gap, int minTaskList)
+    {
+        var available = vertical ? taskList.Height : taskList.Width;
+        var needed = (vertical ? widget.Height : widget.Width) + gap;
+        return available - needed >= minTaskList;
+    }
+
     /// <summary>The taskbar's long axis, with the widget's range of positions along it.</summary>
     private readonly struct Axis
     {

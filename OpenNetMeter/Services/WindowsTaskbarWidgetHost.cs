@@ -23,7 +23,8 @@ namespace OpenNetMeter.Services;
 /// <para>
 /// A Windows 11 taskbar can't make room, so the widget sits on top of it and the user can drag it along the taskbar.
 /// A classic taskbar (Windows 10) has a task list window that can be shortened, which gives the widget a space of
-/// its own.
+/// its own. That space comes out of the room for the taskbar's own buttons, so when too little would be left (a
+/// small screen, large display scaling) the widget stays out and <see cref="HasRoom"/> is false until there is room.
 /// </para>
 /// </summary>
 internal sealed class WindowsTaskbarWidgetHost : IDisposable
@@ -38,6 +39,11 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
     // In device-independent pixels.
     private const int Gap = 2;
     private const int WidgetsButtonSpace = 160;
+
+    // What a classic task list keeps for itself: four taskbar buttons. With less, the widget stays out.
+    private const int MinTaskListLength = 192;
+    // Extra room it takes for the widget to go back in, so a taskbar right at the limit doesn't flip back and forth.
+    private const int RoomMargin = 48;
 
     // Explorer refusing the widget this many times in a row means it won't work on this system.
     private const int MaxFailures = 5;
@@ -69,6 +75,10 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
     private int shortenedExtent = -1;
     private int takenExtent;
 
+    // The classic task list had no room for the widget, which was this long (pixels along the taskbar) at the time.
+    private bool crowdedOut;
+    private int crowdedOutExtent;
+
     /// <param name="findTaskbar">
     /// Finds the taskbar's window (zero if there is none). Windows' own by default; a stand-in window lets the
     /// docking be tried out on a taskbar this machine doesn't have.
@@ -84,8 +94,17 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
     /// <summary>The widget belongs in the taskbar right now (even while Explorer has no taskbar to put it in).</summary>
     public bool IsActive => active;
 
+    /// <summary>
+    /// False while the widget belongs in the taskbar but the taskbar has no room for it. This host keeps watching
+    /// and puts the widget in when there is room.
+    /// </summary>
+    public bool HasRoom => !crowdedOut;
+
     /// <summary>Raised when the taskbar won't take the widget, after which this host has stopped trying.</summary>
     public event Action? Failed;
+
+    /// <summary>Raised when <see cref="HasRoom"/> changes while the widget belongs in the taskbar.</summary>
+    public event Action? RoomChanged;
 
     public void Show()
     {
@@ -94,6 +113,7 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
 
         active = true;
         failures = 0;
+        crowdedOut = false;
         viewModel.PropertyChanged += ViewModel_PropertyChanged;
         TryDock();
         if (active)
@@ -106,6 +126,7 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
             return;
 
         active = false;
+        crowdedOut = false;
         timer.Stop();
         viewModel.PropertyChanged -= ViewModel_PropertyChanged;
         Undock();
@@ -116,7 +137,7 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
     {
         SettingsManager.Current.MiniWidgetTaskbarOffset = MiniWidgetPlacement.AutomaticOffset;
         if (window != null)
-            UpdatePlacement();
+            Present();
     }
 
     public void Dispose()
@@ -134,7 +155,8 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
 
             if (window == null)
             {
-                TryDock();
+                if (!crowdedOut || RoomMayBeBack())
+                    TryDock();
                 return;
             }
 
@@ -239,6 +261,14 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
         widget.DragEnded += Window_DragEnded;
 
         Present();
+
+        // Still docked after its first placement, so the room that was missing is there.
+        if (window != null && crowdedOut)
+        {
+            crowdedOut = false;
+            EventLogger.Info("The taskbar has room for the mini widget again");
+            RoomChanged?.Invoke();
+        }
     }
 
     /// <summary>Turns the window into a layered child of the taskbar. False if Windows didn't go along.</summary>
@@ -324,7 +354,11 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
             window.UpdateLayout();
             MatchTaskbarThickness();
             window.UpdateLayout();
-            UpdatePlacement();
+            if (!UpdatePlacement())
+            {
+                GiveWay();
+                return;
+            }
 
             if (!presenter.Present(window, hwnd))
                 EventLogger.Error("Windows did not accept the taskbar widget's picture", new Win32Exception());
@@ -378,44 +412,106 @@ internal sealed class WindowsTaskbarWidgetHost : IDisposable
             WidgetNative.SwpNoMove | WidgetNative.SwpNoZOrder | WidgetNative.SwpNoActivate);
     }
 
-    private void UpdatePlacement()
+    /// <summary>Puts the widget in its place. False if a classic taskbar has no room for it; nothing is moved then.</summary>
+    private bool UpdatePlacement()
     {
         var size = WidgetNative.GetScreenRect(hwnd).Size;
         if (size.Width <= 0 || size.Height <= 0)
-            return;
+            return true;
 
-        var target = classic
-            ? PlaceOnClassicTaskbar(size)
-            : TaskbarDockLayout.Place(
+        PixelPoint target;
+        if (classic)
+        {
+            var full = FullTaskList();
+            if (!TaskbarDockLayout.HasRoomOnClassic(vertical, full, size, ToPixels(Gap), ToPixels(MinTaskListLength)))
+            {
+                crowdedOutExtent = vertical ? size.Height : size.Width;
+                return false;
+            }
+
+            target = PlaceOnClassicTaskbar(full, size);
+        }
+        else
+        {
+            target = TaskbarDockLayout.Place(
                 WidgetNative.GetRectIn(parent, taskbar),
                 WidgetNative.GetRectIn(parent, notifyArea),
                 size,
                 ToPixels(Gap),
                 ToPixels(CurrentOffset()));
+        }
 
         var current = WidgetNative.GetRectIn(parent, hwnd).Position;
         var onTop = WidgetNative.GetWindow(hwnd, WidgetNative.GwHwndPrev) == IntPtr.Zero;
         if (current == target && onTop)
-            return;
+            return true;
 
         // On top of the taskbar's other children, which is what draws the taskbar itself on Windows 11.
         WidgetNative.SetWindowPos(hwnd, WidgetNative.HwndTop, target.X, target.Y, 0, 0,
             WidgetNative.SwpNoSize | WidgetNative.SwpNoActivate | WidgetNative.SwpShowWindow);
+        return true;
+    }
+
+    /// <summary>
+    /// Takes the widget out of a classic taskbar that has no room for it and gives the task list its length back.
+    /// The timer puts the widget back in when there is room.
+    /// </summary>
+    private void GiveWay()
+    {
+        Undock();
+        if (crowdedOut)
+            return;
+
+        crowdedOut = true;
+        EventLogger.Info("The taskbar has no room for the mini widget; it floats until there is");
+        RoomChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// The task list has grown enough to try the widget in it again, or the taskbar is no longer the one that had
+    /// no room (Explorer restarted, another screen edge, another display scaling).
+    /// </summary>
+    private bool RoomMayBeBack()
+    {
+        var bar = findTaskbar();
+        if (bar == IntPtr.Zero)
+            return false;
+
+        if (bar != taskbar ||
+            !WidgetNative.IsWindow(taskList) ||
+            WidgetNative.GetDpiForWindow(bar) != dpi ||
+            TaskbarDockLayout.IsVertical(WidgetNative.GetScreenRect(bar)) != vertical)
+        {
+            return true;
+        }
+
+        // Only the widget's length along the taskbar counts.
+        var widget = new PixelSize(crowdedOutExtent, crowdedOutExtent);
+        return TaskbarDockLayout.HasRoomOnClassic(
+            vertical, WidgetNative.GetRectIn(parent, taskList), widget, ToPixels(Gap), ToPixels(MinTaskListLength + RoomMargin));
+    }
+
+    /// <summary>
+    /// The classic task list at the length the taskbar gave it. The taskbar gives the task list its full length back
+    /// whenever it lays itself out, which shows as a length other than the one this host set.
+    /// </summary>
+    private PixelRect FullTaskList()
+    {
+        var list = WidgetNative.GetRectIn(parent, taskList);
+        var extent = vertical ? list.Height : list.Width;
+        if (extent != shortenedExtent)
+            return list;
+
+        return vertical ? list.WithHeight(extent + takenExtent) : list.WithWidth(extent + takenExtent);
     }
 
     /// <summary>
     /// Shortens the task list by the widget's length and returns the widget's place in the space that frees up.
-    /// The taskbar gives the task list its full length back whenever it lays itself out, which shows as a length
-    /// other than the one set here.
     /// </summary>
-    private PixelPoint PlaceOnClassicTaskbar(PixelSize size)
+    /// <param name="full">The task list before any of it was taken (see <see cref="FullTaskList"/>).</param>
+    private PixelPoint PlaceOnClassicTaskbar(PixelRect full, PixelSize size)
     {
         var list = WidgetNative.GetRectIn(parent, taskList);
-        var extent = vertical ? list.Height : list.Width;
-        var full = extent == shortenedExtent
-            ? vertical ? list.WithHeight(extent + takenExtent) : list.WithWidth(extent + takenExtent)
-            : list;
-
         var dock = TaskbarDockLayout.PlaceClassic(vertical, WidgetNative.GetScreenRect(parent).Size, full, size, ToPixels(Gap));
         if (dock.TaskList != list)
             WidgetNative.MoveWindow(taskList, dock.TaskList.X, dock.TaskList.Y, dock.TaskList.Width, dock.TaskList.Height, true);

@@ -39,6 +39,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         };
         taskbarHost = new WindowsTaskbarWidgetHost(viewModel);
         taskbarHost.Failed += TaskbarHost_Failed;
+        taskbarHost.RoomChanged += TaskbarHost_RoomChanged;
 
         viewModel.SetActions(OpenMainWindow, Hide);
         window.Opened += Window_Opened;
@@ -47,6 +48,9 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
 
     private bool WantsTaskbar =>
         !taskbarUnavailable && SettingsManager.Current.MiniWidgetPlacement == MiniWidgetPlacement.Taskbar;
+
+    /// <summary>The widget is in the taskbar, or will be as soon as Explorer has one. Not so while it has no room there.</summary>
+    private bool IsInTaskbar => taskbarHost.IsActive && taskbarHost.HasRoom;
 
     public void Show()
     {
@@ -96,8 +100,12 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
     {
         if (WantsTaskbar)
         {
-            HideFloating();
             taskbarHost.Show();
+            // A Windows 10 taskbar with no room for the widget: it floats, and the host moves it in when there is room.
+            if (taskbarHost.HasRoom)
+                HideFloating();
+            else
+                ShowFloating(activateFloating);
         }
         else
         {
@@ -106,7 +114,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         }
 
         // Not WantsTaskbar: showing it in the taskbar may just have failed.
-        viewModel.SetInTaskbar(taskbarHost.IsActive);
+        viewModel.SetInTaskbar(IsInTaskbar);
     }
 
     private void ShowFloating(bool activate)
@@ -144,6 +152,19 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         catch (Exception ex)
         {
             EventLogger.Error("Failed to fall back to the floating mini widget", ex);
+        }
+    }
+
+    private void TaskbarHost_RoomChanged()
+    {
+        try
+        {
+            if (shown)
+                Place(activateFloating: false);
+        }
+        catch (Exception ex)
+        {
+            EventLogger.Error("Failed to move the mini widget after the taskbar's room changed", ex);
         }
     }
 
@@ -185,7 +206,7 @@ public sealed class WindowsMiniWidgetService : IMiniWidgetService
         try
         {
             // The floating window has no position worth checking while the widget is in the taskbar.
-            if (taskbarHost.IsActive)
+            if (IsInTaskbar)
                 return;
 
             if (!SettingsManager.Current.MiniWidgetPositionInitialized || !IsWindowInBounds(window))
