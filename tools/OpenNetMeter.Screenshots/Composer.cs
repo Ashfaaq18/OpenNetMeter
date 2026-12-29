@@ -13,7 +13,8 @@ internal sealed record Composed(Composition Composition, string Path, int Width,
 /// Puts captured images on a branded background with a headline: the Store's screenshots, the cards shown when a
 /// link is shared, the Store's art. They are drawn by the same renderer as the app, at exactly the size asked for.
 /// </summary>
-internal sealed class Composer(string rawDirectory, string outDirectory, string logoPath)
+/// <param name="languageFont">The font the app uses for the run's language, when that is not the default one.</param>
+internal sealed class Composer(string rawDirectory, string outDirectory, string logoPath, string? languageFont = null)
 {
     public const string ProductName = "OpenNetMeter";
 
@@ -24,7 +25,7 @@ internal sealed class Composer(string rawDirectory, string outDirectory, string 
     private static readonly IBrush White = Brushes.White;
     private static readonly IBrush Muted = new SolidColorBrush(Color.Parse("#CBD5E1"));
     private static readonly IBrush Accent = new SolidColorBrush(Color.Parse("#FB923C"));
-    private static readonly FontFamily Font = new("Segoe UI");
+    private readonly FontFamily font = new(languageFont is null ? "Segoe UI" : $"{languageFont}, Segoe UI");
 
     // The logo's largest drawing is 256 pixels; larger than that it would blur.
     private const double LogoPixels = 256;
@@ -67,7 +68,7 @@ internal sealed class Composer(string rawDirectory, string outDirectory, string 
                     EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
                     GradientStops = { new GradientStop(Slate900, 0), new GradientStop(Slate800, 0.55), new GradientStop(Teal950, 1) }
                 },
-                FontFamily = Font,
+                FontFamily = font,
                 Content = content
             };
             RenderOptions.SetTextRenderingMode(window, TextRenderingMode.Antialias);

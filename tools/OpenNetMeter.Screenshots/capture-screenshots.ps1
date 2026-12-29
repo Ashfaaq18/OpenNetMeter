@@ -11,6 +11,10 @@ The full guide is README.md in this folder.
 .PARAMETER Only
 Capture just these scenes (ids from shots.json) and the compositions that show them.
 
+.PARAMETER Language
+Make the Store screenshots in these languages (codes from "languages" in shots.json, or "all") instead of the
+English images: the app in that language with a translated headline, in Resources\screenshots\store\<code>.
+
 .PARAMETER PublishSite
 After a successful run, copy the website's images and data into the website repository. Nothing is committed.
 
@@ -38,9 +42,14 @@ powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1 -PublishSite
+
+.EXAMPLE
+powershell -ExecutionPolicy Bypass -File tools\OpenNetMeter.Screenshots\capture-screenshots.ps1 -Language all
+The Store screenshots in every other language.
 #>
 param(
     [string[]]$Only,
+    [string[]]$Language,
     [switch]$PublishSite,
     [string]$SitePath,
     [switch]$Describe,
@@ -66,6 +75,7 @@ $siteData = Join-Path $SitePath "app\features\screenshots.json"
 
 if ($PublishSite) {
     if ($Only) { throw "-PublishSite publishes a full run; leave -Only out." }
+    if ($Language) { throw "-PublishSite publishes the English run; leave -Language out." }
     if (-not (Test-Path (Join-Path $SitePath "package.json"))) {
         throw "The website repository was not found at $SitePath. Pass -SitePath."
     }
@@ -79,6 +89,24 @@ $toolArgs = @("--out", $OutputPath)
 if ($Only) { $toolArgs += @("--only", ($Only -join ",")) }
 if ($Describe) { $toolArgs += "--describe" }
 if ($List) { $toolArgs += "--list" }
+
+if ($Language) {
+    # One run per language: the app reads its language and region once, when it starts.
+    # With -File, PowerShell passes "de,es" as one value, so the commas are split here.
+    $codes = @($Language | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($codes -contains "all") {
+        $codes = @(dotnet run --project $project --configuration $Configuration --no-build -- --list-languages)
+        if ($LASTEXITCODE -ne 0) { throw "The languages could not be read from shots.json." }
+    }
+    foreach ($code in $codes) {
+        Write-Host ""
+        Write-Host "Store screenshots in $code"
+        dotnet run --project $project --configuration $Configuration --no-build -- @toolArgs --language $code
+        if ($LASTEXITCODE -ne 0) { throw "The screenshot run for $code failed (exit code $LASTEXITCODE)." }
+    }
+    if (-not $List) { Write-Host "Look them over: $(Join-Path $OutputPath 'store')\<language>" }
+    return
+}
 
 dotnet run --project $project --configuration $Configuration --no-build -- @toolArgs
 if ($LASTEXITCODE -ne 0) { throw "The screenshot run failed (exit code $LASTEXITCODE); nothing was published." }

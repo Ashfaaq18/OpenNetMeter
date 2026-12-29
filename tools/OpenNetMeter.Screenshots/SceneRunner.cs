@@ -161,15 +161,15 @@ internal sealed class SceneRunner(Manifest manifest, string manifestDirectory, A
         return new World(capture, widget, widgetService, main);
     }
 
-    /// <summary>A fresh install's settings, in English, plus whatever the scene changes.</summary>
-    private static void ApplySettings(SceneState state, bool dark)
+    /// <summary>A fresh install's settings, in the run's language, plus whatever the scene changes.</summary>
+    private void ApplySettings(SceneState state, bool dark)
     {
         var current = SettingsManager.Current;
         var defaults = new AppSettings();
         foreach (var property in typeof(AppSettings).GetProperties())
             property.SetValue(current, property.GetValue(defaults));
 
-        current.Language = "en";
+        current.Language = manifest.Language;
         current.DarkMode = dark;
 
         foreach (var (name, value) in state.Settings)

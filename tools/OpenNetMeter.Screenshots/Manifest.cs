@@ -6,8 +6,18 @@ namespace OpenNetMeter.Screenshots;
 /// <summary>tools/OpenNetMeter.Screenshots/shots.json: what to capture. See tools/OpenNetMeter.Screenshots/README.md for every field.</summary>
 internal sealed class Manifest
 {
-    /// <summary>Windows region used for dates and numbers (the app's texts are English).</summary>
+    /// <summary>Windows region used for dates and numbers in the English images.</summary>
     public string Culture { get; set; } = "en-US";
+
+    /// <summary>The app language the images are in. English unless <see cref="UseLanguage"/> was called.</summary>
+    [JsonIgnore]
+    public string Language { get; private set; } = "en";
+
+    /// <summary>
+    /// The other languages Store screenshots are made in, each with the Windows region whose date and number formats
+    /// its images use: { "de": "de-DE" }. A composition is made in a language when its "translations" has that code.
+    /// </summary>
+    public Dictionary<string, string> Languages { get; set; } = [];
 
     /// <summary>The date and time the demo world is frozen at.</summary>
     public DateTime Now { get; set; } = new(2026, 12, 10, 19, 42, 0);
@@ -87,9 +97,63 @@ internal sealed class Manifest
                 if (!shots.Contains(shot))
                     throw new InvalidDataException($"{path}: composition \"{composition.Id}\" uses \"{shot}\", which no scene makes; write it as <scene id>-<theme>.");
             }
+
+            foreach (var (code, words) in composition.Translations)
+            {
+                if (!manifest.Languages.ContainsKey(code))
+                    throw new InvalidDataException($"{path}: composition \"{composition.Id}\" has a translation for \"{code}\", which is not in the manifest's \"languages\".");
+                if (string.IsNullOrWhiteSpace(words.Headline))
+                    throw new InvalidDataException($"{path}: composition \"{composition.Id}\" needs a \"headline\" in its \"{code}\" translation.");
+            }
+        }
+
+        foreach (var (code, region) in manifest.Languages)
+        {
+            if (string.IsNullOrWhiteSpace(region))
+                throw new InvalidDataException($"{path}: language \"{code}\" needs a Windows region, such as \"de-DE\".");
         }
 
         return manifest;
+    }
+
+    /// <summary>
+    /// Narrows this manifest to one of <see cref="Languages"/>: only the compositions that have words in it, each in a
+    /// folder of that language ("store/01-summary" becomes "store/de/01-summary"), and only the scenes they show.
+    /// The website's markers and the website's and README's copies exist in English only, so the scenes lose them.
+    /// </summary>
+    public void UseLanguage(string code)
+    {
+        var known = Languages.Keys.FirstOrDefault(k => string.Equals(k, code, StringComparison.OrdinalIgnoreCase))
+            ?? throw new ArgumentException($"No language \"{code}\" in the manifest's \"languages\" (it has {(Languages.Count > 0 ? string.Join(", ", Languages.Keys) : "none")}).");
+
+        Language = known;
+        Culture = Languages[known];
+        Compositions = Compositions
+            .Where(c => c.Translations.ContainsKey(known))
+            .Select(c =>
+            {
+                var words = c.Translations[known];
+                var slash = c.Id.IndexOf('/');
+                return new Composition
+                {
+                    Id = $"{c.Id[..slash]}/{known}{c.Id[slash..]}",
+                    Size = c.Size,
+                    Layout = c.Layout,
+                    Shots = c.Shots,
+                    Headline = words.Headline,
+                    Text = words.Text
+                };
+            })
+            .ToList();
+
+        var shown = Compositions.SelectMany(c => c.Shots).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Scenes = Scenes.Where(s => s.Themes.Any(t => shown.Contains($"{s.Id}-{t}"))).ToList();
+        foreach (var scene in Scenes)
+        {
+            scene.Themes = scene.Themes.Where(t => shown.Contains($"{scene.Id}-{t}")).ToList();
+            scene.Pins = [];
+            scene.For = [];
+        }
     }
 
     internal static readonly JsonSerializerOptions JsonOptions = new()
@@ -215,6 +279,17 @@ internal sealed class Composition
     /// <summary>The captured images it shows, each as "scene id-theme", for example "summary-light".</summary>
     public List<string> Shots { get; set; } = [];
 
+    public string? Headline { get; set; }
+
+    public string? Text { get; set; }
+
+    /// <summary>The headline and text in other languages, by the codes in the manifest's "languages".</summary>
+    public Dictionary<string, CompositionWords> Translations { get; set; } = [];
+}
+
+/// <summary>A composition's words in one language.</summary>
+internal sealed class CompositionWords
+{
     public string? Headline { get; set; }
 
     public string? Text { get; set; }

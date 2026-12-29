@@ -6,6 +6,11 @@
   "scale": 2,
   "adapter": "Wi-Fi(Maple-5G)",
 
+  // The other languages the Store screenshots are made in (capture-screenshots.ps1 -Language all), each with the
+  // Windows region whose date and number formats its images use. A composition takes part by giving its words in
+  // "translations"; its images go to store/<code>.
+  "languages": { "de": "de-DE", "es": "es-ES", "zh-Hans": "zh-CN" },
+
   // "for" says where a scene's images go besides raw: "site" (opennetmeter.com) and "github" (the README).
   // "pins" are the numbered markers of the website's feature tour; its text for each number is in the site's
   // app/features/page.tsx.
@@ -231,44 +236,80 @@
     }
   ],
 
-  // Images put together from the ones above. The id is also the file: store/01-summary.png. English only for now.
+  // Images put together from the ones above. The id is also the file: store/01-summary.png. The ones with "translations" are also made in
+  // those languages, as store/<code>/01-summary.png; use the app's own words there (Strings.<code>.resx).
   // Store screenshots are 1920 x 1080 (the Store wants at least 1366 x 768); it shows them in this order.
   "compositions": [
     {
       "id": "store/01-summary", "size": [1920, 1080], "layout": "side", "shots": ["summary-light"],
       "headline": "See what is using your internet",
-      "text": "Live download and upload speed, and how much data each app has used, updated every second."
+      "text": "Live download and upload speed, and how much data each app has used, updated every second.",
+      "translations": {
+        "de": { "headline": "Sehen, was Ihr Internet nutzt", "text": "Download- und Upload-Geschwindigkeit in Echtzeit und der Datenverbrauch jeder App, jede Sekunde aktualisiert." },
+        "es": { "headline": "Vea qué está usando su internet", "text": "Velocidad de descarga y de subida en tiempo real, y cuántos datos ha usado cada aplicación, actualizado cada segundo." },
+        "zh-Hans": { "headline": "看看是什么在用您的网络", "text": "实时下载和上传速度，以及每个应用用了多少流量，每秒更新。" }
+      }
     },
     {
       "id": "store/02-history", "size": [1920, 1080], "layout": "side", "shots": ["history-light"],
       "headline": "Look back over any period",
-      "text": "Per-app totals for any date range and network. Keep 60 days, a year, or everything."
+      "text": "Per-app totals for any date range and network. Keep 60 days, a year, or everything.",
+      "translations": {
+        "de": { "headline": "Jeden Zeitraum nachsehen", "text": "Verbrauch pro App für jeden Zeitraum und jedes Netzwerk. Bewahren Sie 60 Tage, ein Jahr oder alles auf." },
+        "es": { "headline": "Consulte cualquier periodo", "text": "Totales por aplicación para cualquier intervalo de fechas y red. Conserve 60 días, un año o todo." },
+        "zh-Hans": { "headline": "回看任意时间段", "text": "按应用查看任意日期范围和网络的用量。可保留 60 天、一年或全部记录。" }
+      }
     },
     {
       "id": "store/03-recording", "size": [1920, 1080], "layout": "side", "shots": ["recording-light"],
       "headline": "Record a download, a game or a call",
-      "text": "Press Record, then Stop, and see exactly what each app used in between."
+      "text": "Press Record, then Stop, and see exactly what each app used in between.",
+      "translations": {
+        "de": { "headline": "Download, Spiel oder Anruf aufzeichnen", "text": "Klicken Sie auf „Aufzeichnen“, dann auf „Stopp“, und sehen Sie genau, was jede App dazwischen verbraucht hat." },
+        "es": { "headline": "Grabe una descarga, un juego o una llamada", "text": "Pulse Grabar y después Detener, y vea exactamente cuánto usó cada aplicación entre ambos." },
+        "zh-Hans": { "headline": "录制一次下载、游戏或通话", "text": "按下“录制”，再按“停止”，即可准确看到这段时间内每个应用的用量。" }
+      }
     },
     {
       "id": "store/04-usage-limit", "size": [1920, 1080], "layout": "side", "shots": ["usage-limit-light"],
       "headline": "Set a data limit",
-      "text": "A daily or monthly limit for a network, with a notification when you reach it and an optional early warning."
+      "text": "A daily or monthly limit for a network, with a notification when you reach it and an optional early warning.",
+      "translations": {
+        "de": { "headline": "Ein Datenlimit festlegen", "text": "Ein tägliches oder monatliches Limit für ein Netzwerk, mit Benachrichtigung beim Erreichen und optionaler Vorwarnung." },
+        "es": { "headline": "Fije un límite de datos", "text": "Un límite diario o mensual para una red, con una notificación al alcanzarlo y un aviso previo opcional." },
+        "zh-Hans": { "headline": "设置流量限额", "text": "为某个网络设置每日或每月限额，达到时发出通知，还可选择提前提醒。" }
+      }
     },
     {
       "id": "store/05-taskbar-widget", "size": [1920, 1080], "layout": "stack",
       "shots": ["taskbar-widget-large-dark", "taskbar-widget-large-light"],
       "headline": "Live speeds in your taskbar",
-      "text": "The mini widget sits inside the taskbar on any screen edge, or floats anywhere as a small window."
+      "text": "The mini widget sits inside the taskbar on any screen edge, or floats anywhere as a small window.",
+      "translations": {
+        "de": { "headline": "Geschwindigkeit in der Taskleiste", "text": "Das Mini-Widget sitzt in der Taskleiste an jedem Bildschirmrand oder schwebt als kleines Fenster an beliebiger Stelle." },
+        "es": { "headline": "Velocidad en su barra de tareas", "text": "El miniwidget se coloca dentro de la barra de tareas en cualquier borde de la pantalla, o flota en cualquier lugar como una ventana pequeña." },
+        "zh-Hans": { "headline": "任务栏里的实时网速", "text": "迷你悬浮窗可以嵌入任意屏幕边缘的任务栏，也可以作为小窗口悬浮在任意位置。" }
+      }
     },
     {
       "id": "store/06-report", "size": [1920, 1080], "layout": "side", "shots": ["html-report-light"],
       "headline": "Export and share",
-      "text": "Save your usage as CSV, JSON, or a single offline HTML report."
+      "text": "Save your usage as CSV, JSON, or a single offline HTML report.",
+      "translations": {
+        "de": { "headline": "Exportieren und teilen", "text": "Speichern Sie Ihren Verbrauch als CSV, JSON oder als einzelnen Offline-HTML-Bericht." },
+        "es": { "headline": "Exporte y comparta", "text": "Guarde su consumo como CSV, JSON o un único informe HTML sin conexión." },
+        "zh-Hans": { "headline": "导出与分享", "text": "将用量保存为 CSV、JSON 或一份可离线查看的 HTML 报告。" }
+      }
     },
     {
       "id": "store/07-dark-mode", "size": [1920, 1080], "layout": "side", "shots": ["summary-dark"],
       "headline": "Light and dark",
-      "text": "Switch the whole app between light and dark in Settings."
+      "text": "Switch the whole app between light and dark in Settings.",
+      "translations": {
+        "de": { "headline": "Hell und dunkel", "text": "Schalten Sie die ganze App in den Einstellungen zwischen hell und dunkel um." },
+        "es": { "headline": "Claro y oscuro", "text": "Cambie toda la aplicación entre claro y oscuro en Configuración." },
+        "zh-Hans": { "headline": "浅色与深色", "text": "在“设置”中切换整个应用的浅色和深色外观。" }
+      }
     },
 
     // Store art (Partner Center, Store listing, "Store logos"): 9:16 poster art and 1:1 box art.

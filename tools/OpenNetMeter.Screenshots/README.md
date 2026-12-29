@@ -19,7 +19,7 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 | `raw` | Every scene, twice the on-screen size | the folders below | no |
 | `site` | The website's images and `screenshots.json` (sizes and marker positions) | `-PublishSite` | no |
 | `github` | The README's images | [README.md](../../README.md), from the release they picture (see [README images](#readme-images)) | from that release |
-| `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art | uploaded by hand in Partner Center | no |
+| `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art, and `store\<language>` the screenshots in that language (made with `-Language`) | uploaded by hand in Partner Center | no |
 | `social` | `website-card.png` (1200 x 630) and `github-preview.png` (1280 x 640) | uploaded by hand | no |
 
 ## Script options
@@ -27,6 +27,7 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 | Option | What it does |
 | --- | --- |
 | `-Only summary,history` | Capture just those scenes, and the compositions that show them. |
+| `-Language all` | Make the Store screenshots in the other languages instead (or name some: `-Language de,es`). See [Other languages](#other-languages). |
 | `-PublishSite` | After a successful full run, copy `site` into the website repository. It commits nothing. |
 | `-SitePath <folder>` | The website repository, when it is not `..\OpenNetMeter-Site`. |
 | `-Describe` | Also print what each captured scene shows that a pin can point at. |
@@ -40,7 +41,7 @@ The images show the app as it is in the source, so they must not reach the READM
 1. Run the script. Look over `Resources\screenshots\index.html`.
 2. Commit `Resources\screenshots\github` with the release (never before it) if `git status` shows changes there, and make sure the README shows them (see [README images](#readme-images)).
 3. Website: run the script with `-PublishSite`, then review, commit and deploy the website repository as usual. If the release added a control that the feature tour should explain, see [Markers](#markers-pins).
-4. Microsoft Store: in Partner Center, replace the listing's screenshots with `store\01-...png` onward, in that order. Only English is made for now.
+4. Microsoft Store: run the script with `-Language all` too. In Partner Center, replace the English listing's screenshots with `store\01-...png` onward, in that order, and each other language's with `store\<language>\01-...png` onward.
 5. GitHub social preview (repository Settings, Social preview): upload `social\github-preview.png` when it has changed.
 6. If the tray menu, the widget inside the real taskbar or the notification changed, redo the [hand-made images](#hand-made-images).
 
@@ -148,6 +149,29 @@ A composition puts captured images on the brand background with a headline. Its 
 `layout` is `side` (text left, one image right), `stack` (text on top, images under it) or `logo` (logo and name, for Store art). `shots` are raw images as `<scene id>-<theme>`. An image is never drawn larger than its own pixels; when a small scene should fill the picture, give that scene a larger `scale`.
 
 The Store accepts PNG screenshots of at least 1366 x 768 and shows them in the order uploaded. The poster (720 x 1080) and box art (1080 x 1080) are optional Store logos; the logo's largest drawing is 256 pixels, which is why they are not made at the larger sizes the Store also accepts.
+
+### Other languages
+
+The Store has a listing per language, and each wants its own screenshots. `-Language all` makes them: the same scenes with the app in that language, under a translated headline, as `store\<code>\01-summary.png` and so on. Its captures go to `raw\<code>`. The English images are not touched by such a run, and a plain run leaves the languages' folders alone.
+
+The languages are in `"languages"` at the top of shots.json, each with the Windows region whose date and number formats its images use:
+
+```jsonc
+"languages": { "de": "de-DE", "es": "es-ES", "zh-Hans": "zh-CN" },
+```
+
+A composition is made in a language when it has words for it:
+
+```jsonc
+"translations": {
+  "de": { "headline": "Ein Datenlimit festlegen", "text": "Ein tägliches oder monatliches Limit für ein Netzwerk, ..." }
+}
+```
+
+- Use the app's own words for anything the image shows (a tab, a button, a setting); they are in `OpenNetMeter\Localization\Strings.<code>.resx`.
+- A headline wraps between words only. Look at the result when a language has long words: the text column is about a third of the image.
+- To add a language the app has gained: add it to `"languages"` and give the Store compositions their words in it.
+- The website's and the README's images, the markers and the Store art exist in English only.
 
 ### Hand-made images
 
