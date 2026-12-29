@@ -233,10 +233,18 @@ internal sealed class SceneRunner(Manifest manifest, string manifestDirectory, A
         }
 
         Renderer.Enlarge(window, ScaleOf(scene));
+        var (sceneWidth, sceneHeight) = (window.Width, window.Height);
 
         try
         {
             window.Show();
+            // The app fits its main window to the screen as it opens. The headless screen is 1280 pixels tall, which
+            // a tall scene enlarged for sharpness exceeds, so the scene's own size is put back.
+            Renderer.Pump();
+            if (!double.IsNaN(sceneWidth))
+                window.Width = sceneWidth;
+            if (!double.IsNaN(sceneHeight))
+                window.Height = sceneHeight;
             Play(world, state);
 
             if (state.Tab == SceneTab.History && state.HistoryProfile is { } profile)
@@ -371,7 +379,7 @@ internal sealed class SceneRunner(Manifest manifest, string manifestDirectory, A
 
         // What WindowsTaskbarWidgetHost does: the widget is as thick as the taskbar and as long as its content,
         // and takes its colours from the taskbar (the Windows mode), not from the app's theme.
-        world.Widget.SetInTaskbar(true);
+        world.Widget.SetPlacement(inTaskbar: true, waitingForTaskbar: false);
         world.Widget.IsTaskbarVertical = state.Vertical;
         var window = new TaskbarWidgetWindow
         {
