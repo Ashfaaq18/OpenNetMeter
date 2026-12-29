@@ -569,6 +569,21 @@ Möchten Sie trotzdem fortfahren?</value>
   <data name="Update_OpenFailed" xml:space="preserve">
     <value>Der Download-Link konnte nicht geöffnet werden.</value>
   </data>
+  <data name="Settings_InstallUpdate" xml:space="preserve">
+    <value>Update installieren</value>
+  </data>
+  <data name="Update_Installing" xml:space="preserve">
+    <value>Das Update wird installiert. OpenNetMeter wird neu gestartet.</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>Das Update konnte hier nicht installiert werden. Der Microsoft Store wird geöffnet.</value>
+  </data>
+  <data name="Update_NotificationTitle" xml:space="preserve">
+    <value>Update für OpenNetMeter verfügbar</value>
+  </data>
+  <data name="Update_NotificationMessage" xml:space="preserve">
+    <value>Version {0} ist bereit. Öffnen Sie die Einstellungen in OpenNetMeter, um sie zu installieren.</value>
+  </data>
   <data name="Widget_Open" xml:space="preserve">
     <value>Öffnen</value>
   </data>

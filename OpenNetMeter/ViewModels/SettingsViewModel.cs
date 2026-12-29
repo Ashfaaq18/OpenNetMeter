@@ -58,6 +58,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     // Builds the message in the current language; null when there is none.
     private Func<string>? getUpdateStatusMessage;
     private string downloadUrl = string.Empty;
+    private StoreUpdateService? storeUpdates;
     private int selectedRetentionIndex;
     private string foreverRetentionWarning = string.Empty;
     private bool isExporting;
@@ -785,8 +786,50 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    // Store (MSIX) builds are updated by the Microsoft Store, so the GitHub update check is hidden there.
-    public bool ShowUpdateCheck { get; } = !AppPackage.IsPackaged;
+    // A Store (MSIX) build is updated through the Microsoft Store (see StoreUpdateService), never from GitHub.
+    public bool ShowUpdateCheck => storeUpdates != null || !AppPackage.IsPackaged;
+
+    /// <summary>True when updates come from the Microsoft Store, which installs them itself.</summary>
+    public bool IsStoreUpdate => storeUpdates != null;
+
+    /// <summary>Makes the update row show, and act on, the Store's updates. Call once, on the UI thread.</summary>
+    internal void AttachStoreUpdates(StoreUpdateService updates)
+    {
+        storeUpdates = updates;
+        updates.Changed += ApplyStoreUpdateStatus;
+        OnPropertyChanged(nameof(ShowUpdateCheck));
+        OnPropertyChanged(nameof(IsStoreUpdate));
+        ApplyStoreUpdateStatus();
+    }
+
+    private void ApplyStoreUpdateStatus()
+    {
+        if (storeUpdates is not { } updates)
+            return;
+
+        string version = FormatVersion(updates.AvailableVersion);
+        IsCheckingForUpdates = updates.Status is StoreUpdateStatus.Checking or StoreUpdateStatus.Installing;
+        IsUpdateAvailable = updates.Status is StoreUpdateStatus.Available or StoreUpdateStatus.InstallFailed;
+        Func<string>? message = updates.Status switch
+        {
+            StoreUpdateStatus.Checking => () => Strings.Update_Checking,
+            StoreUpdateStatus.UpToDate => () => Strings.Update_UpToDate,
+            StoreUpdateStatus.Available => () => Localizer.Format(Strings.Update_Available, version),
+            StoreUpdateStatus.Installing => () => Strings.Update_Installing,
+            StoreUpdateStatus.InstallFailed => () => Strings.Update_InstallFailed,
+            StoreUpdateStatus.CheckFailed => () => Strings.Update_CheckFailed,
+            _ => null,
+        };
+        SetUpdateStatus(message);
+    }
+
+    private async Task InstallStoreUpdateAsync(StoreUpdateService updates)
+    {
+        await updates.InstallAsync();
+        // The Store's dialog could not do it; its page for the app can.
+        if (updates.Status == StoreUpdateStatus.InstallFailed)
+            externalLinkService.Open(ExternalLinks.StoreProductUri);
+    }
 
     public ICommand ResetDataCommand { get; }
     public ICommand ExportAllCommand { get; }
@@ -875,6 +918,12 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
     private async Task CheckForUpdatesAsync()
     {
+        if (storeUpdates != null)
+        {
+            await storeUpdates.CheckAsync(automatic: false);
+            return;
+        }
+
         if (!ShowUpdateCheck)
             return;
 
@@ -931,6 +980,12 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
     private void DownloadUpdate()
     {
+        if (storeUpdates != null)
+        {
+            _ = InstallStoreUpdateAsync(storeUpdates);
+            return;
+        }
+
         if (!ShowUpdateCheck)
             return;
 

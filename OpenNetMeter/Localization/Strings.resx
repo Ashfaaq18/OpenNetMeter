@@ -640,6 +640,22 @@ Do you still want to continue?</value>
   <data name="Update_OpenFailed" xml:space="preserve">
     <value>Error launching update download URL.</value>
   </data>
+  <data name="Settings_InstallUpdate" xml:space="preserve">
+    <value>Install update</value>
+  </data>
+  <data name="Update_Installing" xml:space="preserve">
+    <value>Installing the update. OpenNetMeter will restart.</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>The update could not be installed here. Opening the Microsoft Store.</value>
+  </data>
+  <data name="Update_NotificationTitle" xml:space="preserve">
+    <value>OpenNetMeter update available</value>
+  </data>
+  <data name="Update_NotificationMessage" xml:space="preserve">
+    <value>Version {0} is ready. Open Settings in OpenNetMeter to install it.</value>
+    <comment>{0} is a version number.</comment>
+  </data>
   <data name="Widget_Open" xml:space="preserve">
     <value>Open</value>
     <comment>Opens the main window.</comment>

@@ -36,10 +36,11 @@ The Application does not use elevated privileges for any purpose other than enab
 
 ## 4. User-Initiated Online Features
 
-The Application never connects to the internet in the background. The following actions contact an online service only when the user clicks them:
+The Application does not connect to the internet in the background, with one exception in the Microsoft Store version: its update check, described below. The following actions contact an online service only when the user clicks them:
 
 - **Search about a process.** The Summary and History tabs include a search action for each listed process. When the user clicks it, the Application opens a Google search for that process name in the user's default web browser. No usage or traffic data accompanies the process name. The search is handled by the browser and is subject to Google's privacy policy.
-- **Check for updates.** When the user clicks "Check for updates" in Settings, the Application requests information about the latest release from GitHub (`api.github.com`). As with any web request, GitHub receives the device's IP address and basic request details (including an "OpenNetMeter" user-agent). No usage data is sent. The request is subject to GitHub's privacy statement.
+- **Check for updates (downloadable version).** When the user clicks "Check for updates" in Settings, the Application requests information about the latest release from GitHub (`api.github.com`). As with any web request, GitHub receives the device's IP address and basic request details (including an "OpenNetMeter" user-agent). No usage data is sent. The request is subject to GitHub's privacy statement.
+- **Updates in the Microsoft Store version.** The Microsoft Store version does not contact GitHub for updates. It asks the Microsoft Store, through Windows, whether a newer version is available: a few minutes after it starts, every six hours while it runs, and when the user clicks "Check for updates". If there is one, the Store downloads and installs it, either automatically or after the user clicks "Install update". These requests are made by Windows' Store services and are subject to the Microsoft Privacy Statement. The Application sends no usage data with them.
 - **Project page links.** The repository link in the About dialog, and the "Download Update" button shown after an update check finds a newer version, open GitHub pages in the user's default web browser.
 - **Support link.** The "Support OpenNetMeter" links in Settings and the About dialog open the project's Buy Me a Coffee page (`buymeacoffee.com`) in the user's default web browser. The Application itself sends nothing to that site; the page is handled by the browser and is subject to Buy Me a Coffee's privacy policy.
 
@@ -61,7 +62,7 @@ The Application may disclose information only:
 
 ## 7. Third-Party Components and Telemetry
 
-The Application relies on local operating system APIs and Windows networking features required to observe traffic and present usage statistics. The Application does not include third-party telemetry, analytics, crash-reporting, or auto-update frameworks. Data collection is limited to locally generated network usage metadata necessary for the Application's core functionality, and the user-initiated features described in Section 4.
+The Application relies on local operating system APIs and Windows networking features required to observe traffic and present usage statistics. The Application does not include third-party telemetry, analytics, crash-reporting, or auto-update frameworks; the Microsoft Store version is updated by the Microsoft Store itself, as described in Section 4. Data collection is limited to locally generated network usage metadata necessary for the Application's core functionality, and the features described in Section 4.
 
 The Application also uses local SQLite storage for historical usage records and standard Windows system interfaces for network monitoring. No remote telemetry services are configured as part of the application's normal operation.
 

@@ -23,6 +23,7 @@
 
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
     <Compile Remove="Services\WindowsToastNotifier.cs" />
+    <Compile Remove="Services\WindowsStoreUpdateClient.cs" />
   </ItemGroup>
 
   <ItemGroup>

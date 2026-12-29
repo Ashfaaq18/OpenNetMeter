@@ -56,7 +56,14 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
     /// A Windows toast; the limit's stays on screen until it is dismissed, the early warning's for the usual few
     /// seconds. Falls back to a tray icon's notification, like the hint above, if Windows can't show it.
     /// </summary>
-    public async void ShowUsageLimitAlert(Window mainWindow, UsageLimitAlert alert, Action onClick)
+    public void ShowUsageLimitAlert(Window mainWindow, UsageLimitAlert alert, Action onClick) =>
+        ShowAlert(mainWindow, alert.Title, alert.Message, alert.IsLimitReached, onClick);
+
+    /// <summary>Shown like the usage limit's and in the same place, so one replaces the other. Stays until dismissed.</summary>
+    public void ShowUpdateAvailable(Window mainWindow, string title, string message, Action onClick) =>
+        ShowAlert(mainWindow, title, message, untilDismissed: true, onClick);
+
+    private async void ShowAlert(Window mainWindow, string title, string message, bool untilDismissed, Action onClick)
     {
         try
         {
@@ -66,7 +73,7 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
         }
         catch (Exception ex)
         {
-            EventLogger.Error("Failed to show a usage limit notification", ex);
+            EventLogger.Error("Failed to show a notification", ex);
         }
 
         bool TryShowToast()
@@ -76,9 +83,9 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
             {
                 toastNotifier ??= new WindowsToastNotifier();
                 return toastNotifier.TryShow(
-                    alert.Title,
-                    alert.Message,
-                    untilDismissed: alert.IsLimitReached,
+                    title,
+                    message,
+                    untilDismissed,
                     onClick: () => Dispatcher.UIThread.Post(onClick),
                     onFailed: () => Dispatcher.UIThread.Post(ShowFallback));
             }
@@ -88,7 +95,7 @@ public sealed class WindowsTrayNotificationService : ITrayNotificationService
 
         // Windows drops this kind of notification when its icon goes, so the icon stays longer than the hint's.
         void ShowFallback() =>
-            Show(usageLimitAlert, mainWindow, alert.Title, alert.Message, TimeSpan.FromSeconds(60), onClick);
+            Show(usageLimitAlert, mainWindow, title, message, TimeSpan.FromSeconds(60), onClick);
     }
 
     public void Dispose()

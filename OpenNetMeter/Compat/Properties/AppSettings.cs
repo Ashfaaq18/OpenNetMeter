@@ -57,4 +57,9 @@ public class AppSettings
     // The highest alert already shown (Models.UsageLimitLevel) and the period and network it was shown for.
     public string UsageLimitAlertedKey { get; set; } = string.Empty;
     public int UsageLimitAlertedLevel { get; set; }
+
+    // Store build (see Services.StoreUpdateService): the update the user was last told about, so each is announced
+    // once, and the one last installed without asking, so one that didn't take isn't tried again and again.
+    public string StoreUpdateNotifiedVersion { get; set; } = string.Empty;
+    public string StoreUpdateAttemptedVersion { get; set; } = string.Empty;
 }

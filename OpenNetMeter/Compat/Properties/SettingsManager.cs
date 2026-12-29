@@ -86,6 +86,8 @@ internal static class SettingsManager
                 Current.UsageLimitWarningPercent = GetInt(root, nameof(AppSettings.UsageLimitWarningPercent), Current.UsageLimitWarningPercent);
                 Current.UsageLimitAlertedKey = GetString(root, nameof(AppSettings.UsageLimitAlertedKey), Current.UsageLimitAlertedKey);
                 Current.UsageLimitAlertedLevel = GetInt(root, nameof(AppSettings.UsageLimitAlertedLevel), Current.UsageLimitAlertedLevel);
+                Current.StoreUpdateNotifiedVersion = GetString(root, nameof(AppSettings.StoreUpdateNotifiedVersion), Current.StoreUpdateNotifiedVersion);
+                Current.StoreUpdateAttemptedVersion = GetString(root, nameof(AppSettings.StoreUpdateAttemptedVersion), Current.StoreUpdateAttemptedVersion);
             }
             catch (Exception ex)
             {
@@ -164,6 +166,8 @@ internal static class SettingsManager
             root[nameof(AppSettings.UsageLimitWarningPercent)] = Current.UsageLimitWarningPercent;
             root[nameof(AppSettings.UsageLimitAlertedKey)] = Current.UsageLimitAlertedKey;
             root[nameof(AppSettings.UsageLimitAlertedLevel)] = Current.UsageLimitAlertedLevel;
+            root[nameof(AppSettings.StoreUpdateNotifiedVersion)] = Current.StoreUpdateNotifiedVersion;
+            root[nameof(AppSettings.StoreUpdateAttemptedVersion)] = Current.StoreUpdateAttemptedVersion;
 
             var json = root.ToJsonString(new JsonSerializerOptions
             {

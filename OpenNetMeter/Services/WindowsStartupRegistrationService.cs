@@ -187,7 +187,7 @@ public sealed class WindowsStartupRegistrationService : IStartupRegistrationServ
         }
     }
 
-    private static (string path, string? arguments) ResolveLaunchCommand(bool startMinimized)
+    internal static (string path, string? arguments) ResolveLaunchCommand(bool startMinimized)
     {
         string? processPath = Environment.ProcessPath;
         string minimizedArgument = startMinimized ? " /StartMinimized" : string.Empty;

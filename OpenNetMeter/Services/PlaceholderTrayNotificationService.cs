@@ -14,6 +14,10 @@ public sealed class PlaceholderTrayNotificationService : ITrayNotificationServic
     {
     }
 
+    public void ShowUpdateAvailable(Window mainWindow, string title, string message, Action onClick)
+    {
+    }
+
     public void Dispose()
     {
     }

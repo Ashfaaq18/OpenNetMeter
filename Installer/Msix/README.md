@@ -43,7 +43,17 @@ and only needs to be run when the app icon changes.
 - Usage limit notifications can only be dismissed: there is no "Open OpenNetMeter" button, and clicking one just
   closes it. Windows answers a click on a packaged app's notification by starting its exe, which requires
   administrator rights, so the click would bring up a UAC prompt even with the app running.
-- The GitHub update check is hidden in Settings (`AppPackage.IsPackaged`): updates come from the Store.
+- Updates come from the Store, never from GitHub. The Store alone only updates an app that is closed, and this one
+  runs from sign-in to shutdown, so the app drives the update itself (`StoreUpdateService`):
+  - It asks the Store three minutes after it starts, every six hours, and on "Check for updates" in Settings.
+  - On its own check it downloads and installs without asking when the Store allows that (automatic app updates on,
+    not a metered network), the main window is closed and no recording is running. Otherwise, and when an install it
+    tried did not take, it shows one notification per version and an "Install update" button in Settings.
+  - Windows closes the app to install. Its request to close doesn't reach an app that runs as administrator, so it
+    ends the process after 30 seconds and does not start it again (`RegisterApplicationRestart` is called, but did
+    not restart the app on Windows 10 22H2). So before the install the app registers a task, `OpenNetMeterAfterUpdate`
+    in the Task Scheduler root, that starts the alias every minute for an hour. The new version removes it at startup,
+    and one that is never used deletes itself.
 - Where the data lives depends on whether `%LOCALAPPDATA%\OpenNetMeter` already exists when the packaged
   app first runs (Windows only redirects folders the package creates itself under AppData):
   - **It exists** (an MSI install is or was on the PC): the packaged app uses that folder directly, so it
@@ -91,6 +101,15 @@ Windows" while testing: the task name is shared with the MSI install. To unregis
 
 ```powershell
 Get-AppxPackage Ashfaaq18.OpenNetMeter | Remove-AppxPackage
+```
+
+The Store's update API only answers for a copy installed from the Store: a registered layout always reports "You
+have the latest version", so the Store side of an update can only be tried with a published package. What Windows
+does to the running app during an update can be tried by registering a layout with a higher version over it
+(a copy of `layout` with the `Version` in its `AppxManifest.xml` raised):
+
+```powershell
+Add-AppxPackage -Register <copy>\AppxManifest.xml -ForceApplicationShutdown
 ```
 
 On a PC with an MSI install, the packaged app reads and writes the real `%LOCALAPPDATA%\OpenNetMeter`

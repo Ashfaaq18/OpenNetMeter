@@ -44,6 +44,18 @@ public class SettingsSaveTests : IDisposable
     }
 
     [Fact]
+    public void Save_WritesEverySetting()
+    {
+        // Save and Load list the settings one by one, so a new one is easy to leave out: it then works until the
+        // app restarts and is silently back at its default.
+        SettingsManager.Save(SettingsPath);
+
+        var root = Assert.IsType<JsonObject>(JsonNode.Parse(File.ReadAllText(SettingsPath)));
+        foreach (var property in typeof(AppSettings).GetProperties())
+            Assert.True(root.ContainsKey(property.Name), $"{property.Name} is not saved");
+    }
+
+    [Fact]
     public void Save_KeepsKeysItDoesNotKnow_AndReplacesTheOnesItDoes()
     {
         File.WriteAllText(SettingsPath, "{ \"FromANewerVersion\": 5, \"WinWidth\": -1 }");

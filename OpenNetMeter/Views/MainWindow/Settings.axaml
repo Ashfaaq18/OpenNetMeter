@@ -559,7 +559,8 @@
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <PathIcon Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"
                           Foreground="{DynamicResource BrushWhite}" Width="14" Height="14"/>
-                <TextBlock Text="{DynamicResource Str.Settings_DownloadUpdate}" FontWeight="SemiBold"/>
+                <TextBlock Text="{DynamicResource Str.Settings_DownloadUpdate}" FontWeight="SemiBold" IsVisible="{Binding !IsStoreUpdate}"/>
+                <TextBlock Text="{DynamicResource Str.Settings_InstallUpdate}" FontWeight="SemiBold" IsVisible="{Binding IsStoreUpdate}"/>
               </StackPanel>
             </Button>
           </Grid>

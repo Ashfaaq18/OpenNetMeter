@@ -32,6 +32,11 @@ public partial class App : Application
     /// </summary>
     private static readonly TimeSpan PreWarmDelay = TimeSpan.FromSeconds(3);
 
+    // The Store build's own update checks (see StoreUpdateService). The first waits until startup is well over (and
+    // Windows only restarts an app after an update if it had run for a minute); the Store allows ten checks a day.
+    private static readonly TimeSpan FirstStoreUpdateCheckDelay = TimeSpan.FromMinutes(3);
+    private static readonly TimeSpan StoreUpdateCheckInterval = TimeSpan.FromHours(6);
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -163,6 +168,30 @@ public partial class App : Application
             var viewModel = new MainWindowViewModel(windowService, networkCaptureService, processIconService, externalLinkService, miniWidgetViewModel, miniWidgetService, startupRegistrationService, themeService, fileSaveDialogService, fileRevealService);
             mainViewModel = viewModel;
 
+            // The Store build updates itself while it runs: the Store alone only updates an app that is closed.
+            StoreUpdateService? storeUpdates = null;
+#if WINDOWS
+            if (AppPackage.IsPackaged && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17763))
+            {
+                AppRestart.RegisterForUpdates();
+                storeUpdates = new StoreUpdateService(
+                    new WindowsStoreUpdateClient(() => mainWindow?.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero),
+                    new WindowsAppRelaunch(),
+                    new SavedStoreUpdateMemory(),
+                    canRestartNow: () => mainWindow is not { IsVisible: true } && !viewModel.Summary.IsRecording);
+                viewModel.Settings.AttachStoreUpdates(storeUpdates);
+                storeUpdates.UserActionNeeded += version =>
+                {
+                    var window = EnsureMainWindow();
+                    trayNotificationService.ShowUpdateAvailable(
+                        window,
+                        Strings.Update_NotificationTitle,
+                        Localizer.Format(Strings.Update_NotificationMessage, $"{version.Major}.{version.Minor}.{Math.Max(version.Build, 0)}"),
+                        window.OpenFromTray);
+                };
+            }
+#endif
+
             // A click on the notification opens the window. (Its handle is for the fallback, which hangs off a window.)
             viewModel.UsageLimitAlertRaised += alert =>
             {
@@ -180,6 +209,8 @@ public partial class App : Application
                     Dispatcher.UIThread.Post(() =>
                     {
                         viewModel.OnCaptureStartCompleted();
+                        if (storeUpdates != null)
+                            StartStoreUpdateChecks(storeUpdates);
 
                         // A minimized launch never shows the main window, so its first-show cost would land on the
                         // user's first open. Pay it a few seconds from now, invisibly, while the app is idle.
@@ -254,6 +285,15 @@ public partial class App : Application
 
             return true;
         });
+    }
+
+    private static void StartStoreUpdateChecks(StoreUpdateService updates)
+    {
+        // This start may be the one an update asked for; either way its restart task has done its work.
+        _ = Task.Run(updates.ForgetRelaunch);
+        DispatcherTimer.RunOnce(() => _ = updates.CheckAsync(automatic: true), FirstStoreUpdateCheckDelay, DispatcherPriority.Background);
+        // Started timers are kept alive by the dispatcher.
+        new DispatcherTimer(StoreUpdateCheckInterval, DispatcherPriority.Background, (_, _) => _ = updates.CheckAsync(automatic: true)).Start();
     }
 
     /// <summary>
