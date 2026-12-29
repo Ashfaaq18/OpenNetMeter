@@ -1,0 +1,15 @@
+Live download and upload speed, with a chart that updates every second
+Data used by each app, live and in total
+Usage history per app for any date range and network
+Keep history for 60 days, a year or forever
+Record what each app uses between Start and Stop, such as a game download or a video call
+Daily or monthly usage limit per network, with a notification and an optional early warning
+Mini widget inside the taskbar or floating anywhere, showing live speed and totals
+Widget gets out of the way of full-screen apps
+Counts VPN traffic per app, and can follow one network adapter you choose
+Count all traffic, or only internet traffic without your local network
+Export usage as CSV, JSON or a single offline HTML report
+Find a process by typing its name (Ctrl+F)
+Light and dark mode
+English, Simplified Chinese, Spanish and German
+Free and open source; your usage data stays on your PC

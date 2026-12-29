@@ -1,0 +1,17 @@
+New in 0.17.0
+
+- Now in Simplified Chinese, Spanish and German. OpenNetMeter follows your Windows display language, so it may switch after this update. Change it in Settings > General > Language.
+- Usage limit: set a daily or monthly limit for a network and get a Windows notification when you reach it, with an optional early warning. Traffic is never blocked.
+- Taskbar widget: the mini widget can now sit inside the Windows taskbar, next to the notification area. Switch with "Move to taskbar" or "Make floating" in its menu. A floating widget you already use stays floating.
+- The mini widget no longer covers full-screen apps.
+- Find a process: a search box in the Summary and History lists narrows them as you type (Ctrl+F).
+- Updates no longer wait until the app is closed. OpenNetMeter installs them in the background and restarts in the tray, or notifies you when one is ready.
+
+Fixes
+
+- No longer closes by itself three days after sign-in when it starts with Windows.
+- Starts on Windows 10 that is behind on Windows updates.
+- The main window fits small or heavily scaled screens.
+- Traffic is counted on every address of your network adapter, which matters most on IPv6 networks.
+- Device discovery on your local network counts as Private, not Public.
+- The last data a program sends as it exits is counted under that program, not "System".

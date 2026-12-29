@@ -1,0 +1,7 @@
+monitor de red
+consumo de datos
+ancho de banda
+velocidad de internet
+límite de datos
+medidor de velocidad
+uso de red

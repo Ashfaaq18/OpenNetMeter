@@ -1,0 +1,34 @@
+OpenNetMeter zeigt, wie schnell Ihre Verbindung gerade ist und wie viele Daten jede App auf Ihrem PC verbraucht hat. Ein einfacher Netzwerk- und Datenverbrauchsmonitor für Windows, kostenlos und Open Source.
+
+SEHEN, WAS IHR INTERNET NUTZT
+Download- und Upload-Geschwindigkeit in Echtzeit mit Diagramm, dazu eine Liste aller Apps, die gerade das Netzwerk nutzen, mit aktueller Geschwindigkeit und Gesamtverbrauch. Die aktivste App steht ganz oben.
+
+JEDEN ZEITRAUM NACHSEHEN
+Der Verbrauch wird pro App und pro Netzwerk gespeichert. Wählen Sie einen beliebigen Zeitraum und sehen Sie, wohin die Daten geflossen sind. Bewahren Sie 60 Tage, ein Jahr oder alles auf.
+
+EINEN DOWNLOAD, EIN SPIEL ODER EINEN ANRUF AUFZEICHNEN
+Klicken Sie auf „Aufzeichnen“ und dann auf „Stopp“ und sehen Sie genau, was jede App dazwischen verbraucht hat.
+
+EIN DATENLIMIT FESTLEGEN
+Bei begrenztem Datenvolumen legen Sie ein tägliches oder monatliches Limit für ein Netzwerk fest. Sie erhalten eine Windows-Benachrichtigung, wenn es erreicht ist, und auf Wunsch eine Vorwarnung. OpenNetMeter misst nur; Ihr Datenverkehr wird nie blockiert oder gebremst.
+
+GESCHWINDIGKEIT IN DER TASKLEISTE
+Das Mini-Widget sitzt in der Windows-Taskleiste oder schwebt als kleines Fenster an beliebiger Stelle. Es zeigt die aktuelle Geschwindigkeit und Ihren Verbrauch für die Sitzung oder seit einem Datum Ihrer Wahl, und es weicht Vollbild-Apps aus.
+
+FUNKTIONIERT MIT VPNS
+OpenNetMeter folgt dem Netzwerkadapter, den Windows für den Internetverkehr nutzt. So wird auch der Verkehr über ein VPN pro App gezählt. Sie können auch einen Adapter festlegen oder nur den Internetverkehr ohne Ihr lokales Netzwerk zählen.
+
+EXPORTIEREN UND TEILEN
+Speichern Sie Ihren Verbrauch als CSV, JSON oder als einzelnen HTML-Bericht, der offline funktioniert.
+
+IHRE DATEN BLEIBEN BEI IHNEN
+OpenNetMeter misst, wie viele Daten übertragen werden, nicht deren Inhalt. Ihr Verlauf wird auf Ihrem PC gespeichert und nirgendwohin gesendet. Ein Konto ist nicht nötig.
+
+GUT ZU WISSEN
+- Windows fragt beim Start von OpenNetMeter nach Administratorrechten. Sie sind nötig, um den Netzwerkverkehr pro App zu messen.
+- Läuft unter Windows 10 (Version 1809 oder neuer) und Windows 11.
+- Verfügbar auf Deutsch, Englisch, Spanisch und vereinfachtem Chinesisch.
+- Heller und dunkler Modus.
+
+OpenNetMeter wird von einer einzelnen Person entwickelt. Website: https://opennetmeter.com
+Quellcode und Fehlermeldungen: https://github.com/Ashfaaq18/OpenNetMeter

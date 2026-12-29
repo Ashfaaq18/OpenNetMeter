@@ -1,0 +1,17 @@
+Neu in 0.17.0
+
+- Jetzt auf Deutsch, Spanisch und vereinfachtem Chinesisch. OpenNetMeter folgt Ihrer Windows-Anzeigesprache. Ändern unter Einstellungen > Allgemein > Sprache.
+- Datenlimit: tägliches oder monatliches Limit für ein Netzwerk, mit Windows-Benachrichtigung beim Erreichen und optionaler Vorwarnung. Der Datenverkehr wird nie blockiert.
+- Taskleisten-Widget: Das Mini-Widget kann jetzt in der Windows-Taskleiste sitzen, neben dem Infobereich. Wechseln Sie mit „In die Taskleiste verschieben“ oder „Schwebend anzeigen“ in seinem Menü. Ein schwebendes Widget bleibt schwebend.
+- Das Mini-Widget verdeckt keine Vollbild-Apps mehr.
+- Prozess suchen: Ein Suchfeld in „Übersicht“ und „Verlauf“ filtert die Listen beim Tippen (Strg+F).
+- Updates warten nicht mehr, bis die App geschlossen ist. OpenNetMeter installiert sie im Hintergrund und startet im Infobereich neu, oder benachrichtigt Sie, wenn eines bereitsteht.
+
+Fehlerbehebungen
+
+- Beendet sich nicht mehr von selbst drei Tage nach der Anmeldung, wenn es mit Windows startet.
+- Startet auch unter Windows 10, dem Windows-Updates fehlen.
+- Das Hauptfenster passt auf kleine oder stark skalierte Bildschirme.
+- Datenverkehr wird auf jeder Adresse Ihres Netzwerkadapters gezählt, wichtig vor allem in IPv6-Netzen.
+- Geräteerkennung im lokalen Netzwerk zählt als privat, nicht als öffentlich.
+- Die letzten Daten, die ein Programm beim Beenden sendet, werden diesem Programm zugerechnet, nicht „System“.

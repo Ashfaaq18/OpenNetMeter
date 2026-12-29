@@ -86,6 +86,27 @@ Justifications for the restricted capabilities, ready to paste:
   the app runs elevated. It does not change system settings."
 - **runFullTrust**: "OpenNetMeter is a Win32 desktop app (.NET) packaged as MSIX."
 
+## Store listing
+
+The text of the Store listing is kept in [StoreListing](StoreListing), one folder per listing language (`en`,
+`de`, `es`, `zh-Hans`). Partner Center has no import for it: open the submission's Store listings page, pick the
+language, and paste each file into its field.
+
+| File | Partner Center field | Limit |
+| --- | --- | --- |
+| `description.txt` | Description. Its first paragraph also fits Short description | 10,000 characters |
+| `whats-new.txt` | What's new in this version | 1,500 characters |
+| `features.txt` | Product features, one line per field | 20 lines of 200 characters |
+| `keywords.txt` | Keywords, one per line | 7 keywords, 40 characters each, 21 words in all |
+
+- `whats-new.txt` is for one version: rewrite it from that version's section of `CHANGELOGS.md` with each release.
+  The other files change only when the app gains or loses a feature.
+- English is the reference. A change to it should reach the other languages, using the app's own words for
+  anything it shows (`OpenNetMeter\Localization\Strings.<code>.resx`).
+- The screenshots are not here. `tools\OpenNetMeter.Screenshots` makes them into `Resources\screenshots\store`
+  (English) and `Resources\screenshots\store\<code>`; its README has the steps.
+- The German, Spanish and Chinese texts were written for 0.17.0 and have not been read by native speakers.
+
 ## Testing locally
 
 Without a certificate, with Developer Mode on, register the unpacked layout:

@@ -1,0 +1,7 @@
+network monitor
+data usage monitor
+internet data tracker
+bandwidth monitor
+internet speed meter
+taskbar speed monitor
+data usage limit

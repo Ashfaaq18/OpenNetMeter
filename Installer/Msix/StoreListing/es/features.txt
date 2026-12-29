@@ -1,0 +1,15 @@
+Velocidad de descarga y de subida en tiempo real, con un gráfico que se actualiza cada segundo
+Datos usados por cada aplicación, en directo y en total
+Historial de consumo por aplicación para cualquier intervalo de fechas y red
+Conserve el historial 60 días, un año o para siempre
+Grabe lo que usa cada aplicación entre Grabar y Detener, como la descarga de un juego o una videollamada
+Límite de datos diario o mensual por red, con notificación y aviso previo opcional
+Miniwidget en la barra de tareas o flotante, con la velocidad actual y los totales
+El widget se aparta de las aplicaciones a pantalla completa
+Cuenta el tráfico de VPN por aplicación y puede seguir el adaptador de red que elija
+Cuente todo el tráfico o solo el de internet, sin su red local
+Exporte el consumo como CSV, JSON o un único informe HTML sin conexión
+Encuentre un proceso escribiendo su nombre (Ctrl+F)
+Modo claro y oscuro
+Español, inglés, alemán y chino simplificado
+Gratuito y de código abierto; sus datos de uso se quedan en su PC

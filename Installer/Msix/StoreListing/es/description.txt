@@ -1,0 +1,34 @@
+OpenNetMeter muestra la velocidad de su conexión en este momento y cuántos datos ha usado cada aplicación de su PC. Es un monitor sencillo de red y de consumo de datos para Windows, gratuito y de código abierto.
+
+VEA QUÉ ESTÁ USANDO SU INTERNET
+Velocidad de descarga y de subida en tiempo real con un gráfico, y una lista de todas las aplicaciones que están usando la red, con su velocidad actual y su total. La más activa aparece arriba.
+
+CONSULTE CUALQUIER PERIODO
+El consumo se guarda por aplicación y por red, así que puede elegir cualquier intervalo de fechas y ver adónde fueron los datos. Conserve 60 días, un año o todo.
+
+GRABE UNA DESCARGA, UN JUEGO O UNA LLAMADA
+Pulse Grabar y después Detener, y vea exactamente cuánto usó cada aplicación entre ambos.
+
+FIJE UN LÍMITE DE DATOS
+Si su conexión tiene un tope de datos, fije un límite diario o mensual para una red. Recibirá una notificación de Windows al alcanzarlo y, si lo desea, un aviso previo. OpenNetMeter solo mide; nunca bloquea ni ralentiza su tráfico.
+
+VELOCIDAD EN SU BARRA DE TAREAS
+El miniwidget se coloca dentro de la barra de tareas de Windows o flota en cualquier lugar como una ventana pequeña. Muestra la velocidad actual y su consumo de la sesión o desde la fecha que elija, y se aparta de las aplicaciones a pantalla completa.
+
+FUNCIONA CON VPN
+OpenNetMeter sigue el adaptador de red que Windows usa para el tráfico de internet, así que el tráfico a través de una VPN también se cuenta por aplicación. También puede fijar un adaptador, o contar solo el tráfico de internet y dejar fuera su red local.
+
+EXPORTE Y COMPARTA
+Guarde su consumo como CSV, JSON o un único informe HTML que funciona sin conexión.
+
+SUS DATOS SE QUEDAN CON USTED
+OpenNetMeter mide cuántos datos se transmiten, no su contenido. Su historial se guarda en su PC y no se envía a ningún sitio. No hace falta crear una cuenta.
+
+A TENER EN CUENTA
+- Windows pide permiso de administrador cuando se inicia OpenNetMeter. Lo necesita para medir el tráfico de red por aplicación.
+- Funciona en Windows 10 (versión 1809 o posterior) y Windows 11.
+- Disponible en español, inglés, alemán y chino simplificado.
+- Modo claro y oscuro.
+
+OpenNetMeter es obra de una sola persona. Sitio web: https://opennetmeter.com
+Código fuente e incidencias: https://github.com/Ashfaaq18/OpenNetMeter

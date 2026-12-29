@@ -1,0 +1,17 @@
+Novedades de 0.17.0
+
+- Ahora en español, alemán y chino simplificado. OpenNetMeter sigue el idioma de Windows. Cámbielo en Configuración > General > Idioma.
+- Límite de datos: fije un límite diario o mensual para una red y reciba una notificación de Windows al alcanzarlo, con un aviso previo opcional. El tráfico nunca se bloquea.
+- Widget en la barra de tareas: el miniwidget ahora puede colocarse dentro de la barra de tareas de Windows, junto al área de notificación. Cambie con «Mover a la barra de tareas» o «Hacer flotante» en su menú. Un widget flotante que ya use sigue flotante.
+- El miniwidget ya no tapa las aplicaciones a pantalla completa.
+- Buscar proceso: un cuadro de búsqueda en las listas de Resumen e Historial las filtra mientras escribe (Ctrl+F).
+- Las actualizaciones ya no esperan a que cierre la aplicación. OpenNetMeter las instala en segundo plano y se reinicia en la bandeja, o le avisa cuando hay una lista.
+
+Correcciones
+
+- Ya no se cierra solo tres días después de iniciar sesión cuando arranca con Windows.
+- Se inicia en Windows 10 aunque falten actualizaciones de Windows.
+- La ventana principal cabe en pantallas pequeñas o con mucho escalado.
+- El tráfico se cuenta en todas las direcciones de su adaptador de red, sobre todo en redes IPv6.
+- La detección de dispositivos en su red local cuenta como privada, no pública.
+- Los últimos datos que envía un programa al cerrarse se cuentan en ese programa, no en «System».

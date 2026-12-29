@@ -1,0 +1,7 @@
+Netzwerkmonitor
+Datenverbrauch anzeigen
+Internet Datenzähler
+Bandbreitenmonitor
+Internetgeschwindigkeit messen
+Netzwerkgeschwindigkeit Taskleiste
+Datenlimit

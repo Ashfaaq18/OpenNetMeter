@@ -1,0 +1,34 @@
+OpenNetMeter shows how fast your connection is right now and how much data each app on your PC has used. It is a simple network and data usage monitor for Windows, free and open source.
+
+SEE WHAT IS USING YOUR INTERNET
+Live download and upload speed with a chart, and a list of every app that is using the network, with its current speed and its total. The busiest app is at the top.
+
+LOOK BACK OVER ANY PERIOD
+Usage is saved per app and per network, so you can pick any date range and see where the data went. Keep 60 days, a year or everything.
+
+RECORD A DOWNLOAD, A GAME OR A CALL
+Press Record, then Stop, and see exactly what each app used in between.
+
+SET A DATA LIMIT
+On a capped or metered connection, set a daily or monthly limit for a network. You get a Windows notification when you reach it, and an optional early warning before that. OpenNetMeter only measures; it never blocks or slows your traffic.
+
+LIVE SPEEDS IN YOUR TASKBAR
+The mini widget sits inside the Windows taskbar or floats anywhere as a small window. It shows live speed and your usage for the session or since a date you choose, and it gets out of the way of full-screen apps.
+
+WORKS WITH VPNS
+OpenNetMeter follows the network adapter Windows uses for internet traffic, so traffic through a full-tunnel VPN is still counted per app. You can also pin one adapter, or count only internet traffic and leave out your local network.
+
+EXPORT AND SHARE
+Save your usage as CSV, JSON or a single offline HTML report.
+
+YOUR DATA STAYS WITH YOU
+OpenNetMeter measures how much data moves, not what it contains. Your usage history is stored on your PC and is not sent anywhere. There is no account to create.
+
+GOOD TO KNOW
+- Windows asks for administrator permission when OpenNetMeter starts. It needs that to measure network traffic per app.
+- Runs on Windows 10 (version 1809 or later) and Windows 11.
+- Available in English, Simplified Chinese, Spanish and German.
+- Light and dark mode.
+
+OpenNetMeter is built by one person. Website: https://opennetmeter.com
+Source code and issue tracker: https://github.com/Ashfaaq18/OpenNetMeter

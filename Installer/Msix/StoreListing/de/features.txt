@@ -1,0 +1,15 @@
+Download- und Upload-Geschwindigkeit in Echtzeit, mit einem Diagramm, das sich jede Sekunde aktualisiert
+Datenverbrauch jeder App, aktuell und insgesamt
+Verlauf pro App für jeden Zeitraum und jedes Netzwerk
+Verlauf 60 Tage, ein Jahr oder für immer aufbewahren
+Aufzeichnen, was jede App zwischen Start und Stopp verbraucht, etwa ein Spiele-Download oder ein Videoanruf
+Tägliches oder monatliches Datenlimit pro Netzwerk, mit Benachrichtigung und optionaler Vorwarnung
+Mini-Widget in der Taskleiste oder frei schwebend, mit aktueller Geschwindigkeit und Verbrauch
+Das Widget weicht Vollbild-Apps aus
+Zählt VPN-Verkehr pro App und kann einem Netzwerkadapter Ihrer Wahl folgen
+Gesamten Verkehr zählen oder nur Internetverkehr ohne Ihr lokales Netzwerk
+Export als CSV, JSON oder als einzelner Offline-HTML-Bericht
+Prozess durch Eintippen des Namens finden (Strg+F)
+Heller und dunkler Modus
+Deutsch, Englisch, Spanisch und vereinfachtes Chinesisch
+Kostenlos und Open Source; Ihre Nutzungsdaten bleiben auf Ihrem PC
