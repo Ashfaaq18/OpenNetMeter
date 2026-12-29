@@ -33,7 +33,8 @@
         { "n": 9, "on": "text:*Stop", "at": [1, 0], "offset": [10, -8] },
         { "n": 10, "on": "type:SortIndicatorControl#2", "at": [0.5, 0], "offset": [0, -14] },
         { "n": 11, "on": "text:Name", "at": [0, 1], "offset": [-12, 20] },
-        { "n": 12, "on": "type:SpeedChart", "at": [0.4, 0.12], "offset": [0, 0] }
+        { "n": 12, "on": "type:SpeedChart", "at": [0.4, 0.12], "offset": [0, 0] },
+        { "n": 13, "on": "type:SearchBox", "at": [1, 0.5], "offset": [-16, 0] }
       ]
     },
     {
@@ -104,16 +105,20 @@
         { "n": 1, "on": "text:Start on Windows startup" },
         { "n": 2, "on": "text:Minimize to tray on start" },
         { "n": 3, "on": "text:Dark mode" },
-        { "n": 4, "on": "text:Show mini widget" },
-        { "n": 5, "on": "text:Transparency" },
-        { "n": 6, "on": "text:Widget total" },
-        { "n": 7, "on": "text:Network adapter" },
-        { "n": 8, "on": "text:Networks to monitor" },
-        { "n": 9, "on": "text:Speed format" },
-        { "n": 10, "on": "text:History retention" },
-        { "n": 11, "on": "text:Export usage data" },
-        { "n": 12, "on": "text:Delete usage history" },
-        { "n": 13, "on": "text:Check for updates", "offset": [-56, 0] }
+        { "n": 4, "on": "text:Language" },
+        { "n": 5, "on": "text:Show mini widget" },
+        { "n": 6, "on": "text:Position" },
+        { "n": 7, "on": "text:Transparency" },
+        { "n": 8, "on": "text:Hide in full screen" },
+        { "n": 9, "on": "text:Widget total" },
+        { "n": 10, "on": "text:Network adapter" },
+        { "n": 11, "on": "text:Networks to monitor" },
+        { "n": 12, "on": "text:Speed format" },
+        { "n": 13, "on": "text:History retention" },
+        { "n": 14, "on": "text:Export usage data" },
+        { "n": 15, "on": "text:Delete usage history" },
+        { "n": 16, "on": "text:Notify me at a usage limit" },
+        { "n": 17, "on": "text:Check for updates", "offset": [-56, 0] }
       ]
     },
     {
@@ -126,7 +131,7 @@
       "id": "usage-limit",
       "title": "Usage limit settings, with the early warning showing",
       "themes": ["light", "dark"],
-      "for": ["github"],
+      "for": ["site", "github"],
       "state": {
         "tab": "settings", "size": [800, 760], "scroll": 1,
         "settings": {
@@ -134,7 +139,18 @@
           "UsageLimitAmount": 60, "UsageLimitUnit": 1, "UsageLimitPeriod": 1, "UsageLimitResetDay": 1,
           "UsageLimitWarningEnabled": true, "UsageLimitWarningPercent": 80
         }
-      }
+      },
+      "pins": [
+        { "n": 1, "on": "text:Notify me at a usage limit" },
+        { "n": 2, "on": "text:Network" },
+        { "n": 3, "on": "text:Limit" },
+        { "n": 4, "on": "text:Count 1 GB as 1,000 MB" },
+        { "n": 5, "on": "text:Period" },
+        { "n": 6, "on": "text:Reset day" },
+        { "n": 7, "on": "text:Early warning" },
+        { "n": 8, "on": "text:*used this month*" },
+        { "n": 9, "on": "text:Data usage at*", "at": [0.25, 0], "offset": [0, -10] }
+      ]
     },
     {
       "id": "usage-limit-reached",
@@ -180,6 +196,7 @@
       "title": "Mini widget with the usage limit's early warning (amber border)",
       "view": "widget",
       "themes": ["dark"],
+      "for": ["site"],
       "state": {
         "settings": {
           "MiniWidgetPlacement": 0,
@@ -190,12 +207,49 @@
       }
     },
     {
+      "id": "widget-limit-reached",
+      "title": "Mini widget once the usage limit is reached (red border)",
+      "view": "widget",
+      "themes": ["dark"],
+      "for": ["site"],
+      "state": {
+        "settings": {
+          "MiniWidgetPlacement": 0,
+          "UsageLimitEnabled": true, "UsageLimitProfile": "Wi-Fi(Maple-5G)",
+          "UsageLimitAmount": 50, "UsageLimitUnit": 1, "UsageLimitPeriod": 1, "UsageLimitResetDay": 1
+        }
+      }
+    },
+    {
+      // Windows draws the notifications, so these two are made by hand; see "Hand-made images" in README.md.
+      // They are Windows 10's, cut from a real run of 0.17.0 with a 60 GB monthly limit.
+      "id": "limit-toast-warning",
+      "title": "Usage limit notification: the early warning",
+      "view": "manual",
+      "file": "manual/limit-toast-warning-{theme}.png",
+      "themes": ["dark"],
+      "for": ["site"]
+    },
+    {
+      "id": "limit-toast-reached",
+      "title": "Usage limit notification: the limit is reached",
+      "view": "manual",
+      "file": "manual/limit-toast-reached-{theme}.png",
+      "themes": ["dark"],
+      "for": ["site"]
+    },
+    {
       "id": "taskbar-widget",
       "title": "Mini widget in the taskbar",
       "view": "taskbarWidget",
       "themes": ["dark", "light"],
-      "for": ["github"],
-      "state": { "margin": 24 }
+      "for": ["site", "github"],
+      "state": { "margin": 24 },
+      "pins": [
+        { "n": 1, "on": "text:↓" },
+        { "n": 2, "on": "text:↑" },
+        { "n": 3, "on": "text:1.56 GB", "at": [1, 0.5], "offset": [14, 0] }
+      ]
     },
     {
       "id": "taskbar-widget-speeds",

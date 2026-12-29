@@ -18,7 +18,7 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 | --- | --- | --- | --- |
 | `raw` | Every scene, twice the on-screen size | the folders below | no |
 | `site` | The website's images and `screenshots.json` (sizes and marker positions) | `-PublishSite` | no |
-| `github` | The README's images | [README.md](../../README.md), from the release they picture (see [README images](#readme-images)) | from that release |
+| `github` | Images sized for the README | nothing at the moment: the README links to the website's feature tour instead (see [README images](#readme-images)) | no |
 | `store` | Store screenshots, 1920 x 1080, with a headline; `store\art` has the poster and box art, and `store\<language>` the screenshots in that language (made with `-Language`) | uploaded by hand in Partner Center | no |
 | `social` | `website-card.png` (1200 x 630) and `github-preview.png` (1280 x 640) | uploaded by hand | no |
 
@@ -36,18 +36,19 @@ Everything goes to `Resources\screenshots`. Open `index.html` there to see every
 
 ## Release checklist
 
-The images show the app as it is in the source, so they must not reach the README, the website or the Store before that version is released: readers would take them for the version they can install.
+The images show the app as it is in the source, so they must not reach the website or the Store before that version is released: readers would take them for the version they can install.
 
 1. Run the script. Look over `Resources\screenshots\index.html`.
-2. Commit `Resources\screenshots\github` with the release (never before it) if `git status` shows changes there, and make sure the README shows them (see [README images](#readme-images)).
-3. Website: run the script with `-PublishSite`, then review, commit and deploy the website repository as usual. If the release added a control that the feature tour should explain, see [Markers](#markers-pins).
-4. Microsoft Store: run the script with `-Language all` too. In Partner Center, replace the English listing's screenshots with `store\01-...png` onward, in that order, and each other language's with `store\<language>\01-...png` onward.
-5. GitHub social preview (repository Settings, Social preview): upload `social\github-preview.png` when it has changed.
-6. If the tray menu, the widget inside the real taskbar or the notification changed, redo the [hand-made images](#hand-made-images).
+2. Website: run the script with `-PublishSite`, then review, commit and deploy the website repository as usual. If the release added a control that the feature tour should explain, see [Markers](#markers-pins).
+3. Microsoft Store: run the script with `-Language all` too. In Partner Center, replace the English listing's screenshots with `store\01-...png` onward, in that order, and each other language's with `store\<language>\01-...png` onward.
+4. GitHub social preview (repository Settings, Social preview): upload `social\github-preview.png` when it has changed.
+5. If the tray menu, the widget inside the real taskbar or the notification changed, redo the [hand-made images](#hand-made-images).
 
 ## README images
 
-The README does not show the images yet, and they are not in git: they picture 0.17.0, which is not released. Until then `git status` lists `Resources/screenshots/` as untracked; leave it uncommitted. With the release, commit `Resources\screenshots\github` and put this under `## Usage/Examples` in [README.md](../../README.md), above the link to the feature tour:
+The README shows no screenshots. It links to the website's feature tour (https://opennetmeter.com/features), which has them all and is updated with each release, so the README has nothing to keep current. The `github` folder is still made, but nothing uses it and it is not in git.
+
+To show images in the README after all, let git keep `Resources\screenshots\github` (it is ignored in `.gitignore`), commit it with the release, and put this under `## Usage/Examples` in [README.md](../../README.md), above the link to the feature tour:
 
 ```html
 <picture>
@@ -67,7 +68,7 @@ The mini widget in the taskbar:
 </picture>
 ```
 
-Once the README shows them, replace this section's first paragraph with one line saying so, and keep the images current with each release.
+The translated READMEs would use the same block with the alt texts and headings translated; the images themselves are in English.
 
 ## Adding or changing an image
 
@@ -181,7 +182,7 @@ Three things are drawn by Windows, not by the app, so the tool cannot render the
 2. Save it as `tools\OpenNetMeter.Screenshots\manual\<id>-<theme>.png`.
 3. Add a scene with `"view": "manual"` and `"file": "manual/<id>-{theme}.png"` (see `tray-menu` in shots.json).
 
-`tray-menu-light.png` there is the image the website already used.
+`tray-menu-light.png` there is the image the website already used. `limit-toast-warning-dark.png` and `limit-toast-reached-dark.png` are the usage limit's two notifications as Windows 10 shows them, cut from a run of 0.17.0 in a test VM with a 60 GB monthly limit (they are 364 pixels wide, at 100% scaling). The widget inside the real taskbar has no hand-made image yet.
 
 ## The demo data
 

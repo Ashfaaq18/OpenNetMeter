@@ -370,6 +370,5 @@ MyStuff/
 *.p12
 *.cer
 
-# Product screenshots (tools\OpenNetMeter.Screenshots\capture-screenshots.ps1): they are generated, and only the README's images are kept in git
-Resources/screenshots/*
-!Resources/screenshots/github/
+# Product screenshots (tools\OpenNetMeter.Screenshots\capture-screenshots.ps1): they are generated, and none of them is kept in git
+Resources/screenshots/
