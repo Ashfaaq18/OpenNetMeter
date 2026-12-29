@@ -29,6 +29,8 @@ compare link, so leave those out here.
 - Small memory optimisation when showing data sizes, thanks to @ImmortalWhiteIsBack (#134)
 - Dragging the floating mini widget, or moving its transparency slider, is lighter: settings are no longer written to disk on every movement
 - Added a trademark policy for the OpenNetMeter name and logo (TRADEMARKS.md)
+- The README is now also in Simplified Chinese, Spanish and German, with buttons under the title to switch between them
+- The privacy policy now covers the Microsoft Store version's update check (PRIVACY.md)
 - The installer is larger (about 62 MB) because of the Windows components that notifications need
 
 ## 0.16.1

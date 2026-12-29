@@ -19,6 +19,10 @@ Edit the `<value>` in that language's file. Keep placeholders such as `{0}`; the
    name a font that ships with Windows and does.
 3. Add it to `<Resources>` in `Installer/Msix/AppxManifest.template.xml`, which tells the Microsoft Store and Windows about it.
 4. Run the tests, then look through every page at the smallest window size, and the mini widget, which has the least room.
+5. Optional: translate the repository's `README.md` as `README.<code>.md` beside it, and add the language's button to the
+   row under the title in every README. The English one is the reference, so a change to it should reach the others.
+6. Optional: give the Store screenshots their words in the language; see "Other languages" in
+   `tools/OpenNetMeter.Screenshots/README.md`.
 
 Only singular and plural forms are supported (the `...One` texts), so languages with more forms need neutral wording.
 

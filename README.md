@@ -5,6 +5,13 @@
 
 <h1 align="center">OpenNetMeter™</h1>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/English-0f766e?style=flat-square" height="26" alt="English"/>
+  <a href="README.zh-Hans.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-64748b?style=flat-square" height="26" alt="简体中文"/></a>
+  <a href="README.es.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-64748b?style=flat-square" height="26" alt="Español"/></a>
+  <a href="README.de.md"><img src="https://img.shields.io/badge/Deutsch-64748b?style=flat-square" height="26" alt="Deutsch"/></a>
+</p>
+
 A simple program to monitor your network/data usage. Made for the average windows user.
 https://opennetmeter.com
 
