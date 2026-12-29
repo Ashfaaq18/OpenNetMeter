@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective Date: October 23, 2026
+Effective Date: December 29, 2026
 
 OpenNetMeter ("the Application") is a Windows desktop utility designed to monitor and report local network usage statistics for the user's device. The Application is intended to provide visibility into how the system and installed applications consume network data over time, including daily and historical totals, per-process traffic summaries, and session-based usage information.
 
