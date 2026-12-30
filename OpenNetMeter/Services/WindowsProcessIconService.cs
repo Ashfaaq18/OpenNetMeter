@@ -241,7 +241,7 @@ public sealed class WindowsProcessIconService : IProcessIconService
 
     /// <summary>
     /// One process snapshot for a whole batch: the executable path of a process for each wanted name (no extension,
-    /// case-insensitive). Only the wanted processes' main modules are opened, which is the expensive part.
+    /// case-insensitive). Only the wanted processes are asked for their path.
     /// </summary>
     private static IReadOnlyDictionary<string, string> SnapshotExecutablePaths(IReadOnlySet<string> wantedNames)
     {
@@ -269,7 +269,8 @@ public sealed class WindowsProcessIconService : IProcessIconService
                     if (!wantedNames.Contains(name) || paths.ContainsKey(name))
                         continue;
 
-                    var path = process.MainModule?.FileName;
+                    // Not Process.MainModule: that fails for protected processes (see ProcessImagePath).
+                    var path = ProcessImagePath.TryGet(process.Id);
                     if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
                     {
                         paths[name] = path;
@@ -279,7 +280,7 @@ public sealed class WindowsProcessIconService : IProcessIconService
                 }
                 catch (Win32Exception ex) when (ex.NativeErrorCode == 5 || ex.NativeErrorCode == unchecked((int)0x80004005))
                 {
-                    // Access denied on protected processes (csrss, lsass, etc.) is expected
+                    // Access denied on a process's name is expected for a few system processes
                     continue;
                 }
                 catch (InvalidOperationException)
