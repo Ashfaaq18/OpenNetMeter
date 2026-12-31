@@ -235,7 +235,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_Closing(object? sender, WindowClosingEventArgs e)
     {
-        if (allowClose)
+        if (!HidesToTrayOnClose(allowClose, e.CloseReason))
             return;
 
         e.Cancel = true;
@@ -243,6 +243,15 @@ public partial class MainWindow : Window
             trayNotificationService?.ShowMinimizedToTrayOnce(this);
         Hide();
     }
+
+    /// <summary>
+    /// Closing the main window hides it to the tray instead, unless the app is exiting (<paramref name="exiting"/>,
+    /// see <see cref="PrepareForExit"/>) or the whole app is being shut down. That second case is Windows ending the
+    /// session (shutdown, restart, sign-out): cancelling the close there answers "no" to Windows, which then kills
+    /// the app a few seconds later without it having saved anything.
+    /// </summary>
+    internal static bool HidesToTrayOnClose(bool exiting, WindowCloseReason reason) =>
+        !exiting && reason is not (WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown);
 
     private void MainWindow_Opened(object? sender, EventArgs e)
     {

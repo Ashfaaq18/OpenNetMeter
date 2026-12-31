@@ -32,6 +32,16 @@ public partial class App : Application
     /// </summary>
     private static readonly TimeSpan PreWarmDelay = TimeSpan.FromSeconds(3);
 
+    /// <summary>How long an exit the user asked for (tray menu, installer) waits for <see cref="SaveOnExit"/>.</summary>
+    private static readonly TimeSpan ExitSaveTimeout = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// The same when Windows ends the session. Windows treats an app that hasn't answered its end-of-session query
+    /// within 5 seconds as hung and kills it, and that is when the disk is busiest, so this leaves room for the rest
+    /// of the exit.
+    /// </summary>
+    private static readonly TimeSpan SessionEndSaveTimeout = TimeSpan.FromSeconds(3);
+
     // The Store build's own update checks (see StoreUpdateService). The first waits until startup is well over (and
     // Windows only restarts an app after an update if it had run for a minute); the Store allows ten checks a day.
     private static readonly TimeSpan FirstStoreUpdateCheckDelay = TimeSpan.FromMinutes(3);
@@ -101,6 +111,15 @@ public partial class App : Application
 
             ExitRequest? exitRequest = null;
 
+            // Raised only when Windows ends the session (shutdown, restart, sign-out), before the windows close and
+            // Exit runs. All of it happens inside Windows' end-of-session query, so the exit below has a deadline.
+            bool sessionEnding = false;
+            desktop.ShutdownRequested += (_, _) =>
+            {
+                sessionEnding = true;
+                EventLogger.Info("Windows is ending the session");
+            };
+
             desktop.Exit += (_, _) =>
             {
                 EventLogger.Info("Application exiting");
@@ -108,11 +127,7 @@ public partial class App : Application
                 trayService.Dispose();
                 trayNotificationService.Dispose();
                 miniWidgetService.Dispose();
-                SettingsManager.Save();
-                // Normally the main window's view model stops capture when the window closes, but the window may
-                // not exist yet if the app exits during startup. Disposing twice is harmless.
-                networkCaptureService.Dispose();
-                CloseDatabaseOnExit();
+                SaveOnExit(networkCaptureService, sessionEnding ? SessionEndSaveTimeout : ExitSaveTimeout);
                 // Event Log entries are written on a background thread; give the last ones a moment to land.
                 EventLogger.Flush(TimeSpan.FromSeconds(1));
             };
@@ -297,26 +312,41 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Closing the last connection to a SQLite database checkpoints its WAL into the main file, so the next launch
-    /// doesn't have to replay it. Connections are pooled, so the shared write connection and the pooled read-only
-    /// ones are closed explicitly. Bounded: a slow close must not hold up exit.
+    /// Writes what must outlive the process: the settings, the traffic counted since the last database write
+    /// (stopping capture writes it) and the database's WAL (closing the last connection checkpoints it into the main
+    /// file, so the next launch doesn't replay it; connections are pooled, so the shared write connection and the
+    /// pooled read-only ones are closed explicitly).
+    ///
+    /// All of it is file I/O, so it runs on a background thread and the UI thread waits no longer than
+    /// <paramref name="timeout"/>. On a disk too slow for that, the traffic since the last database write is lost
+    /// rather than the app hanging; the database itself is safe to abandon mid-write.
     /// </summary>
-    private static void CloseDatabaseOnExit()
+    private static void SaveOnExit(INetworkCaptureService networkCaptureService, TimeSpan timeout)
     {
-        try
+        var save = Task.Run(() =>
         {
-            var close = Task.Run(() =>
+            RunExitStep("save the settings", SettingsManager.Save);
+            RunExitStep("stop network capture", networkCaptureService.Dispose);
+            RunExitStep("close the database", () =>
             {
                 ApplicationDB.CloseSharedConnection();
                 SqliteConnection.ClearAllPools();
             });
+        });
 
-            if (!close.Wait(TimeSpan.FromSeconds(2)))
-                EventLogger.Warn("Closing the database on exit timed out");
+        if (!save.Wait(timeout))
+            EventLogger.Warn($"Saving on exit took longer than {timeout.TotalSeconds:0} s and was abandoned");
+    }
+
+    private static void RunExitStep(string what, Action step)
+    {
+        try
+        {
+            step();
         }
         catch (Exception ex)
         {
-            EventLogger.Error("Failed to close the database on exit", ex);
+            EventLogger.Error($"Failed to {what} on exit", ex);
         }
     }
 

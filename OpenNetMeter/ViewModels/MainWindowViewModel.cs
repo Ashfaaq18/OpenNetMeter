@@ -299,8 +299,9 @@ public sealed class MainWindowViewModel : MainShellTabsViewModel, IDisposable
         miniWidgetSync.Dispose();
         usageLimitMonitor.Dispose();
         Summary.Dispose();
+        // The capture service is stopped by the app on exit (App.SaveOnExit), off the UI thread: stopping it writes
+        // the last traffic to the database, which must not block this thread.
         networkCaptureService.NetworkChanged -= OnNetworkChanged;
-        networkCaptureService.Dispose();
     }
 
     private void OnNetworkChanged(object? sender, NetworkSnapshotChangedEventArgs e)

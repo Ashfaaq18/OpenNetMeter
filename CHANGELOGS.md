@@ -5,6 +5,13 @@ from the section for the `ProductVersion` in `Directory.Build.props`, so add tha
 `scripts/get-release-notes.ps1` prints the result; it adds the "since" heading, the support and security notes and the
 compare link, so leave those out here.
 
+## 0.17.1
+
+### Fixes
+- OpenNetMeter now closes cleanly when Windows shuts down, restarts or signs out, and saves its settings and the latest usage first. Before, it refused Windows' request to close, so Windows waited about five seconds and then ended it without anything being saved
+- Programs that Windows protects, such as antivirus services, now show their own icon in the process lists. Before, they showed a placeholder
+- History now shows the icon of programs that are not running. OpenNetMeter keeps a small copy of each program's icon on your PC for this, and deletes the copies with the history
+
 ## 0.17.0
 
 ### What's new
