@@ -15,4 +15,12 @@ public interface IProcessIconService
     /// Concurrent requests for the same process share one load, and requests made together are resolved together.
     /// </summary>
     Task<object?> LoadIconAsync(string processName);
+
+    /// <summary>
+    /// Forgets every icon kept between runs. Called when the user deletes all usage data: the kept icons say which
+    /// programs were used, like the history they belong to. Does nothing where no icons are kept.
+    /// </summary>
+    void ClearStoredIcons()
+    {
+    }
 }

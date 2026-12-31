@@ -343,6 +343,9 @@ public sealed class HistoryViewModel : INotifyPropertyChanged
             DeleteIfExists($"{dbPath}-shm");
             DeleteIfExists($"{dbPath}-journal");
 
+            // The icons kept for History's rows go with the history.
+            processIconService.ClearStoredIcons();
+
             Profiles.Clear();
             allRows.Clear();
             ShowMatchingRows();

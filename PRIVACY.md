@@ -14,6 +14,7 @@ The Application may process data required to provide network monitoring and repo
 - the calendar date of observed network activity (usage is stored as daily totals);
 - network adapter identifiers and connection status;
 - application or process names associated with network traffic;
+- the icon of each listed application, read from that program's file on the device;
 - locally stored historical usage data used to generate daily summaries, trend data, and process-level views.
 
 The Application does not intentionally collect, monitor, or analyze the content of user communications, files, browsing activity, messages, credentials, or other personal or sensitive content. The Application is designed to measure network usage metadata and system activity, not the payload or substance of network communications.
@@ -25,6 +26,8 @@ The Application processes data primarily on the user's local device. Usage infor
 For the downloadable (MSI) version, this data is stored in `%LOCALAPPDATA%\OpenNetMeter`. For the Microsoft Store version, Windows stores it in the Application's private package storage instead.
 
 Usage history is kept for the retention period the user selects in Settings › Data Management (60 days by default; 180 days, 1 year, or Forever can also be chosen). Daily records older than the selected period are deleted automatically. If "Forever" is selected, history is never deleted automatically and the database continues to grow until the user exports, shortens the retention period, or deletes the data.
+
+So that the History tab can show the icon of a program that is no longer running, the Application keeps a small copy of each listed program's icon in an `icons` folder next to the database. The copies hold no file paths and are named by a hash of the program name. A copy is deleted automatically once it has gone unused for longer than the selected retention period, and all copies are deleted when the user deletes all stored usage history.
 
 Unless the user expressly chooses to export, share, or transmit data, usage information is retained only on the local device and is not transmitted to the Application developer, affiliated entities, or third parties as part of normal operation. The Application does not require account registration, cloud-based profile creation, or online synchronization to function.
 
@@ -78,7 +81,7 @@ Users control locally stored usage history in Settings › Data Management, wher
 
 - choose how long history is kept (History retention);
 - export history to a CSV, JSON or HTML file; and
-- permanently delete all stored usage history (Delete All).
+- permanently delete all stored usage history, together with the kept program icons (Delete All).
 
 Users may also delete the local usage database files directly while the Application is closed.
 
