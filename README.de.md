@@ -53,7 +53,7 @@ winget install --id 9NT6DDJJ8D4W --source msstore
 
 > Dieses Installationsprogramm kann eine Windows-Sicherheitswarnung auslösen, weil es nicht codesigniert ist. Das ist kein Hinweis auf Schadsoftware. Ich habe derzeit kein Codesignaturzertifikat, und solche Zertifikate kosten Geld. Wenn Sie die Datei von der offiziellen GitHub-Release-Seite von OpenNetMeter heruntergeladen haben, können Sie unbesorgt fortfahren. Ist Smart App Control aktiviert, blockiert Windows den Start der unsignierten App; verwenden Sie dann die Version aus dem Microsoft Store.
 
-1. Laden Sie die neueste .msi-Datei von der [Release-Seite](https://github.com/Ashfaaq18/OpenNetMeter/releases) herunter und führen Sie sie aus.
+1. Laden Sie die neueste .msi-Datei von der [Release-Seite](https://github.com/Ashfaaq18/OpenNetMeter/releases) herunter und führen Sie sie aus. Auf einem PC mit Windows on Arm wählen Sie die Datei mit `arm64` im Namen.
 
 > Kein .zip-Format und keine separate Installation der .NET-Laufzeit mehr nötig :)
 

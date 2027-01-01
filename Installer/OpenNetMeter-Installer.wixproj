@@ -16,5 +16,6 @@
 		  ProductVersion=$(ProductVersion);
 	  </DefineConstants>
 	  <OutputName>$(ProductName)-$(ProductVersion)</OutputName>
+	  <OutputName Condition="'$(Platform)' == 'arm64'">$(ProductName)-arm64-$(ProductVersion)</OutputName>
   </PropertyGroup>  
 </Project>

@@ -100,7 +100,7 @@
 		
 		<ComponentGroup Id="ProductComponents" Directory="InstallFolder">
 			<!-- Files to install -->
-			<Files Include="$(RepoRoot)_rc\avalonia\win-x64\OpenNetMeter.exe" />
+			<Files Include="$(RepoRoot)_rc\avalonia\win-$(sys.BUILDARCH)\OpenNetMeter.exe" />
 		</ComponentGroup>
 	</Fragment>
 

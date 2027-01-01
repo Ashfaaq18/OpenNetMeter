@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -46,17 +47,27 @@ public static class UpdateChecker
 
         string? downloadUrl = null;
         if (root.TryGetProperty("assets", out JsonElement assetsElement) &&
-            assetsElement.ValueKind == JsonValueKind.Array &&
-            assetsElement.GetArrayLength() > 0)
+            assetsElement.ValueKind == JsonValueKind.Array)
         {
-            JsonElement firstAsset = assetsElement[0];
-            if (firstAsset.TryGetProperty("browser_download_url", out JsonElement downloadUrlElement))
-            {
-                downloadUrl = downloadUrlElement.GetString();
-            }
+            downloadUrl = SelectDownloadUrl(assetsElement, RuntimeInformation.ProcessArchitecture);
         }
 
         return (latestVersion, downloadUrl);
+    }
+
+    public static string? SelectDownloadUrl(JsonElement assets, Architecture architecture)
+    {
+        foreach (JsonElement asset in assets.EnumerateArray())
+        {
+            if (asset.TryGetProperty("browser_download_url", out JsonElement urlElement) &&
+                urlElement.GetString() is string url &&
+                url.Contains("-arm64-", StringComparison.OrdinalIgnoreCase) == (architecture == Architecture.Arm64))
+            {
+                return url;
+            }
+        }
+
+        return null;
     }
 }
 

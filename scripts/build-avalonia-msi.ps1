@@ -1,7 +1,7 @@
 param(
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
-    [ValidateSet("win-x64")]
+    [ValidateSet("win-x64", "win-arm64")]
     [string]$Runtime = "win-x64"
 )
 
@@ -12,8 +12,11 @@ Set-Location $repoRoot
 
 # Without an explicit platform WiX builds an x86 package, which installs the 64-bit app into
 # Program Files (x86) (Product.wxs uses ProgramFiles6432Folder, which follows the package platform).
-$installerPlatforms = @{ "win-x64" = "x64" }
+$installerPlatforms = @{ "win-x64" = "x64"; "win-arm64" = "arm64" }
 $installerPlatform = $installerPlatforms[$Runtime]
+# The update check of 0.17.0 and older takes the first file of a release, and GitHub sorts them by name:
+# the x64 MSI has to come first.
+$msiInfix = if ($installerPlatform -eq "arm64") { "-arm64" } else { "" }
 
 $propsPath = Join-Path $repoRoot "Directory.Build.props"
 [xml]$propsXml = Get-Content $propsPath
@@ -54,7 +57,7 @@ dotnet build ".\Installer\OpenNetMeter-Installer.wixproj" --configuration $Confi
 
 # Only look in the platform folder: an older x86 build in Installer\bin\$Configuration is not cleaned
 # by the platform-specific clean above and must not be picked up by mistake.
-$msiPath = Join-Path $repoRoot "Installer\bin\$installerPlatform\$Configuration\en-us\$productName-$productVersion.msi"
+$msiPath = Join-Path $repoRoot "Installer\bin\$installerPlatform\$Configuration\en-us\$productName$msiInfix-$productVersion.msi"
 if (-not (Test-Path $msiPath)) {
     throw "MSI build completed but the expected MSI file was not found: $msiPath"
 }

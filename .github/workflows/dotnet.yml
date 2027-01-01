@@ -73,6 +73,15 @@ jobs:
 
           "msi_path=$($msi.FullName)" | Out-File -FilePath $Env:GITHUB_OUTPUT -Encoding utf8 -Append
 
+      # After "Find built MSI", which takes the newest MSI. If this fails, the draft only has the x64 MSI.
+      - name: Build Arm64 MSI
+        id: arm64_msi
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\scripts\build-avalonia-msi.ps1 -Runtime win-arm64 -Configuration Release
+
       - name: Create or Update Draft Release and Upload MSI
         uses: ncipollo/release-action@v1
         with:
@@ -82,7 +91,21 @@ jobs:
           draft: true
           allowUpdates: true
           bodyFile: release-notes.md
-          artifacts: ${{ steps.find_msi.outputs.msi_path }}
+          artifacts: ${{ steps.find_msi.outputs.msi_path }}${{ steps.arm64_msi.outcome == 'success' && ',Installer/bin/arm64/Release/en-us/*-arm64-*.msi' || '' }}
+
+      # An Arm64 MSI from an earlier run must not stay in the draft.
+      - name: Remove an older Arm64 MSI from the draft
+        if: steps.arm64_msi.outcome != 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ids = gh api "repos/$env:GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft and .tag_name == "opennetmeter-draft") | .assets[] | select(.name | contains("-arm64-")) | .id'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the draft.' }
+          foreach ($id in $ids) {
+            gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/assets/$id"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not delete the older Arm64 MSI.' }
+          }
 
       - name: Echo MSI path
         shell: pwsh
