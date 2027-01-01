@@ -3,7 +3,7 @@
 	  <ProductVersion>0.17.0</ProductVersion>
 	  <ProductName>OpenNetMeter</ProductName>
 	  <Manufacturer>Ashfaaq18</Manufacturer>
-	  <Copyright>Copyright © 2021-2026 Ashfaaq Riphque</Copyright>
+	  <Copyright>Copyright © 2021-2027 Ashfaaq Riphque</Copyright>
 	  <!-- Show "0.16.1" as the exe's product version, not "0.16.1+<commit hash>". -->
 	  <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
