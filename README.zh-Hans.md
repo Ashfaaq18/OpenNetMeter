@@ -53,7 +53,7 @@ winget install --id 9NT6DDJJ8D4W --source msstore
 
 > 此安装程序没有代码签名，可能会触发 Windows 安全警告。这并不表示它是恶意软件。我目前没有代码签名证书，而这类证书需要花钱购买。如果您是从 OpenNetMeter 官方 GitHub 发布页面下载的，可以放心继续。如果开启了智能应用控制，Windows 会阻止未签名的应用启动；请改用 Microsoft Store 版本。
 
-1. 从[发布页面](https://github.com/Ashfaaq18/OpenNetMeter/releases)下载最新的 .msi 并运行。
+1. 从[发布页面](https://github.com/Ashfaaq18/OpenNetMeter/releases)下载最新的 .msi 并运行。Windows on Arm 电脑请选择文件名中带有 `arm64` 的文件。
 
 > 不再需要 .zip 压缩包，也不用单独安装 .NET 运行时 :)
 

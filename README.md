@@ -51,7 +51,7 @@ winget install --id 9NT6DDJJ8D4W --source msstore
 
 > This installer may trigger a Windows security warning because it is not code-signed. This is not a sign of malware. I do not currently have a code-signing certificate, and those cost money. If you downloaded this from the official OpenNetMeter GitHub release page, it is safe to continue. If Smart App Control is on, Windows blocks the unsigned app from starting; use the Microsoft Store version instead.
 
-1. Download the latest .msi from the [releases page](https://github.com/Ashfaaq18/OpenNetMeter/releases) and run it.
+1. Download the latest .msi from the [releases page](https://github.com/Ashfaaq18/OpenNetMeter/releases) and run it. On a Windows on Arm PC, take the one with `arm64` in its name.
 
 > no more .zip format and a separate .net runtime installation required :)
 

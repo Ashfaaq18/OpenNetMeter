@@ -53,7 +53,7 @@ winget install --id 9NT6DDJJ8D4W --source msstore
 
 > Este instalador puede provocar una advertencia de seguridad de Windows porque no tiene firma de código. No es una señal de malware. Actualmente no tengo un certificado de firma de código, y esos certificados cuestan dinero. Si lo descargó de la página oficial de versiones de OpenNetMeter en GitHub, puede continuar con tranquilidad. Si Smart App Control está activado, Windows impide que se inicie la aplicación sin firmar; use en su lugar la versión de Microsoft Store.
 
-1. Descargue el .msi más reciente de la [página de versiones](https://github.com/Ashfaaq18/OpenNetMeter/releases) y ejecútelo.
+1. Descargue el .msi más reciente de la [página de versiones](https://github.com/Ashfaaq18/OpenNetMeter/releases) y ejecútelo. En un PC con Windows on Arm, elija el que lleva `arm64` en el nombre.
 
 > Ya no hace falta el formato .zip ni instalar por separado el entorno de ejecución de .NET :)
 
